@@ -43,16 +43,16 @@
       "body": "",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "For most single photos: 2x, 4x and 8x enlargement in your browser, files up to 20MB, no watermark, before-and-after comparison, free download. No sign-up, no monthly count."
+          "title": "Free",
+          "body": "For most single photos: the whole enlargement range runs in your browser, with a before-and-after comparison and a free download. Nothing to install, no account, no monthly count."
         },
         {
-          "title": "Pro — $15 a month",
-          "body": "$7 for the first month, then $15 a month. For bigger files and better faces: 120 cloud generations a month, uploads to 100MB, input images to 4000x4000 pixels, up to 8x with face enhancement, priority queue. Cancel anytime."
+          "title": "Pro monthly",
+          "body": "For bigger files and better faces: the cloud lane with face enhancement and the priority queue, billed month to month. New customers start at the first-month price shown on the Pro card above."
         },
         {
-          "title": "Pro yearly — $159 a year",
-          "body": "$13.25 a month, save 12%, billed $159 yearly. The same 120 cloud generations a month and the same limits, for a lower rate over the year."
+          "title": "Pro annual",
+          "body": "The same cloud lane at a lower rate over the year: one payment covers twelve months. Choose it with the Annual option beside the Pro card above."
         }
       ]
     },
@@ -144,18 +144,18 @@
     },
     {
       "question": "How do I cancel Pro?",
-      "answer": "Cancel anytime and the plan stays active until the end of the period you have paid for. After that nothing renews and nothing is charged again."
+      "answer": "You can stop the plan whenever you like; it stays active until the end of the period you have paid for. After that nothing renews and nothing is charged again."
     },
     {
       "question": "Do unused generations roll over?",
-      "answer": "No. Each month's 120 cloud generations are for that month, and the count resets at the start of the next billing cycle."
+      "answer": "No. The month's cloud generations are for that month, and the count resets at the start of the next billing cycle."
     },
     {
       "question": "Can I get a refund?",
       "answer": "If a charge went wrong or the service did not work for you, write to us through the contact form within 14 days of the charge and we will refund it if the allowance that charge covers is still unused. Cancelling stops all future charges."
     },
     {
-      "question": "What happens when my 120 generations run out?",
+      "question": "What happens when the month's generations run out?",
       "answer": "The site tells you plainly that the month's allowance is used. You can wait for the next cycle or go back to the free browser path, which still works as always."
     }
   ],

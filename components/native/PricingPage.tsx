@@ -1,5 +1,7 @@
-// Pricing — the conventional scannable pricing page: three plans side by
-// side, the recommended one marked, one comparison table, FAQ below.
+// Pricing — the conventional scannable pricing page: two plans side by side
+// with a monthly/annual billing toggle on Pro, the recommended one marked,
+// one comparison table, FAQ below. The annual plan is shown by the toggle,
+// never as a third card.
 // The site launches free first: paid plans are shown as "Coming soon" with
 // nothing to buy today. Checkout links come back when payments connect.
 
@@ -7,6 +9,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { WithLinks, Prose } from "./Sections";
 import { CheckoutNotice } from "./CheckoutNotice";
+import PlanCards from "./PlanCards";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   void route;
@@ -24,60 +27,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <Prose text={content.heroText ?? ""} className="lede" />
           <CheckoutNotice />
 
-          <div className="plangrid">
-            {/* Free */}
-            <article className="plan">
-              <h2 className="plan-name">Free</h2>
-              <p className="plan-price">
-                $0 <small>forever</small>
-              </p>
-              <ul>
-                <li>2x, 4x and 8x enlargement in your browser</li>
-                <li>Files up to 20MB</li>
-                <li>No watermark</li>
-                <li>Before-and-after comparison, free download</li>
-              </ul>
-              <a className="cta quiet" href="/">Open the upscaler</a>
-            </article>
-
-            {/* Pro monthly — the entry offer leads */}
-            <article className="plan featured">
-              <h2 className="plan-name">Pro</h2>
-              <p className="plan-price">
-                $7 <small>first month</small>
-              </p>
-              <p className="plan-terms">
-                Then $15 a month. Cancel anytime.
-              </p>
-              <ul>
-                <li>120 cloud generations a month</li>
-                <li>Uploads to 100MB, input images to 4000×4000 px</li>
-                <li>Up to 8x with face enhancement</li>
-                <li>Priority queue</li>
-              </ul>
-              <button className="cta" disabled>
-                Start Pro — coming soon
-              </button>
-              <p className="plan-note">First month $7, then $15 a month. Cancel anytime.</p>
-            </article>
-
-            {/* Pro yearly */}
-            <article className="plan">
-              <h2 className="plan-name">Pro yearly</h2>
-              <p className="plan-price">
-                $13.25 <small>a month</small>
-              </p>
-              <p className="plan-terms">Save 12% — billed $159 yearly.</p>
-              <ul>
-                <li>The same 120 cloud generations a month</li>
-                <li>The same limits as Pro monthly</li>
-                <li>A lower rate over the year</li>
-              </ul>
-              <button className="cta quiet" disabled>
-                Start Pro yearly — coming soon
-              </button>
-            </article>
-          </div>
+          <PlanCards language={config.language ?? "en"} />
         </section>
 
         {comparison?.table ? (

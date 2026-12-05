@@ -14,9 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-05 · Maker chose build: On /, make the upscale job report its end to the machine and the visitor: UpscaleTool.tsx must set data-state='working' when the job starts and flip to 'success — why: QA blocked on the tool's primary action never reaching a terminal state; the record shows results render fine (~2s on-device), so the defect is in the frontend state machine in UpscaleTool.tsx, not in the plan, copy, pricing or backend. The (from run_a8ec1a81-767-infra-qa)
+- 2026-12-05 · UpscaleTool 的 data-state 与 data-tool-output 是自动化验收的契约：任务开始置 working，结束必须翻到 success/error 并写入真实输出尺寸与文件大小（<1MB 用 KB）；改工具时这两个属性与可见结果必须同步，不能只画结果不翻状态。 — why: run_a8ec1a81-767 QA 因点击主操作后 data-state 停在 idle 11.5s、data-tool-output 不变而阻断（route-1 e2e），尽管访客能看到 ~2s 出结果；本轮 build 已修，后续改 UpscaleTool.tsx 不得回退。 (from run_a8ec1a81-767-infra-qa)
 
 ## Open issues
+- 2026-12-05 · checks/verify-live.mjs 曾有两处空转断言：等待选择器包含常驻的 .tool-result 包装（run() 空转也能过），Pro 价格正则 /7|\$15|\$13/ 任何数字都能过；且工程师跑检时漏传 URL 参数导致 VERIFY_LIVE 无报告退出。修复后仍须带 URL 参数运行并以打印报告行+双引擎通过为准。 — why: real_path 记录 chromium/webkit 均 exit 1 无报告；QA 记录 check.verify-live.result-wait 与 check.verify-live.pro-price 两处空转断言。 (from run_a8ec1a81-767-infra-qa)
 - 2026-12-05 · 结果态必须替换拖放框所在的网格单元，不得下移页面——渲染实测桌面 1440x900 与手机 390 上结果都跌破首屏；error 时刻也要画在同一首屏。 — why: render_draft measured_broken [tool-states:fold-result] 与 [tool-states:phone-result]，QA 会按同一标准复测。 (from run_f1dfb598-bd0-design)
 
 ## Lessons

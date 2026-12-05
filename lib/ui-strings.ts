@@ -32,6 +32,9 @@ const primary = {
   scale2x: "2x",
   scale4x: "4x",
   scale8x: "8x",
+  scale16x: "16x",
+  chipLimit: "{scale} would give {w} × {h} px — more than this device holds. Using {max}, the largest that fits.",
+  chipNoFit: "Even 2x would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
   readback: "{inW} × {inH} → {outW} × {outH} px",
   runReady: "Upscale this image",
   runNotReady: "Choose an image first",
@@ -44,15 +47,24 @@ const primary = {
   stageSharpening: "Rebuilding edges and detail…",
   stageEncoding: "Finishing the file…",
   progressLabel: "Upscale progress",
+  etaRemaining: "About {seconds}s remaining",
 
   // Tool: result
   loupeLabel: "Before and after comparison",
   labOriginal: "Original · {w} × {h}",
   labEnlarged: "Enlarged · {w} × {h}",
   compareHandle: "Compare",
-  resultMeta: "Output {w} × {h} px · {mb} MB PNG · no watermark",
+  resultMeta: "Output {w} × {h} px · {size} PNG · no watermark",
   downloadFree: "Download free",
   seePro: "Need 100MB uploads and face enhancement? See Pro",
+
+  // Tool: result-moment Pro card (free-first launch: it links to /pricing/,
+  // never to checkout — checkout marks come back when payments connect)
+  proCardKicker: "Pro",
+  proCardLine: "Bigger uploads, face enhancement, a faster queue.",
+  proCardCta: "Try Pro — first month $7",
+  proCardTerms: "Then $15 a month.",
+  proCardAria: "About Pro",
   startOver: "Enlarge another image",
 
   // Tool: errors (honest states, each beside the control that caused it)
@@ -76,6 +88,29 @@ const primary = {
   contactSending: "Sending…",
   contactOk: "Your message was sent. The owner reads every message and replies by email.",
   contactFail: "The message could not be sent. Try again, or write to the owner later.",
+
+  // Pricing page: billing toggle and plan cards
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingAnnual: "Annual",
+  planFreeName: "Free",
+  planFreeNote: "forever",
+  freeCta: "Open the upscaler",
+  freeList1: "2x, 4x and 8x enlargement in your browser",
+  freeList2: "No watermark",
+  freeList3: "Before-and-after comparison, free download",
+  freeList4: "No sign-up, no monthly count",
+  planProName: "Pro",
+  proPriceMonthly: "$7",
+  proPriceAnnual: "$13.25",
+  planPriceNoteMonthly: "first month",
+  planPriceNoteAnnual: "a month",
+  planProTermsMonthly: "Then $15 a month.",
+  planProTermsAnnual: "Save 12% — billed $159 yearly.",
+  proList1: "Cloud lane for big files and better faces",
+  proList2: "Face enhancement included",
+  proList3: "Priority queue",
+  proCtaSoon: "Start Pro — coming soon",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

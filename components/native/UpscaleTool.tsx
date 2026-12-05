@@ -1,15 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { run as upscaleRun } from "@/lib/capability-ops/upscale";
+import { bestScale, outputFits, run as upscaleRun } from "@/lib/capability-ops/upscale";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
-const SCALES = [2, 4, 8];
+// 2x/4x/8x/16x (PRD s2, parity T3): 16x renders only once a measured image's
+// output would still fit; a multiplier whose output would not fit never runs.
+const SCALES = [2, 4, 8, 16];
 const MAX_BYTES = 20 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 
-type Phase = "idle" | "working" | "result" | "error";
+type Phase = "idle" | "working" | "success" | "error";
 type Done = { url: string; name: string; bytes: number; inW: number; inH: number; outW: number; outH: number };
 
 /** The op reports dimensions in its diagnostics' display values
@@ -27,6 +29,12 @@ function dimsFromDiagnostics(diags: { label: string; value: string }[] | undefin
   return { inW, inH, outW, outH };
 }
 
+/** A byte count as the visitor reads it: under 1MB in KB, never "0.0 MB". */
+function fileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes / 1024 >= 10 ? 0 : 1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function UpscaleTool({ language, offer }: { language: string; offer?: PaywallOffer }) {
   const t = uiStringsFor(language);
   const [file, setFile] = useState<File | null>(null);
@@ -35,6 +43,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const [phase, setPhase] = useState<Phase>("idle");
   const [stage, setStage] = useState("");
   const [fraction, setFraction] = useState(0);
+  const [etaSeconds, setEtaSeconds] = useState<number | null>(null);
+  const [srcW, setSrcW] = useState(0);
+  const [srcH, setSrcH] = useState(0);
+  const [chipNote, setChipNote] = useState("");
   const [error, setError] = useState("");
   const [errorDetail, setErrorDetail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
@@ -43,13 +55,71 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const loupeRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
-  const reset = useCallback(() => {
+  // Clears the job's outcome but keeps the picked file and its measured
+  // dimensions, so the readback estimate survives a multiplier change.
+  const resetJob = useCallback(() => {
     setPhase("idle");
     setDone(null);
     setError("");
     setErrorDetail("");
     setFraction(0);
+    setEtaSeconds(null);
   }, []);
+
+  const reset = useCallback(() => {
+    resetJob();
+    setSrcW(0);
+    setSrcH(0);
+    setChipNote("");
+  }, [resetJob]);
+
+  // PRD s2: the multiplier is constrained by the output size. A multiplier
+  // whose output would outgrow the device (the canvas ceiling, about 16k px a
+  // side) never runs: picking it selects the largest that fits and the note
+  // beside the chips says so plainly. The run button is never greyed for this
+  // (P17) — the job itself stays runnable at the multiplier that fits.
+  const chooseScale = useCallback(
+    (value: number, w: number, h: number) => {
+      if (w === 0 || h === 0 || outputFits(value, w, h)) {
+        setScale(value);
+        setChipNote("");
+        resetJob();
+        return;
+      }
+      const best = bestScale(w, h, SCALES);
+      resetJob();
+      if (best > 0) {
+        setScale(best);
+        setChipNote(formatMessage(t.chipLimit, { scale: `${value}x`, w: w * value, h: h * value, max: `${best}x` }));
+      } else {
+        setChipNote(formatMessage(t.chipNoFit, { scale: `${value}x`, w: w * value, h: h * value }));
+      }
+    },
+    [resetJob, t],
+  );
+
+  // Read the image's pixel dimensions the moment it is picked, so the
+  // readback can estimate the output before the job ever runs (parity T3:
+  // the live readback Nero shows is the baseline here).
+  const measure = useCallback(
+    async (chosen: File) => {
+      try {
+        const bitmap = await createImageBitmap(chosen);
+        const w = bitmap.width;
+        const h = bitmap.height;
+        setSrcW(w);
+        setSrcH(h);
+        bitmap.close();
+        // A multiplier picked before the dimensions were known can turn out
+        // not to fit: constrain it now, the same as a fresh chip click.
+        chooseScale(scale, w, h);
+      } catch {
+        setSrcW(0);
+        setSrcH(0);
+      }
+    },
+    [chooseScale, scale],
+  );
 
   const pick = useCallback(
     (chosen: File | null | undefined) => {
@@ -70,8 +140,9 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(chosen);
       });
+      void measure(chosen);
     },
-    [reset, t],
+    [reset, measure, t],
   );
 
   async function run() {
@@ -86,12 +157,20 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     setErrorDetail("");
     setStage(t.stageReading);
     setFraction(0.02);
+    setEtaSeconds(null);
+    const started = performance.now();
     try {
       const result = await upscaleRun(
         { image: file, scale: String(scale) },
         { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } },
         (value, label) => {
           setFraction(Math.min(0.98, value));
+          // Remaining-time estimate beside the stage bar (parity T5), honest
+          // to the pace this device has shown so far.
+          if (value >= 0.08) {
+            const elapsed = (performance.now() - started) / 1000;
+            setEtaSeconds(Math.max(1, Math.round((elapsed / value) * (1 - value))));
+          }
           if (label === "reading") setStage(t.stageReading);
           else if (label === "upscaling") setStage(t.stageUpscaling);
           else if (label === "sharpening") setStage(t.stageSharpening);
@@ -100,6 +179,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       );
       if (result.status === "success" && result.file) {
         setFraction(1);
+        setEtaSeconds(null);
         setDone({
           url: result.file.url,
           name: result.file.name,
@@ -107,15 +187,17 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           ...dimsFromDiagnostics(result.diagnostics),
         });
         setSplit(50);
-        setPhase("result");
+        setPhase("success");
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale }));
         else setError(detail === "oversize" ? t.errTooLarge : detail === "format" ? t.errFormat : t.errGeneric);
+        setEtaSeconds(null);
         setPhase("error");
       }
     } catch {
       setError(t.errGeneric);
+      setEtaSeconds(null);
       setPhase("error");
     }
   }
@@ -140,17 +222,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     };
   }, [moveSplit]);
 
-  const dims = done ? `${done.outW} × ${done.outH}` : "";
   const ready = file !== null && phase !== "working";
   const aspect = done ? `${done.outW} / ${done.outH}` : "4 / 3";
+  const offerShowable = offerIsShowable(offer);
 
   return (
-    <div
-      className="tool"
-      data-capability="browser-upscale"
-      data-operation="file-transform"
-      data-state={phase === "result" ? "result" : phase === "working" ? "working" : "idle"}
-    >
+    <div className="tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
       <div className="toolcard">
         <div className="tool-input">
           {done ? null : (
@@ -185,11 +262,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 type="file"
                 accept={ACCEPT.join(",")}
                 hidden
+                data-tool-input="image"
                 onChange={(event) => pick(event.target.files?.[0])}
               />
             </div>
           )}
-          {file && phase !== "result" ? (
+          {file && phase !== "success" ? (
             <p className="readback">
               {formatMessage(t.selectedFile, { name: file.name })}{" "}
               <button type="button" className="quiet-link" onClick={() => { pick(null); setFile(null); }}>
@@ -205,21 +283,27 @@ export default function UpscaleTool({ language, offer }: { language: string; off
 
           <div className="chips" role="group" aria-label={t.enlargeBy}>
             <span className="chips-label">{t.enlargeBy}</span>
-            {SCALES.map((value) => (
-              <button
-                key={value}
-                type="button"
-                className="chip"
-                aria-pressed={scale === value}
-                onClick={() => {
-                  setScale(value);
-                  reset();
-                }}
-              >
-                {value === 2 ? t.scale2x : value === 4 ? t.scale4x : t.scale8x}
-              </button>
-            ))}
+            {(srcW > 0 && outputFits(16, srcW, srcH) ? SCALES : SCALES.filter((value) => value !== 16)).map((value) => {
+              const allowed = srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  data-tool-input="scale"
+                  aria-pressed={scale === value}
+                  className={allowed ? "chip" : "chip chip-limit"}
+                  onClick={() => chooseScale(value, srcW, srcH)}
+                >
+                  {value === 2 ? t.scale2x : value === 4 ? t.scale4x : value === 8 ? t.scale8x : t.scale16x}
+                </button>
+              );
+            })}
           </div>
+          {chipNote ? (
+            <p className="chipnote" role="status">
+              {chipNote}
+            </p>
+          ) : null}
 
           <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={!ready} onClick={run}>
             {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
@@ -227,7 +311,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
 
           {phase === "working" ? (
             <div className="progress" role="progressbar" aria-label={t.progressLabel} aria-valuenow={Math.round(fraction * 100)} aria-valuemin={0} aria-valuemax={100}>
-              <p className="stage">{stage}</p>
+              <div className="stage-row">
+                <p className="stage">{stage}</p>
+                {etaSeconds !== null ? <span className="eta">{formatMessage(t.etaRemaining, { seconds: etaSeconds })}</span> : null}
+              </div>
               <div className="track">
                 <div className="fill" style={{ width: `${Math.round(fraction * 100)}%` }} />
               </div>
@@ -236,12 +323,32 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             <p className="privacy-inline">{t.privacyInline}</p>
           )}
 
-          {file && phase !== "result" ? (
+          {/* The estimated output, live: real numbers as soon as a file and a
+              multiplier are chosen, never "… × …" placeholders (parity T3). */}
+          {file && phase !== "success" ? (
             <p className="readback" aria-live="polite">
-              {formatMessage(t.readback, { inW: "…", inH: "…", outW: "…", outH: "…" })}
+              {formatMessage(t.readback, {
+                inW: srcW || "…",
+                inH: srcH || "…",
+                outW: srcW ? srcW * scale : "…",
+                outH: srcH ? srcH * scale : "…",
+              })}
             </p>
           ) : null}
+
         </div>
+
+        {/* The Pro offer sits beside the result on desktop (grid col 1, row 2)
+            and directly after the result on mobile, so result + offer stay in
+            the first screen at both widths (memory: no page shift on run). */}
+        {phase === "success" && !offerShowable ? (
+          <aside className="pro-card" aria-label={t.proCardAria}>
+            <p className="pro-kicker">{t.proCardKicker}</p>
+            <p className="pro-line">{t.proCardLine}</p>
+            <a className="pro-cta" href="/pricing/">{t.proCardCta}</a>
+            <p className="pro-terms">{t.proCardTerms}</p>
+          </aside>
+        ) : null}
 
         <div className="tool-result">
           {done && sourceUrl ? (
@@ -274,22 +381,29 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 <span className="lab orig">{formatMessage(t.labOriginal, { w: done.inW, h: done.inH })}</span>
                 <span className="lab up">{formatMessage(t.labEnlarged, { w: done.outW, h: done.outH })}</span>
               </div>
-              <p className="resultmeta">
+              <p
+                className="resultmeta"
+                data-tool-output={formatMessage(t.resultMeta, {
+                  w: done.outW,
+                  h: done.outH,
+                  size: fileSize(done.bytes),
+                })}
+              >
                 {formatMessage(t.resultMeta, {
                   w: done.outW,
                   h: done.outH,
-                  mb: (done.bytes / (1024 * 1024)).toFixed(1),
+                  size: fileSize(done.bytes),
                 })}
               </p>
               <div className="result-actions">
                 <a className="download" href={done.url} download={done.name}>
                   {t.downloadFree}
                 </a>
-                <button type="button" className="choose" onClick={reset}>
+                <button type="button" className="choose" onClick={resetJob}>
                   {t.startOver}
                 </button>
               </div>
-              {offerIsShowable(offer) ? (
+              {offerShowable ? (
                 <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} />
               ) : null}
             </>

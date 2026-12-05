@@ -9,7 +9,7 @@ import {
 } from "../capability-runtime";
 
 // The browser-upscale operation: decode the visitor's JPG/PNG/WebP, enlarge it
-// 2x / 4x / 8x with progressive high-quality resampling, rebuild edge contrast
+// 2x / 4x / 8x / 16x with progressive high-quality resampling, rebuild edge contrast
 // with a luminance unsharp mask, and encode a lossless PNG. Everything runs in
 // this tab: nothing is uploaded. A job that would outgrow the device's memory
 // is refused honestly at the size check, never downscaled silently.
@@ -18,9 +18,25 @@ export type ProgressFn = RunnerProgress;
 
 const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-/** A final image bigger than this (about 320MB of RGBA) is refused with an
- * honest out-of-memory message instead of freezing or crashing the tab. */
-const MAX_OUTPUT_PIXELS = 80_000_000;
+/** The canvas hardware ceiling names the practical limit (PRD f3: about 16k px
+ * per side): a final image past 16384 px on a side or past 16384 × 16384 px in
+ * area is refused with an honest out-of-memory message instead of freezing or
+ * crashing the tab. Everything up to it is processed, in strips. Measured on
+ * Chromium: a 16000 × 12000 canvas allocates, draws, strips and encodes. */
+export const MAX_OUTPUT_SIDE = 16_384;
+export const MAX_OUTPUT_PIXELS = MAX_OUTPUT_SIDE * MAX_OUTPUT_SIDE;
+
+/** Does an enlargement of w × h by `scale` fit this device's canvas ceiling? */
+export function outputFits(scale: number, w: number, h: number): boolean {
+  return w * scale <= MAX_OUTPUT_SIDE && h * scale <= MAX_OUTPUT_SIDE && w * scale * (h * scale) <= MAX_OUTPUT_PIXELS;
+}
+
+/** The largest multiplier in `scales` whose output fits, or 0 when none does. */
+export function bestScale(w: number, h: number, scales: readonly number[]): number {
+  let best = 0;
+  for (const scale of scales) if (outputFits(scale, w, h) && scale > best) best = scale;
+  return best;
+}
 
 const SHARPEN_AMOUNT = 0.55;
 
@@ -31,25 +47,30 @@ function sharpenStrip(
   height: number,
   y0: number,
   y1: number,
+  srcOffset: number,
 ): void {
   for (let y = y0; y < y1; y += 1) {
     const yUp = y > 0 ? y - 1 : 0;
     const yDown = y < height - 1 ? y + 1 : height - 1;
+    const srcRow = (y - srcOffset) * width;
+    const srcRowUp = (yUp - srcOffset) * width;
+    const srcRowDown = (yDown - srcOffset) * width;
+    const dstRow = (y - y0) * width;
     for (let x = 0; x < width; x += 1) {
       const xLeft = x > 0 ? x - 1 : 0;
       const xRight = x < width - 1 ? x + 1 : width - 1;
-      const i = (y * width + x) * 4;
+      const i = (dstRow + x) * 4;
       for (let c = 0; c < 3; c += 1) {
-        const here = src[i + c];
+        const here = src[(srcRow + x) * 4 + c];
         // 3×3 gaussian blur (separable 1-2-1 in both directions), then
         // sharpened = original + amount × (original − blurred).
         const blur =
-          (src[(yUp * width + xLeft) * 4 + c] + 2 * src[(yUp * width + x) * 4 + c] + src[(yUp * width + xRight) * 4 + c] +
-            2 * src[(y * width + xLeft) * 4 + c] + 4 * here + 2 * src[(y * width + xRight) * 4 + c] +
-            src[(yDown * width + xLeft) * 4 + c] + 2 * src[(yDown * width + x) * 4 + c] + src[(yDown * width + xRight) * 4 + c]) / 16;
+          (src[(srcRowUp + xLeft) * 4 + c] + 2 * src[(srcRowUp + x) * 4 + c] + src[(srcRowUp + xRight) * 4 + c] +
+            2 * src[(srcRow + xLeft) * 4 + c] + 4 * here + 2 * src[(srcRow + xRight) * 4 + c] +
+            src[(srcRowDown + xLeft) * 4 + c] + 2 * src[(srcRowDown + x) * 4 + c] + src[(srcRowDown + xRight) * 4 + c]) / 16;
         dst[i + c] = here + SHARPEN_AMOUNT * (here - blur);
       }
-      dst[i + 3] = src[i + 3];
+      dst[i + 3] = src[(srcRow + x) * 4 + 3];
     }
   }
 }
@@ -96,10 +117,10 @@ export async function run(
     const inW = bitmap.width;
     const inH = bitmap.height;
     const rawScale = Number(values.scale);
-    const scale = rawScale === 4 || rawScale === 8 ? rawScale : 2;
+    const scale = rawScale === 2 || rawScale === 4 || rawScale === 8 || rawScale === 16 ? rawScale : 2;
     const outW = inW * scale;
     const outH = inH * scale;
-    if (outW * outH > MAX_OUTPUT_PIXELS) {
+    if (!outputFits(scale, inW, inH)) {
       bitmap.close();
       return {
         status: "error",
@@ -135,21 +156,25 @@ export async function run(
       current = bigger;
     }
 
-    // Rebuild edge contrast with an unsharp mask, in strips so the tab stays
-    // responsive and progress is honest.
+    // Strips are read, sharpened and written one at a time with a single
+    // overlap row, so memory stays a few rows wide however large the output is
+    // (PRD f3: chunked processing to control memory).
     const ctx = current.getContext("2d");
     if (!ctx) throw new Error("canvas_unavailable");
     onProgress?.(0.7, "sharpening");
     await yieldFrame();
-    const original = ctx.getImageData(0, 0, outW, outH);
-    const sharpened = ctx.createImageData(outW, outH);
     const stripRows = Math.max(64, Math.ceil(outH / 20));
     for (let y0 = 0; y0 < outH; y0 += stripRows) {
-      sharpenStrip(original.data, sharpened.data, outW, outH, y0, Math.min(outH, y0 + stripRows));
+      const y1 = Math.min(outH, y0 + stripRows);
+      const readY = Math.max(0, y0 - 1);
+      const readEnd = Math.min(outH, y1 + 1);
+      const original = ctx.getImageData(0, readY, outW, readEnd - readY);
+      const sharpened = ctx.createImageData(outW, y1 - y0);
+      sharpenStrip(original.data, sharpened.data, outW, outH, y0, y1, readY);
+      ctx.putImageData(sharpened, 0, y0);
       onProgress?.(0.7 + (y0 / outH) * 0.2, "sharpening");
       await yieldFrame();
     }
-    ctx.putImageData(sharpened, 0, 0);
 
     onProgress?.(0.92, "encoding");
     await yieldFrame();
