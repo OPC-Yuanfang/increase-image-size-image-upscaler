@@ -154,9 +154,12 @@ const dl = page.locator("a[download]").first();
 note("download offered after result", (await dl.count()) > 0);
 
 // The multiplier is constrained by the output size (PRD s2, parity T3): on
-// this 12MP source 8x would be 24000 × 16000 px (384MP) — over the op's 80MP
-// device ceiling. The chip must refuse to run that, select the largest that
-// fits and say so beside the chips, and the job must still reach success.
+// this 12MP source 8x would be 32000 × 24000 px — beyond what a device
+// canvas holds, so the chip must refuse to run it, snap to the largest
+// multiplier that fits, say so beside the chips, and the job must still
+// reach success. Where the ceiling sits is device-dependent (the same run
+// snapped to 2x on a smaller runner), so the expectation is read from the
+// tool's own note ("Using Nx, the largest that fits") rather than hardcoded.
 // A run at a multiplier that cannot fit is exactly how the full-size sample
 // failed before (capability_action_failed: observed error state).
 await page.locator(".choose").last().click(); // "Enlarge another image" — the file stays loaded
@@ -164,20 +167,31 @@ const readbackText = async () =>
   ((await page.locator("p.readback").last().innerText({ timeout: 3000 }).catch(() => "")) || "").trim();
 await page.locator('.chip[data-tool-input="scale"]', { hasText: "8x" }).first().click();
 const chipNote = ((await page.locator(".chipnote").innerText({ timeout: 3000 }).catch(() => "")) || "").trim();
+const snapped = Number((chipNote.match(/Using (\d+)x/i) ?? [])[1] ?? 0);
 note(
   "over-limit 8x snaps with an honest note",
-  /largest that fits/.test(chipNote) && /2x/.test(chipNote) && /24000/.test(chipNote),
+  /largest that fits/.test(chipNote) && /32000\s*×\s*24000/.test(chipNote) && snapped > 0 && snapped < 8,
   chipNote || "(no note)",
 );
 const pressedChip = ((await page.locator('.chip[data-tool-input="scale"][aria-pressed="true"]').innerText()) || "").trim();
-note("snapped selection is the largest that fits (2x)", pressedChip === "2x", pressedChip);
+note("snapped selection is the largest that fits", snapped > 0 && pressedChip === `${snapped}x`, pressedChip);
+const fitW = 4000 * snapped;
+const fitH = 3000 * snapped;
 const rbConstrained = await readbackText();
-note("readback estimates the fitting output", /4000\s*×\s*3000\s*→\s*8000\s*×\s*6000\s*px/.test(rbConstrained), rbConstrained.slice(0, 90));
+note(
+  "readback estimates the fitting output",
+  new RegExp(`4000\\s*×\\s*3000\\s*→\\s*${fitW}\\s*×\\s*${fitH}\\s*px`).test(rbConstrained),
+  rbConstrained.slice(0, 90),
+);
 await page.locator("button.run").click();
 try {
   await page.waitForSelector('[data-state="success"], a[download]', { timeout: 150000 });
   const outText2 = await page.locator("[data-tool-output]").first().innerText({ timeout: 5000 }).catch(() => "");
-  note("full-size run at the constrained multiplier reaches success", /8000\s*×\s*6000\s*px/.test(outText2), outText2.trim().slice(0, 90));
+  note(
+    "full-size run at the constrained multiplier reaches success",
+    new RegExp(`${fitW}\\s*×\\s*${fitH}\\s*px`).test(outText2),
+    outText2.trim().slice(0, 90),
+  );
 } catch {
   const state = await page
     .evaluate(() => document.querySelector("[data-capability]")?.getAttribute("data-state") ?? "none")

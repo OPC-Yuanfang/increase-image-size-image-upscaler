@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bestScale, outputFits, run as upscaleRun } from "@/lib/capability-ops/upscale";
+import { bestScale, measureDeviceCeiling, outputFits, run as upscaleRun } from "@/lib/capability-ops/upscale";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
@@ -74,10 +74,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   }, [resetJob]);
 
   // PRD s2: the multiplier is constrained by the output size. A multiplier
-  // whose output would outgrow the device (the canvas ceiling, about 16k px a
-  // side) never runs: picking it selects the largest that fits and the note
-  // beside the chips says so plainly. The run button is never greyed for this
-  // (P17) — the job itself stays runnable at the multiplier that fits.
+  // whose output would outgrow the device (the canvas ceiling, measured when
+  // the image is picked) never runs: picking it selects the largest that
+  // fits and the note beside the chips says so plainly. The run button is
+  // never greyed for this (P17) — the job itself stays runnable at the
+  // multiplier that fits.
   const chooseScale = useCallback(
     (value: number, w: number, h: number) => {
       if (w === 0 || h === 0 || outputFits(value, w, h)) {
@@ -108,14 +109,23 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         const w = bitmap.width;
         const h = bitmap.height;
         setSrcW(w);
-        setSrcH(h);
-        bitmap.close();
-        // A multiplier picked before the dimensions were known can turn out
-        // not to fit: constrain it now, the same as a fresh chip click.
-        chooseScale(scale, w, h);
+      setSrcH(h);
+      bitmap.close();
+      // Prove what this device really holds before a multiplier is promised:
+      // the ceiling is measured against this image's candidate outputs (some
+      // engines clamp a huge canvas silently instead of throwing), then a
+      // multiplier picked before the dimensions were known is constrained,
+      // the same as a fresh chip click.
+      measureDeviceCeiling(w, h, SCALES);
+      chooseScale(scale, w, h);
       } catch {
+        // The browser could not decode this file: say so now, not after a
+        // run that would fail the same way (P6: the error is explicit and
+        // inline; the state contract's error means unsupported or undecodable).
         setSrcW(0);
         setSrcH(0);
+        setError(t.errFormat);
+        setPhase("error");
       }
     },
     [chooseScale, scale],
@@ -130,7 +140,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setPhase("error");
         return;
       }
-      if (chosen.type && !ACCEPT.includes(chosen.type)) {
+      // The browser's decoder is the real arbiter of "supported format":
+      // MIME strings vary in the wild ("" from some sources, "image/jpg" as
+      // the common JPEG alias), so this gate only refuses what is clearly
+      // not an image and lets createImageBitmap decide the rest (P17: only
+      // what truly cannot be done stops the job).
+      if (chosen.type && !chosen.type.toLowerCase().startsWith("image/")) {
         setError(t.errFormat);
         setPhase("error");
         return;
@@ -191,7 +206,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale }));
-        else setError(detail === "oversize" ? t.errTooLarge : detail === "format" ? t.errFormat : t.errGeneric);
+        else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
         setEtaSeconds(null);
         setPhase("error");
       }

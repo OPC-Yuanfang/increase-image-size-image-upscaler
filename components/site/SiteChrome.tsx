@@ -60,6 +60,9 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           ))}
         </div>
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+        <p className="footer-credit">
+          <a href="https://shipsite.ai" rel="noopener">Made with ShipSite.ai</a>
+        </p>
         <p className="footer-updated">
           Content last updated <time dateTime="2026-12-05">5 December 2026</time>
         </p>

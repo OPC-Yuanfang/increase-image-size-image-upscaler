@@ -34,7 +34,7 @@ const primary = {
   scale8x: "8x",
   scale16x: "16x",
   chipLimit: "{scale} would give {w} × {h} px — more than this device holds. Using {max}, the largest that fits.",
-  chipNoFit: "Even 2x would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
+  chipNoFit: "{scale} would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
   readback: "{inW} × {inH} → {outW} × {outH} px",
   runReady: "Upscale this image",
   runNotReady: "Choose an image first",

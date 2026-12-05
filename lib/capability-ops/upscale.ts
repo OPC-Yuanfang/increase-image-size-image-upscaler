@@ -18,17 +18,84 @@ export type ProgressFn = RunnerProgress;
 
 const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-/** The canvas hardware ceiling names the practical limit (PRD f3: about 16k px
- * per side): a final image past 16384 px on a side or past 16384 × 16384 px in
- * area is refused with an honest out-of-memory message instead of freezing or
- * crashing the tab. Everything up to it is processed, in strips. Measured on
- * Chromium: a 16000 × 12000 canvas allocates, draws, strips and encodes. */
+/** The canvas ceiling is measured, not assumed: some engines "allocate" a huge
+ * canvas that cannot actually hold pixels (WebKit clamps it silently instead
+ * of throwing), so every candidate output size is proven addressable — fill
+ * it, read the bottom row back, the same access shape the job itself uses —
+ * before the tool promises that multiplier. The probe only ever allocates a
+ * size the job would have allocated at that multiplier, so it adds no memory
+ * risk; results are cached per size and the ceiling only ever shrinks. The
+ * static constants name Chromium's measured hardware ceiling (PRD f3: about
+ * 16k px a side) and are the starting point and the SSR answer. */
 export const MAX_OUTPUT_SIDE = 16_384;
 export const MAX_OUTPUT_PIXELS = MAX_OUTPUT_SIDE * MAX_OUTPUT_SIDE;
 
+let ceilingSide = MAX_OUTPUT_SIDE;
+let ceilingPixels = MAX_OUTPUT_PIXELS;
+const probed = new Map<string, boolean>();
+
+/** Can this device really hold a w × h canvas — allocation, raster, readback? */
+function canvasHolds(w: number, h: number): boolean {
+  if (typeof document === "undefined") return true;
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+    ctx.fillStyle = "#123456";
+    ctx.fillRect(0, 0, w, h);
+    const row = ctx.getImageData(0, h - 1, w, 1).data;
+    const holds = Boolean(
+      row &&
+        row.length >= w * 4 &&
+        row[0] === 0x12 &&
+        row[2] === 0x56 &&
+        row[(w - 1) * 4] === 0x12 &&
+        row[(w - 1) * 4 + 2] === 0x56,
+    );
+    canvas.width = 0;
+    canvas.height = 0;
+    return holds;
+  } catch {
+    return false;
+  }
+}
+
 /** Does an enlargement of w × h by `scale` fit this device's canvas ceiling? */
 export function outputFits(scale: number, w: number, h: number): boolean {
-  return w * scale <= MAX_OUTPUT_SIDE && h * scale <= MAX_OUTPUT_SIDE && w * scale * (h * scale) <= MAX_OUTPUT_PIXELS;
+  const outW = w * scale;
+  const outH = h * scale;
+  return outW <= ceilingSide && outH <= ceilingSide && outW * outH <= ceilingPixels;
+}
+
+/** Called the moment an image is picked, before any multiplier is promised:
+ * prove each output size this image could produce and the ceiling allows is
+ * really addressable on this device — smallest first, and stop at the first
+ * size that fails, shrinking the ceiling below it (PRD s2: a multiplier that
+ * cannot run is never offered; P17: the promise never out-runs the device).
+ * Ascending matters: a failed huge allocation can leave an engine unable to
+ * hold even sizes it supports — on WebKit, a 16000 × 12000 attempt made the
+ * very next 8000 × 6000 probe read back blank, though a fresh page holds that
+ * size and a real 2x job succeeds. Probed small-to-large, nothing is tested
+ * after a failure, so every probe sees the device the job itself will see. */
+export function measureDeviceCeiling(w: number, h: number, scales: readonly number[]): void {
+  if (typeof document === "undefined") return;
+  const ordered = [...scales].sort((a, b) => a - b);
+  for (const scale of ordered) {
+    const outW = w * scale;
+    const outH = h * scale;
+    if (outW > ceilingSide || outH > ceilingSide || outW * outH > ceilingPixels) continue;
+    const key = `${outW}x${outH}`;
+    const known = probed.get(key);
+    const holds = known === undefined ? canvasHolds(outW, outH) : known;
+    if (known === undefined) probed.set(key, holds);
+    if (!holds) {
+      ceilingSide = Math.min(ceilingSide, outW - 1);
+      ceilingPixels = Math.min(ceilingPixels, outW * outH - 1);
+      return;
+    }
+  }
 }
 
 /** The largest multiplier in `scales` whose output fits, or 0 when none does. */
@@ -93,7 +160,10 @@ export async function run(
       detail: "oversize",
     };
   }
-  if (accept.length && file.type && !accept.includes(file.type)) {
+  // Same gate as the tool's pick(): the decoder is the arbiter, MIME aliases
+  // like "image/jpg" and any image/* type pass, clearly non-image types are
+  // refused here too (defense in depth behind the UI gate).
+  if (accept.length && file.type && !file.type.toLowerCase().startsWith("image/")) {
     return {
       status: "error",
       message: "That format is not supported. Use JPG, PNG or WebP.",

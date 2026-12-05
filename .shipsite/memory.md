@@ -14,6 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-05 · Maker chose build: On /, (1) the moment a file and a multiplier are both set, UpscaleTool.tsx computes and renders the real estimate from the image's natural dimensions — "N × M → — why: QA blocked on two frontend defects in UpscaleTool.tsx, not on an upstream decision: the estimate is computable client-side the instant file + multiplier are known (naturalWidth × factor), so the readback placeholders are a build miss agains (from run_feaad041-dbb-infra-qa)
+- 2026-12-05 · UpscaleTool.tsx 的第二个契约：选中文件+倍率后必须立即算出并渲染真实预估尺寸「N × M → N×f × M×f px」（用 naturalWidth/naturalHeight × factor），"… × …" 占位符绝不允许活过倍率选择；所有文件大小渲染路径（.resultmeta 行与 data-tool-output）<1MB 一律用 KB（如 4,122 字节 → "4.0 KB PNG"），≥1MB 才用  — why: run_feaad041 QA 阻断两处：s2 选倍率后预估尺寸仍显示占位符（访客盲选 4x/8x）；4KB 输出渲染为 "0.0 MB PNG"。与 [myew3s] 的 data-state 契约并列，改 UpscaleTool.tsx 时两者都要保持。 (from run_feaad041-dbb-infra-qa)
 - 2026-12-05 · Maker chose build: On /, make the upscale job report its end to the machine and the visitor: UpscaleTool.tsx must set data-state='working' when the job starts and flip to 'success — why: QA blocked on the tool's primary action never reaching a terminal state; the record shows results render fine (~2s on-device), so the defect is in the frontend state machine in UpscaleTool.tsx, not in the plan, copy, pricing or backend. The (from run_a8ec1a81-767-infra-qa)
 - 2026-12-05 · UpscaleTool 的 data-state 与 data-tool-output 是自动化验收的契约：任务开始置 working，结束必须翻到 success/error 并写入真实输出尺寸与文件大小（<1MB 用 KB）；改工具时这两个属性与可见结果必须同步，不能只画结果不翻状态。 — why: run_a8ec1a81-767 QA 因点击主操作后 data-state 停在 idle 11.5s、data-tool-output 不变而阻断（route-1 e2e），尽管访客能看到 ~2s 出结果；本轮 build 已修，后续改 UpscaleTool.tsx 不得回退。 (from run_a8ec1a81-767-infra-qa)
 
