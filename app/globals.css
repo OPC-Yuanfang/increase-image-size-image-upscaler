@@ -68,8 +68,6 @@ a {
 }
 
 .site-header-inner {
-  /* padding + container so the text edge lands on the content edge the
-     sections share (120px at 1440, 16px on phones) */
   max-width: calc(var(--container) + 48px);
   margin: 0 auto;
   padding: 12px 24px;
@@ -124,7 +122,6 @@ a {
 }
 
 .site-footer-inner {
-  /* padding + container so the footer's text edge matches the sections' */
   max-width: calc(var(--container) + 48px);
   margin: 0 auto;
   padding: 48px 24px 40px;
@@ -466,6 +463,7 @@ anchors on every screen via item headings. */
 
 .faq-list summary {
   min-height: 52px;
+  padding: 12px 0;
   display: flex;
   align-items: center;
   cursor: pointer;
