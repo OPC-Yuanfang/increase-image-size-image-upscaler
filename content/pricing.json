@@ -70,7 +70,8 @@
           {
             "cells": [
               "Runs",
-              "In your browser"
+              "In your browser",
+              "In the cloud"
             ],
             "status": "working",
             "recordKey": "cmp-runs",
@@ -79,7 +80,8 @@
           {
             "cells": [
               "Monthly generations",
-              "No monthly count on device"
+              "No monthly count on your device",
+              "120 a month"
             ],
             "status": "working",
             "recordKey": "cmp-generations",
@@ -88,7 +90,8 @@
           {
             "cells": [
               "Upload size",
-              "20MB"
+              "Up to 20MB",
+              "Up to 100MB"
             ],
             "status": "working",
             "recordKey": "cmp-upload",
@@ -97,7 +100,8 @@
           {
             "cells": [
               "Input pixels",
-              "Device memory limits it"
+              "Limited by your device's memory",
+              "Up to 4000 × 4000"
             ],
             "status": "working",
             "recordKey": "cmp-input",
@@ -106,7 +110,8 @@
           {
             "cells": [
               "Face enhancement",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "cmp-face",
@@ -115,7 +120,8 @@
           {
             "cells": [
               "Queue",
-              "None, it starts at once"
+              "None, it starts at once",
+              "Priority queue"
             ],
             "status": "working",
             "recordKey": "cmp-queue",
@@ -146,7 +152,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "If a charge went wrong or the service did not work for you, write to us through the contact form within the month of the charge and we will sort it out. Cancelling stops all future charges."
+      "answer": "If a charge went wrong or the service did not work for you, write to us through the contact form within 14 days of the charge and we will refund it if the allowance that charge covers is still unused. Cancelling stops all future charges."
     },
     {
       "question": "What happens when my 120 generations run out?",

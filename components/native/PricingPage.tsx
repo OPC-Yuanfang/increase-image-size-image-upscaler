@@ -1,7 +1,7 @@
 // Pricing — the conventional scannable pricing page: three plans side by
 // side, the recommended one marked, one comparison table, FAQ below.
-// The entry offer ($7 first month) leads on the Pro card; both checkout
-// links (monthly and yearly) live in the page's HTML.
+// The site launches free first: paid plans are shown as "Coming soon" with
+// nothing to buy today. Checkout links come back when payments connect.
 
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
@@ -55,14 +55,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <li>Up to 8x with face enhancement</li>
                 <li>Priority queue</li>
               </ul>
-              <a
-                className="cta"
-                href="/api/pay/checkout?plan=pro"
-                data-shipsite-checkout
-                data-product="pro"
-              >
-                Start Pro — $7 first month
-              </a>
+              <button className="cta" disabled>
+                Start Pro — coming soon
+              </button>
               <p className="plan-note">First month $7, then $15 a month. Cancel anytime.</p>
             </article>
 
@@ -78,14 +73,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <li>The same limits as Pro monthly</li>
                 <li>A lower rate over the year</li>
               </ul>
-              <a
-                className="cta quiet"
-                href="/api/pay/checkout?plan=pro-yearly"
-                data-shipsite-checkout
-                data-product="pro-yearly"
-              >
-                Start Pro yearly — $159 a year
-              </a>
+              <button className="cta quiet" disabled>
+                Start Pro yearly — coming soon
+              </button>
             </article>
           </div>
         </section>
