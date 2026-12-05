@@ -283,7 +283,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             </div>
           )}
           {file && phase !== "success" ? (
-            <p className="readback">
+            <p className="fileline">
               {formatMessage(t.selectedFile, { name: file.name })}{" "}
               <button type="button" className="quiet-link" onClick={() => { pick(null); setFile(null); }}>
                 {t.removeImage}
@@ -338,15 +338,18 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             <p className="privacy-inline">{t.privacyInline}</p>
           )}
 
-          {/* The estimated output, live: real numbers as soon as a file and a
-              multiplier are chosen, never "… × …" placeholders (parity T3). */}
-          {file && phase !== "success" ? (
+          {/* The estimated output, live: real numbers the moment the image's
+              dimensions are known, and never a placeholder — before they
+              are known this line does not render at all (parity T3: the
+              readback is the tool's one .readback element and always carries
+              the estimate). */}
+          {file && srcW > 0 && srcH > 0 && phase !== "success" ? (
             <p className="readback" aria-live="polite">
               {formatMessage(t.readback, {
-                inW: srcW || "…",
-                inH: srcH || "…",
-                outW: srcW ? srcW * scale : "…",
-                outH: srcH ? srcH * scale : "…",
+                inW: srcW,
+                inH: srcH,
+                outW: srcW * scale,
+                outH: srcH * scale,
               })}
             </p>
           ) : null}
