@@ -75,7 +75,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   );
 
   async function run() {
-    if (!file || phase === "working") return;
+    if (phase === "working") return;
+    if (!file) {
+      setError(t.runNotReady);
+      setPhase("error");
+      return;
+    }
     setPhase("working");
     setError("");
     setErrorDetail("");
@@ -216,7 +221,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             ))}
           </div>
 
-          <button type="button" className="run" aria-disabled={!ready} onClick={run}>
+          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={!ready} onClick={run}>
             {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
           </button>
 

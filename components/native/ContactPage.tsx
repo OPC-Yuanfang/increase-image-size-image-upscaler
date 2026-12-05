@@ -50,6 +50,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <article className="doc">
           <h1>{content.h1}</h1>
+          <p className="signin-note">Google sign-in is not set up on this site yet; this form reaches the operator directly.</p>
           <Prose text={content.heroText ?? ""} />
           <form className="contact-form" data-shipsite-contact onSubmit={send} noValidate>
             <label htmlFor="contact-name">Name</label>

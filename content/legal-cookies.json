@@ -8,17 +8,17 @@
     {
       "id": "strictly-necessary-session-cookies-paid-tier-onl",
       "title": "Strictly Necessary Session Cookies (Paid Tier Only)",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site sets no sign-in session cookies today. Buying Pro creates an account during the payment provider's checkout, and your billing status is kept by the payment provider's own session, not by a cookie this site stores. If a strictly necessary session cookie is ever needed here, this policy will be updated first."
     },
     {
       "id": "no-functional-analytics-or-advertising-cookies",
       "title": "No Functional, Analytics Or Advertising Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "No functional, analytics or advertising cookies are used, so there is nothing to opt out of and no consent banner is shown. If such cookies are ever introduced, this policy will be updated first and consent collected as described."
     },
     {
       "id": "aggregate-cookieless-measurement-statement",
       "title": "Aggregate Cookieless Measurement Statement",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
       "id": "non-affiliation",

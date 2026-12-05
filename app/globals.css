@@ -181,7 +181,7 @@ a {
 .page {
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0;
 }
 
 .section {
@@ -572,7 +572,7 @@ anchors on every screen via item headings. */
   }
 
   .page {
-    padding: 0 16px;
+    padding: 0;
   }
 
   .footer-groups {
@@ -580,12 +580,16 @@ anchors on every screen via item headings. */
   }
 
   .site-footer-inner {
-    padding: 40px 16px 32px;
+    padding: 40px 0 32px;
   }
 
   .data-table {
     display: block;
     overflow-x: auto;
+  }
+
+  .data-table th:first-child {
+    min-width: 180px;
   }
 }
 

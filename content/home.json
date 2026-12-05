@@ -80,7 +80,7 @@
       "items": [
         {
           "title": "No monthly image count",
-          "body": "Some free tiers allow only around 20 images a month before asking for payment; Bigjpg's free tier is 20 images a month with a 5MB upload cap and 4x maximum ([bigjpg.com](https://bigjpg.com), read 2026-12-05). Here the browser path has no monthly count."
+          "body": "Some free tiers allow only around 20 images a month before asking for payment; Bigjpg's free tier caps uploads at 10MB and 3000×3000px and offers 2x, 4x and 8x with queued processing ([bigjpg.com](https://bigjpg.com), read 2026-12-05). Here the browser path has no monthly count."
         },
         {
           "title": "No queue before you see anything",

@@ -82,6 +82,9 @@ async function handleAuth(request, env, url) {
   }
   if (url.pathname === "/api/auth/google/start") {
     if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      if ((request.headers.get("accept") || "").includes("text/html")) {
+        return Response.redirect(`${url.origin}/contact/`, 302);
+      }
       return json({ error: "google_auth_not_configured" }, 409);
     }
     // (Reached only once the owner's Google client is saved.)
