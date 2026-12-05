@@ -1,0 +1,49 @@
+{
+  "title": "Contact — Increase Image Size / Image Upscaler",
+  "description": "Write to the site owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, and every message through the form below reaches them directly. Tell us what happened and we will answer.",
+  "ctas": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "A sentence about the problem is a start; these details make it answerable in one reply.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "The image you put in, the multiplier you chose, and what you expected the result to look like. A screenshot of the result helps."
+        },
+        {
+          "title": "A billing question",
+          "body": "The email address you paid with and roughly when the charge happened. No card numbers, ever."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The email address tied to the account and what you want done. Requests under CCPA and CPRA are handled through this form."
+        }
+      ]
+    },
+    {
+      "id": "not-handled",
+      "title": "What this site cannot help with",
+      "body": "We cannot remove watermarks from other people's images, restore images you do not have the rights to, or give advice unrelated to enlarging pictures on this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Increase Image Size Image Upscaler"
+  }
+}

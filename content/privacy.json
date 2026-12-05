@@ -1,0 +1,48 @@
+{
+  "title": "Privacy Policy — Increase Image Size / Image Upscaler",
+  "description": "Free jobs never leave your device. Pro uploads are deleted within 24 hours. What we collect, why, and how to exercise your CCPA and CPRA rights.",
+  "h1": "Privacy Policy",
+  "heroText": "Short version: free enlargement happens on your device and touches no server. This page covers the small amount of data the paid plan and the site itself do handle.",
+  "ctas": [
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What we handle and why",
+      "body": "",
+      "items": [
+        {
+          "title": "Free-path images",
+          "body": "Never uploaded. They exist only in your browser's memory and are gone when you close the tab. No server, no third party, zero retention."
+        },
+        {
+          "title": "Pro cloud images",
+          "body": "Uploaded only to run the generation you asked for, and deleted within 24 hours of processing."
+        },
+        {
+          "title": "Account email",
+          "body": "Collected when you buy Pro, used for the account, receipts and service notices. Kept while the account is active."
+        },
+        {
+          "title": "Aggregate statistics",
+          "body": "Counted in totals, with no device storage on our side and no personal identifiers."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights",
+      "body": "If you are a California resident, CCPA and CPRA give you the right to know, delete, correct, limit use, and opt out of sale or sharing, including through a Global Privacy Control signal. We do not sell personal information. Exercise any of these through the [contact form](/contact/); we respond within the timelines the law sets."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy"
+  }
+}
