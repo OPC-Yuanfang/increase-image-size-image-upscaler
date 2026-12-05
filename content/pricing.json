@@ -8,7 +8,7 @@
       "label": "Start Pro",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "coming_soon",
       "product": "pro",
       "provider": "stripe"
     },
@@ -16,7 +16,7 @@
       "label": "Start Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "coming_soon",
       "product": "pro-annual",
       "provider": "stripe"
     },

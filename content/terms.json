@@ -1,49 +1,70 @@
 {
-  "title": "Terms of Service — Increase Image Size / Image Upscaler",
-  "description": "The terms for using this upscaler: your rights to uploaded images, ownership of results, acceptable use, and the service as-is.",
+  "title": "Terms of Service — Increase Image Size Image Upscaler",
+  "description": "Terms of Service for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
   "h1": "Terms of Service",
-  "heroText": "The rules are short: only upload images you have the right to process, and the results are yours. The details are below.",
-  "ctas": [
-    {
-      "label": "Refund and cancel policy",
-      "href": "/refund-policy/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "heroText": "This page states the terms of service for Increase Image Size Image Upscaler. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "use",
-      "title": "Using the service",
-      "body": "",
-      "items": [
-        {
-          "title": "Your images",
-          "body": "You confirm every image you upload is one you have the right to process, and you grant the site only the licence needed to enlarge it. Nothing infringing, unlawful, or an unconsented private image of another person."
-        },
-        {
-          "title": "Your results",
-          "body": "The enlarged output belongs to you."
-        },
-        {
-          "title": "The service as-is",
-          "body": "The site is provided as-is, without a promise of any particular output quality, and liability is capped as the law allows. Accounts that break these terms can be ended."
-        }
-      ]
+      "id": "upload-rights-warranty-user-owns-or-has-rights-t",
+      "title": "Upload Rights Warranty: User Owns Or Has Rights To Uploaded Images",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
-      "id": "related",
-      "title": "Related pages",
-      "body": "Payment terms live on the [refund and cancel page](/refund-policy/), and data handling on the [privacy policy](/privacy/)."
+      "id": "as-is-service-no-specific-quality-warranty-liabi",
+      "title": "As-Is Service, No Specific Quality Warranty, Liability Cap",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "refund-cancellation-terms-for-cloud-subscription",
+      "title": "Refund/Cancellation Terms For Cloud Subscription",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Increase Image Size Image Upscaler you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Increase Image Size Image Upscaler or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "limitation-of-liability",
+      "title": "Limitation Of Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service"
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-05"
   }
 }

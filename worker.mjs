@@ -110,10 +110,16 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApi } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      return handleApi(request, env, requestUrl);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -131,7 +137,11 @@ export default {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
+    else {
+      headers.delete("X-Frame-Options");
+      // Previews stay out of search on every page and redirect.
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

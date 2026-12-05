@@ -42,6 +42,15 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-40242229-2b6-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "increase-image-size-preview"
+database_id = "3677d6dd-455b-470b-9cde-49c99aa34970"
+
+[[env.preview.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "increase-image-uploads-preview"
+
 [env.production]
 name = "shipsite-site-prj-40242229-2b6-increase-image"
 workers_dev = true
@@ -61,3 +70,12 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-40242229-2b6-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "increase-image-size"
+database_id = "5593f183-a017-470d-b7b9-74de8e5165bd"
+
+[[env.production.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "increase-image-uploads"

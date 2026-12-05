@@ -10,24 +10,80 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Header / footer chrome
+  home: "Home",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+
+  // Tool: drop zone and file choice
+  dropZoneLabel: "Drop an image here or choose a file",
+  dropTitle: "Drop an image here",
+  dropHint: "JPG, PNG or WebP · up to 20MB",
+  chooseImage: "Choose image",
+  changeImage: "Choose another image",
+  selectedFile: "Selected: {name}",
+  removeImage: "Remove image",
+
+  // Tool: scale chips and run
+  enlargeBy: "Enlarge by",
+  scale2x: "2x",
+  scale4x: "4x",
+  scale8x: "8x",
+  readback: "{inW} × {inH} → {outW} × {outH} px",
+  runReady: "Upscale this image",
+  runNotReady: "Choose an image first",
+  runWorking: "Upscaling…",
+  privacyInline: "Runs on your device — nothing is uploaded.",
+
+  // Tool: progress stages
+  stageReading: "Reading your image…",
+  stageUpscaling: "Upscaling your image…",
+  stageSharpening: "Rebuilding edges and detail…",
+  stageEncoding: "Finishing the file…",
+  progressLabel: "Upscale progress",
+
+  // Tool: result
+  loupeLabel: "Before and after comparison",
+  labOriginal: "Original · {w} × {h}",
+  labEnlarged: "Enlarged · {w} × {h}",
+  compareHandle: "Compare",
+  resultMeta: "Output {w} × {h} px · {mb} MB PNG · no watermark",
+  downloadFree: "Download free",
+  seePro: "Need 100MB uploads and face enhancement? See Pro",
+  startOver: "Enlarge another image",
+
+  // Tool: errors (honest states, each beside the control that caused it)
+  errTooLarge: "This file is over 20MB. Pro accepts uploads up to 100MB.",
+  errFormat: "That format is not supported. Use JPG, PNG or WebP.",
+  errEmpty: "That file could not be read as an image. Try another file.",
+  errMemory: "This enlargement outgrew your device's memory at {scale}. Try a lower multiplier, or take this job to Pro's cloud, which handles big originals up to 4000×4000 px.",
+  errGeneric: "The enlargement failed before a result existed. Nothing was changed — try again.",
+  errRetry: "Try again",
+
+  // Paywall offers (offer copy comes from the pricing contract; these are the frames)
+  offerResultTitle: "Your result is ready — keep the free one, or let Pro do more",
+  offerWaitTitle: "Big enlargement? Pro's cloud finishes this in about a minute",
+  offerLimitTitle: "This file is past the free upload limit",
+  freeSecondsLabel: "On your device",
+  paidSecondsLabel: "On Pro's cloud",
+  // Contact form
+  contactEmail: "Your email (for the reply)",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Your message was sent. The owner reads every message and replies by email.",
+  contactFail: "The message could not be sent. Try again, or write to the owner later.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ * for that market, not translated word for word. A key left out shows the
+ * primary text. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
@@ -38,7 +94,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.selectedFile, { name: "cat.jpg" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

@@ -2,6 +2,7 @@
 import type { CapabilityContract, CapabilityRunner } from "./capability-runtime";
 import { run as fileTransform } from "./capability-ops/file-transform";
 import { run as textTransform } from "./capability-ops/text-transform";
+import { run as upscale } from "./capability-ops/upscale";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
@@ -182,7 +183,7 @@ export const capabilityContracts: CapabilityContract[] = [
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "browser-upscale": fileTransform,
+  "browser-upscale": upscale,
   "contact-form": textTransform,
 };
 

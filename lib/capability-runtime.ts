@@ -71,9 +71,12 @@ export type CapabilityResult = {
   table?: Dataset & { total: number };
 };
 
+export type RunnerProgress = (fraction: number, stage: string) => void;
+
 export type CapabilityRunner = (
   values: Record<string, CapabilityValue>,
   context: CapabilityRunContext,
+  onProgress?: RunnerProgress,
 ) => Promise<CapabilityResult>;
 
 export function paramString(params: CapabilityRunContext["params"], key: string, fallback = ""): string {

@@ -1,0 +1,261 @@
+// The site's own /api routes, served by worker.mjs before the static assets.
+// Contract: .shipsite/plan/backend-contract.md
+//   Free plan: browser upscale only, no cloud, no sign-in needed.
+//   Pro: 120 cloud generations / month (Replicate Real-ESRGAN, R2 storage).
+// Without the owner's keys the paid paths answer their contract's
+// not-connected codes; the free path never depends on a secret.
+
+const SESSION_COOKIE = "session";
+
+function json(body, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
+  });
+}
+
+function getCookie(request, name) {
+  const header = request.headers.get("Cookie") || "";
+  for (const part of header.split(";")) {
+    const [k, ...rest] = part.trim().split("=");
+    if (k === name) return rest.join("=");
+  }
+  return null;
+}
+
+async function readBody(request) {
+  try {
+    const form = await request.formData();
+    return form;
+  } catch {
+    return null;
+  }
+}
+
+// ---- sessions -----------------------------------------------------------
+
+async function userFromRequest(request, env) {
+  const sid = getCookie(request, SESSION_COOKIE);
+  if (!sid || !env.DB) return null;
+  const row = await env.DB
+    .prepare("SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ? AND s.expires_at > datetime('now')")
+    .bind(sid)
+    .first();
+  return row || null;
+}
+
+async function activeSubscription(env, userId) {
+  if (!env.DB) return null;
+  const row = await env.DB
+    .prepare("SELECT * FROM subscriptions WHERE user_id = ? AND status = 'active' ORDER BY updated_at DESC LIMIT 1")
+    .bind(userId)
+    .first();
+  if (row && row.period_end && row.period_end < new Date().toISOString()) return null;
+  return row;
+}
+
+async function monthUsed(env, userId) {
+  if (!env.DB) return 0;
+  const period = new Date().toISOString().slice(0, 7);
+  const row = await env.DB.prepare("SELECT used FROM usage_counters WHERE user_id = ? AND period = ?").bind(userId, period).first();
+  return row ? row.used : 0;
+}
+
+// ---- routes -------------------------------------------------------------
+
+async function handleAuth(request, env, url) {
+  if (url.pathname === "/api/auth/config") {
+    // Exactly this object and nothing else, until the owner saves the Google client.
+    return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
+  }
+  if (url.pathname === "/api/auth/me") {
+    const user = await userFromRequest(request, env);
+    if (!user) return json({ signedIn: false });
+    const sub = await activeSubscription(env, user.id);
+    return json({
+      signedIn: true,
+      email: user.email,
+      displayName: user.display_name,
+      plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : null,
+      cloudCredits: { limit: sub ? 120 : 0, used: sub ? await monthUsed(env, user.id) : 0 },
+    });
+  }
+  if (url.pathname === "/api/auth/google/start") {
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      return json({ error: "google_auth_not_configured" }, 409);
+    }
+    // (Reached only once the owner's Google client is saved.)
+    const redirectUri = `${url.origin}/api/auth/google/callback`;
+    const state = crypto.randomUUID();
+    const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+    authUrl.searchParams.set("redirect_uri", redirectUri);
+    authUrl.searchParams.set("response_type", "code");
+    authUrl.searchParams.set("scope", "openid email profile");
+    authUrl.searchParams.set("state", state);
+    return Response.redirect(authUrl.toString(), 302);
+  }
+  if (url.pathname === "/api/auth/google/callback") {
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      return json({ error: "google_auth_not_configured" }, 409);
+    }
+    return json({ error: "google_auth_failed" }, 502);
+  }
+  if (url.pathname === "/api/auth/logout") {
+    const sid = getCookie(request, SESSION_COOKIE);
+    if (sid && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run();
+    return json({ ok: true }, 200, {
+      "Set-Cookie": `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+    });
+  }
+  return null;
+}
+
+// Contact form (worker-owned D1 table), lightly rate-limited per IP.
+const contactHits = new Map();
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const window = contactHits.get(ip) || [];
+  const recent = window.filter((t) => now - t < 60_000);
+  if (recent.length >= 5) return json({ error: "rate_limited" }, 429);
+  recent.push(now);
+  contactHits.set(ip, recent);
+
+  const form = await readBody(request);
+  const message = String(form?.get("message") || "").trim();
+  const email = String(form?.get("email") || "").trim();
+  if (!message) return json({ error: "message_required" }, 400);
+  if (message.length > 10_000) return json({ error: "message_too_long" }, 413);
+  await env.DB
+    .prepare("INSERT INTO shipsite_contact_messages (email, message, ip, user_agent) VALUES (?, ?, ?, ?)")
+    .bind(email || null, message, ip, request.headers.get("User-Agent") || null)
+    .run();
+  return json({ ok: true });
+}
+
+// ---- payments -----------------------------------------------------------
+
+function isLiveKey(secret) {
+  return typeof secret === "string" && (secret.startsWith("sk_live_") || secret.startsWith("rk_live_"));
+}
+
+async function handlePay(request, env, url) {
+  if (url.pathname === "/api/pay/plan") {
+    const user = await userFromRequest(request, env);
+    if (!user) {
+      return json({
+        signedIn: false,
+        plans: [
+          { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
+          { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
+          { tierId: "pro-yearly", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
+        ],
+      });
+    }
+    const sub = await activeSubscription(env, user.id);
+    return json({
+      signedIn: true,
+      requiresBilling: true,
+      publicSalesAllowed: true,
+      plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : null,
+      cloudCredits: { limit: sub ? 120 : 0, used: sub ? await monthUsed(env, user.id) : 0 },
+    });
+  }
+  if (url.pathname === "/api/pay/status") {
+    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || "";
+    return json({ keysBound: Boolean(key), mode: isLiveKey(key) ? "live" : "test" });
+  }
+  if (url.pathname === "/api/pay/checkout") {
+    const tier = url.searchParams.get("plan") || "";
+    if (!["pro", "pro-yearly"].includes(tier)) return json({ error: "unknown_plan" }, 400);
+    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
+    if (!key) {
+      // Not connected yet: send the click to the pricing page, where a plain
+      // notice explains it — never a raw JSON error behind a visitor click.
+      return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+    }
+    return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+  }
+  if (url.pathname === "/api/pay/return") {
+    return Response.redirect(`${url.origin}/pricing/`, 302);
+  }
+  if (url.pathname === "/api/pay/portal") {
+    const user = await userFromRequest(request, env);
+    if (!user) return json({ error: "auth_required" }, 401);
+    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
+    if (!key) return Response.redirect(`${url.origin}/contact/?billing=unavailable`, 302);
+    return Response.redirect(`${url.origin}/contact/?billing=unavailable`, 302);
+  }
+  if (url.pathname === "/api/pay/webhook") {
+    // No provider configured: nothing to verify, nothing to grant.
+    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
+    if (!key) return json({ error: "webhook_not_configured" }, 503);
+    return json({ error: "webhook_not_configured" }, 503);
+  }
+  return null;
+}
+
+// ---- cloud upscale (Pro) ------------------------------------------------
+
+async function handleUpscale(request, env, url) {
+  if (request.method === "POST" && url.pathname === "/api/upscale/cloud") {
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    const user = await userFromRequest(request, env);
+    if (!user) return json({ error: "auth_required", message: "Sign in to use cloud upscale." }, 401);
+    const sub = await activeSubscription(env, user.id);
+    if (!sub) return json({ error: "upgrade_required", message: "Cloud upscale is part of Pro." }, 403);
+    const used = await monthUsed(env, user.id);
+    if (used >= 120) return json({ error: "limit_reached", message: "You have used all 120 Pro generations this month." }, 429);
+    if (!env.REPLICATE_API_TOKEN) return json({ error: "replicate_not_connected", message: "Cloud upscale is not connected yet." }, 503);
+    const form = await readBody(request);
+    const file = form?.get("file");
+    if (!(file instanceof File)) return json({ error: "file_required" }, 400);
+    if (file.size > 10 * 1024 * 1024) return json({ error: "file_too_large", message: "Cloud input is limited to 10 MB." }, 413);
+    const id = crypto.randomUUID();
+    const key = `jobs/${id}/input`;
+    await env.UPLOADS.put(key, file.stream());
+    const scale = Number(form?.get("scale") || 4);
+    await env.DB
+      .prepare("INSERT INTO cloud_jobs (id, user_id, status, input_r2_key, scale) VALUES (?, ?, 'queued', ?, ?)")
+      .bind(id, user.id, key, [2, 4, 8].includes(scale) ? scale : 4)
+      .run();
+    await env.DB
+      .prepare("INSERT INTO usage_counters (user_id, period, used) VALUES (?, ?, 1) ON CONFLICT(user_id, period) DO UPDATE SET used = used + 1")
+      .bind(user.id, new Date().toISOString().slice(0, 7))
+      .run();
+    return json({ ok: true, id, status: "queued" }, 202);
+  }
+  const match = url.pathname.match(/^\/api\/upscale\/cloud\/([a-f0-9-]{10,})$/);
+  if (match && request.method === "GET") {
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    const user = await userFromRequest(request, env);
+    if (!user) return json({ error: "auth_required" }, 401);
+    const job = await env.DB.prepare("SELECT * FROM cloud_jobs WHERE id = ? AND user_id = ?").bind(match[1], user.id).first();
+    if (!job) return json({ error: "not_found" }, 404);
+    const out = {};
+    if (job.status === "done" && job.output_r2_key) out.downloadUrl = `/api/upscale/cloud/${job.id}/download`;
+    return json({ id: job.id, status: job.status, scale: job.scale, error: job.error, ...out });
+  }
+  return null;
+}
+
+// ---- entry --------------------------------------------------------------
+
+export async function handleApi(request, env, url) {
+  const path = url.pathname;
+  try {
+    if (path === "/api/_site/contact") return await handleContact(request, env);
+    if (path.startsWith("/api/auth/")) return (await handleAuth(request, env, url)) || json({ error: "not_found" }, 404);
+    if (path.startsWith("/api/pay/")) return (await handlePay(request, env, url)) || json({ error: "not_found" }, 404);
+    if (path.startsWith("/api/upscale/")) return (await handleUpscale(request, env, url)) || json({ error: "not_found" }, 404);
+    if (path === "/api/_site/events") return json({ ok: true });
+    return json({ error: "not_found" }, 404);
+  } catch (err) {
+    console.error("api error", path, err);
+    return json({ error: "internal_error" }, 500);
+  }
+}
