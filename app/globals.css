@@ -89,6 +89,7 @@ a {
 }
 
 .site-nav {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -163,6 +164,13 @@ a {
 .footer-note {
   margin: 40px 0 0;
   max-width: 68ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.footer-updated {
+  margin: 12px 0 0;
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--muted);

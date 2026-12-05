@@ -31,7 +31,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <p className="plan-price">
                 $0 <small>forever</small>
               </p>
-              <p className="plan-terms">No sign-up, no monthly count.</p>
               <ul>
                 <li>2x, 4x and 8x enlargement in your browser</li>
                 <li>Files up to 20MB</li>
