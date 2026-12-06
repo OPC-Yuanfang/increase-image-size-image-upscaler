@@ -23,7 +23,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ) : (
             <BrandMark />
           )}
-          <span className="brand-name">{config.brandName}</span>
+          <span className="brand-name" data-wordmark={config.brandShort ?? config.brandName}>{config.brandShort ?? config.brandName}</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
           {config.nav.map((link) => {
