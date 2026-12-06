@@ -1,0 +1,82 @@
+{
+  "title": "Free Image Upscaler — No Sign-Up, No Queue, In Your Browser",
+  "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
+  "h1": "Free Image Upscaler: Enlarge Your Image Right Now, In Your Browser",
+  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale, compare the result and download, starting this second. Nothing you upload leaves your device.",
+  "ctas": [
+    {
+      "label": "Open the free upscaler",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-free-means",
+      "title": "What \"free\" actually means here",
+      "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works."
+    },
+    {
+      "id": "how-to-upscale",
+      "title": "How to upscale an image in three steps",
+      "body": "The guide below mirrors the live tool exactly — every step you read is a control you will see.",
+      "items": [
+        {
+          "title": "1. Upload your low-resolution image",
+          "body": "Drag the file onto the upload area or pick it from your device. The preview appears straight away, and the tool reads its current dimensions so you know your starting point."
+        },
+        {
+          "title": "2. Pick a scale from 2x to 8x",
+          "body": "Choose how much larger you want the image: 2x for a gentle enlargement, up to 8x for the full range the tool offers. The estimated output size is shown beside the choice, so you can judge before you commit."
+        },
+        {
+          "title": "3. Compare before and after, then download",
+          "body": "When processing finishes, slide between the original and the enlarged version to check the detail for yourself. Happy with it? Download the full-size file — the complete result, not a preview or a watermarked copy."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "Real before-and-after examples",
+      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours.",
+      "items": [
+        {
+          "title": "Compare the detail, not the size",
+          "body": "Each example shows the original beside the enlargement at the same on-screen size, so you are comparing sharpness rather than dimensions. Look at edges, text and faces — the places enlargement usually fails first."
+        }
+      ]
+    },
+    {
+      "id": "free-or-cloud",
+      "title": "When free is enough — and when the cloud lane helps",
+      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page."
+    },
+    {
+      "id": "keep-going",
+      "title": "Ready when you are",
+      "body": "You have read the whole flow — the tool takes about as long to use. Upload your image and see the comparison for yourself. If you want to go deeper on getting a sharper result rather than just a bigger one, the increase image resolution guide covers the settings that matter. And if you find yourself needing bigger files or faster finishes regularly, the Pro plans are on the pricing page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. The browser upscaler costs nothing and carries no watermark on the download. The only paid thing on this site is the optional Pro cloud lane, which exists for larger files, stronger models and faster finishes."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Not for the free tool. You can upload, enlarge and download without ever creating an account — sign-in only comes into play if you choose to buy Pro, and checkout handles it then."
+    },
+    {
+      "question": "What file sizes and scales work?",
+      "answer": "You can enlarge from 2x to 8x. How large an image the free tool can process is set by your device's memory rather than by an artificial limit — a modern laptop or phone handles everyday photos without trouble. If a file is too big for your device, the cloud lane accepts larger inputs."
+    },
+    {
+      "question": "Is my image uploaded anywhere?",
+      "answer": "No — not on the free tier. The enlargement runs entirely in your browser, so the file stays on your device from upload to download. Only the paid cloud lane sends an image anywhere, and only when you choose it."
+    }
+  ]
+}

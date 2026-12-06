@@ -210,9 +210,24 @@
       "copyContractRef": "copy:8e6247fc310dcb19d3b040ada96125e08443a5bcc5eeea3b57a1bedc4052d51e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/free-image-upscaler/",
+      "contentKey": "free-image-upscaler",
+      "role": "guide",
+      "title": "Free Image Upscaler — No Sign-Up, No Queue, In Your Browser",
+      "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
+      "index": true,
+      "navLabel": "Free Upscaler",
+      "lastModified": "2026-12-06",
+      "canonical": "/free-image-upscaler/"
     }
   ],
   "nav": [
+    {
+      "label": "Free Upscaler",
+      "href": "/free-image-upscaler/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
