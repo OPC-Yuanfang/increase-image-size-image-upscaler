@@ -141,15 +141,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         return;
       }
       // The browser's decoder is the real arbiter of "supported format":
-      // MIME strings vary in the wild ("" from some sources, "image/jpg" as
-      // the common JPEG alias), so this gate only refuses what is clearly
-      // not an image and lets createImageBitmap decide the rest (P17: only
-      // what truly cannot be done stops the job).
-      if (chosen.type && !chosen.type.toLowerCase().startsWith("image/")) {
-        setError(t.errFormat);
-        setPhase("error");
-        return;
-      }
+      // MIME strings vary in the wild ("", "application/octet-stream" from
+      // generated or renamed files, "image/jpg" as the common JPEG alias),
+      // so no type string is refused here — measure()'s createImageBitmap
+      // decides, and only a file it cannot decode errors (P17: only what
+      // truly cannot be done stops the job).
       setFile(chosen);
       setSourceUrl((old) => {
         if (old) URL.revokeObjectURL(old);
@@ -296,21 +292,26 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             </p>
           ) : null}
 
-          <div className="chips" role="group" aria-label={t.enlargeBy}>
+          {/* The multiplier is a native radio group styled as the tool's chips
+              (one field the acceptance contract can set, parity T3's chips):
+              native radios keep keyboard arrows, forms semantics and screen
+              readers working; the visible face is the chip label itself. */}
+          <div className="chips" role="radiogroup" aria-label={t.enlargeBy} data-tool-input="scale">
             <span className="chips-label">{t.enlargeBy}</span>
             {(srcW > 0 && outputFits(16, srcW, srcH) ? SCALES : SCALES.filter((value) => value !== 16)).map((value) => {
               const allowed = srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
               return (
-                <button
-                  key={value}
-                  type="button"
-                  data-tool-input="scale"
-                  aria-pressed={scale === value}
-                  className={allowed ? "chip" : "chip chip-limit"}
-                  onClick={() => chooseScale(value, srcW, srcH)}
-                >
+                <label key={value} className={allowed ? "chip" : "chip chip-limit"} data-on={scale === value || undefined}>
+                  <input
+                    type="radio"
+                    name="upscale-scale"
+                    value={value}
+                    checked={scale === value}
+                    onChange={() => chooseScale(value, srcW, srcH)}
+                    className="chip-radio"
+                  />
                   {value === 2 ? t.scale2x : value === 4 ? t.scale4x : value === 8 ? t.scale8x : t.scale16x}
-                </button>
+                </label>
               );
             })}
           </div>

@@ -1,6 +1,5 @@
 import {
   formatBytes,
-  paramList,
   paramNumber,
   type CapabilityResult,
   type CapabilityRunContext,
@@ -151,7 +150,6 @@ export async function run(
   if (!file) return { status: "empty", message: "Choose an image first." };
 
   const maxBytes = paramNumber(context.params, "maxInputBytes", 20 * 1024 * 1024);
-  const accept = paramList(context.params, "acceptMimeTypes");
 
   if (file.size > maxBytes) {
     return {
@@ -160,16 +158,12 @@ export async function run(
       detail: "oversize",
     };
   }
-  // Same gate as the tool's pick(): the decoder is the arbiter, MIME aliases
-  // like "image/jpg" and any image/* type pass, clearly non-image types are
-  // refused here too (defense in depth behind the UI gate).
-  if (accept.length && file.type && !file.type.toLowerCase().startsWith("image/")) {
-    return {
-      status: "error",
-      message: "That format is not supported. Use JPG, PNG or WebP.",
-      detail: "format",
-    };
-  }
+  // The decoder is the arbiter of "supported format": MIME strings vary in
+  // the wild ("", "application/octet-stream" from generated or renamed
+  // files, "image/jpg" as the common JPEG alias), so no type string is
+  // refused here — createImageBitmap below decides, and a file it cannot
+  // decode answers detail "decode" (P17: only what truly cannot be done
+  // stops the job).
 
   onProgress?.(0.04, "reading");
   let bitmap: ImageBitmap;

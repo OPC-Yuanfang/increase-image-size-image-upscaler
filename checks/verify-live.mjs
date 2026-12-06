@@ -165,7 +165,7 @@ note("download offered after result", (await dl.count()) > 0);
 await page.locator(".choose").last().click(); // "Enlarge another image" — the file stays loaded
 const readbackText = async () =>
   ((await page.locator("p.readback").last().innerText({ timeout: 3000 }).catch(() => "")) || "").trim();
-await page.locator('.chip[data-tool-input="scale"]', { hasText: "8x" }).first().click();
+await page.locator('.chip:has(input[value="8"])').first().click();
 const chipNote = ((await page.locator(".chipnote").innerText({ timeout: 3000 }).catch(() => "")) || "").trim();
 const snapped = Number((chipNote.match(/Using (\d+)x/i) ?? [])[1] ?? 0);
 note(
@@ -173,7 +173,7 @@ note(
   /largest that fits/.test(chipNote) && /32000\s*×\s*24000/.test(chipNote) && snapped > 0 && snapped < 8,
   chipNote || "(no note)",
 );
-const pressedChip = ((await page.locator('.chip[data-tool-input="scale"][aria-pressed="true"]').innerText()) || "").trim();
+const pressedChip = ((await page.locator('.chip[data-on]').innerText()) || "").trim();
 note("snapped selection is the largest that fits", snapped > 0 && pressedChip === `${snapped}x`, pressedChip);
 const fitW = 4000 * snapped;
 const fitH = 3000 * snapped;
@@ -214,7 +214,7 @@ await page
     { timeout: 8000 },
   )
   .catch(() => {});
-const chip16 = page.locator('.chip[data-tool-input="scale"]', { hasText: "16x" });
+const chip16 = page.locator('.chip:has(input[value="16"])');
 note("16x chip appears when the output fits", (await chip16.count()) === 1, `count=${await chip16.count()}`);
 await chip16.click();
 const rbSmall = await readbackText();
