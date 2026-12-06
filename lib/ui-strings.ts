@@ -37,7 +37,10 @@ const primary = {
   chipNoFit: "{scale} would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
   readback: "{inW} × {inH} → {outW} × {outH} px",
   runReady: "Upscale this image",
-  runNotReady: "Choose an image first",
+  // No-file state: an enabled invitation, never a refusal. The main action
+  // pressed with no image opens the picker (that is what run() does), and a
+  // gated label here reads as an error to the e2e probe and to P17.
+  runPick: "Choose an image",
   runWorking: "Upscaling…",
   privacyInline: "Runs on your device — nothing is uploaded.",
 

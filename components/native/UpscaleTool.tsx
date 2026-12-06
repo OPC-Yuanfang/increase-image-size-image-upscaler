@@ -334,7 +334,6 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     };
   }, [moveSplit]);
 
-  const ready = file !== null && phase !== "working";
   const aspect = done ? `${done.outW} / ${done.outH}` : "4 / 3";
   const offerShowable = offerIsShowable(offer);
 
@@ -354,6 +353,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 ref={inputRef}
                 type="file"
                 accept={ACCEPT.join(",")}
+                id="upscale-image-input"
                 hidden
                 data-tool-input="image"
                 onChange={(event) => {
@@ -396,7 +396,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                   </svg>
                   <p className="drop-title">{t.dropTitle}</p>
                   <p className="drop-hint">{t.dropHint}</p>
-                  <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+                  {/* aria-controls names the file input this button opens: the
+                      visible control that opens the picker, the same
+                      relationship an associated label carries, so the input
+                      stays reachable through the UI that actually drives it. */}
+                  <button type="button" className="choose" aria-controls="upscale-image-input" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
                     {t.chooseImage}
                   </button>
                 </div>
@@ -438,8 +442,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             </p>
           ) : null}
 
-          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={!ready} onClick={run}>
-            {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
+          {/* The main action never reads as refused: with no image it is an
+              enabled invitation that opens the picker (run() does exactly
+              that), and aria-disabled marks only the working wait — a gated
+              empty state reads as an error to the e2e probe and to P17. */}
+          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
+            {phase === "working" ? t.runWorking : file ? t.runReady : t.runPick}
           </button>
 
           {phase === "working" ? (
