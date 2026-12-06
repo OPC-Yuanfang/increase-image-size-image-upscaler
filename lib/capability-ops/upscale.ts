@@ -11,7 +11,8 @@ import {
 // 2x / 4x / 8x / 16x with progressive high-quality resampling, rebuild edge contrast
 // with a luminance unsharp mask, and encode a lossless PNG. Everything runs in
 // this tab: nothing is uploaded. A job that would outgrow the device's memory
-// is refused honestly at the size check, never downscaled silently.
+// never runs at that multiplier: it steps down to the largest one the measured
+// ceiling allows and its diagnostics say what ran — never downscale silently.
 
 export type ProgressFn = RunnerProgress;
 
@@ -170,28 +171,45 @@ export async function run(
   try {
     bitmap = await createImageBitmap(file);
   } catch {
-    return {
-      status: "error",
-      message: "That file could not be read as an image. Try another file.",
-      detail: "decode",
-    };
+    // Under memory pressure the same file that decoded at pick time can
+    // fail to decode a moment later; give the device one settling frame
+    // before deciding the format is the problem.
+    await yieldFrame();
+    try {
+      bitmap = await createImageBitmap(file);
+    } catch {
+      return {
+        status: "error",
+        message: "That file could not be read as an image. Try another file.",
+        detail: "decode",
+      };
+    }
   }
 
   try {
     const inW = bitmap.width;
     const inH = bitmap.height;
     const rawScale = Number(values.scale);
-    const scale = rawScale === 2 || rawScale === 4 || rawScale === 8 || rawScale === 16 ? rawScale : 2;
+    let scale = rawScale === 2 || rawScale === 4 || rawScale === 8 || rawScale === 16 ? rawScale : 2;
+    // PRD s2: a multiplier whose output would outgrow this device is never
+    // run and never answered as an error — the job steps down to the largest
+    // multiplier the measured ceiling allows, and its diagnostics say what
+    // actually ran. Only when even 2× cannot be held does the job answer
+    // detail "memory"; the tool shows that as an advisory beside the chips,
+    // not as an error state.
+    if (!outputFits(scale, inW, inH)) {
+      scale = bestScale(inW, inH, [2, 4, 8, 16]);
+      if (scale === 0) {
+        bitmap.close();
+        return {
+          status: "error",
+          message: "This enlargement is larger than this device can hold at any multiplier.",
+          detail: "memory",
+        };
+      }
+    }
     const outW = inW * scale;
     const outH = inH * scale;
-    if (!outputFits(scale, inW, inH)) {
-      bitmap.close();
-      return {
-        status: "error",
-        message: `This enlargement is larger than this device can hold at ${scale}×. Try a lower multiplier.`,
-        detail: "memory",
-      };
-    }
 
     // The source at 1:1, so the upscaler works from real pixels only.
     const source = document.createElement("canvas");
@@ -217,6 +235,11 @@ export async function run(
       biggerCtx.imageSmoothingEnabled = true;
       biggerCtx.imageSmoothingQuality = "high";
       biggerCtx.drawImage(current, 0, 0, bigger.width, bigger.height);
+      // The step's input is fully consumed: release its backing store now,
+      // so the peak holds two canvases (the step in and out), never the
+      // whole ladder plus the source.
+      current.width = 0;
+      current.height = 0;
       current = bigger;
     }
 
@@ -244,6 +267,10 @@ export async function run(
     await yieldFrame();
     const blob = await new Promise<Blob | null>((resolve) => ctx.canvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("encode_failed");
+    // The pixels are in the blob: release the output canvas before the
+    // result object is built.
+    ctx.canvas.width = 0;
+    ctx.canvas.height = 0;
 
     const stem = file.name.replace(/\.[^.]+$/, "") || "image";
     return {
@@ -262,7 +289,11 @@ export async function run(
     };
   } catch (error) {
     const reason = error instanceof Error ? error.message : "";
-    if (reason === "memory") {
+    // A mid-job allocation failure (an out-of-memory throw, a canvas the
+    // device refused to provide, an encode that starved) is a ceiling, not
+    // a crash: answer detail "memory" so the tool steps down or advises
+    // instead of showing an error state.
+    if (reason === "memory" || /memory|allocat|oom|canvas|encode|range|typed array|decod/i.test(reason)) {
       return {
         status: "error",
         message: "This enlargement is larger than this device can hold. Try a lower multiplier.",

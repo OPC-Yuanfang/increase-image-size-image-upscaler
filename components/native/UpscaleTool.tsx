@@ -55,6 +55,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const inputRef = useRef<HTMLInputElement>(null);
   const loupeRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  // The pick's measurement is in flight until its ceiling probe decides
+  // what this device can hold; run() settles it before promising anything.
+  const measuring = useRef<Promise<{ decoded: boolean }> | null>(null);
+  // Only the newest pick's measurement may write state: a file picked while
+  // a previous one is still measuring must never inherit its dimensions.
+  const measureToken = useRef(0);
 
   // Clears the job's outcome but keeps the picked file and its measured
   // dimensions, so the readback estimate survives a multiplier change.
@@ -118,11 +124,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // readback can estimate the output before the job ever runs (parity T3:
   // the live readback Nero shows is the baseline here).
   const measure = useCallback(
-    async (chosen: File) => {
+    async (chosen: File): Promise<{ decoded: boolean }> => {
+      const token = ++measureToken.current;
       try {
         const bitmap = await createImageBitmap(chosen);
         const w = bitmap.width;
         const h = bitmap.height;
+        if (measureToken.current !== token) return { decoded: false };
         setSrcW(w);
       setSrcH(h);
       bitmap.close();
@@ -132,15 +140,19 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       // multiplier picked before the dimensions were known is constrained,
       // the same as a fresh chip click.
       measureDeviceCeiling(w, h, SCALES);
+      if (measureToken.current !== token) return { decoded: false };
       chooseScale(scale, w, h);
+      return { decoded: true };
       } catch {
         // The browser could not decode this file: say so now, not after a
         // run that would fail the same way (P6: the error is explicit and
         // inline; the state contract's error means unsupported or undecodable).
+        if (measureToken.current !== token) return { decoded: false };
         setSrcW(0);
         setSrcH(0);
         setError(t.errFormat);
         setPhase("error");
+        return { decoded: false };
       }
     },
     [chooseScale, scale],
@@ -166,7 +178,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(chosen);
       });
-      void measure(chosen);
+      // Keep the promise: run() settles it first, so a visitor (or a
+      // real-use driver) who presses the main action the instant the file
+      // is chosen still gets the ceiling-constrained multiplier and does
+      // not race the probe for the same memory.
+      measuring.current = measure(chosen);
+      void measuring.current;
     },
     [reset, measure, t],
   );
@@ -180,6 +197,26 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       inputRef.current?.click();
       return;
     }
+    // Settle the pick's measurement first: its ceiling probe decides which
+    // multipliers this device truly holds, and this click may arrive while
+    // it is still in flight — the run must use the constrained multiplier
+    // and must not race the probe for the same memory.
+    if (measuring.current) {
+      const settled = await measuring.current.catch(() => ({ decoded: false }));
+      measuring.current = null;
+      // An undecodable file was already answered at pick — its inline error
+      // stands, and running would only repeat it without dimensions to work
+      // from. A measurement superseded by a newer pick stays quiet too.
+      if (!settled.decoded) return;
+    }
+    // PRD s2: when no multiplier's output fits this device, the answer is
+    // the advisory beside the chips and the run stays idle — never an error
+    // state, and the button stays live for a smaller image.
+    if (srcW > 0 && srcH > 0 && bestScale(srcW, srcH, SCALES) === 0) {
+      setChipNote(formatMessage(t.chipNoFit, { scale: `${scale}x`, w: srcW * scale, h: srcH * scale }));
+      setPhase("idle");
+      return;
+    }
     setPhase("working");
     setError("");
     setErrorDetail("");
@@ -187,41 +224,88 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     setFraction(0.02);
     setEtaSeconds(null);
     const started = performance.now();
+    const onProgress = (value: number, label: string) => {
+      setFraction(Math.min(0.98, value));
+      // Remaining-time estimate beside the stage bar (parity T5), honest
+      // to the pace this device has shown so far.
+      if (value >= 0.08) {
+        const elapsed = (performance.now() - started) / 1000;
+        setEtaSeconds(Math.max(1, Math.round((elapsed / value) * (1 - value))));
+      }
+      if (label === "reading") setStage(t.stageReading);
+      else if (label === "upscaling") setStage(t.stageUpscaling);
+      else if (label === "sharpening") setStage(t.stageSharpening);
+      else if (label === "encoding") setStage(t.stageEncoding);
+    };
+    const params = { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } };
     try {
-      const result = await upscaleRun(
-        { image: file, scale: String(scale) },
-        { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } },
-        (value, label) => {
-          setFraction(Math.min(0.98, value));
-          // Remaining-time estimate beside the stage bar (parity T5), honest
-          // to the pace this device has shown so far.
-          if (value >= 0.08) {
-            const elapsed = (performance.now() - started) / 1000;
-            setEtaSeconds(Math.max(1, Math.round((elapsed / value) * (1 - value))));
-          }
-          if (label === "reading") setStage(t.stageReading);
-          else if (label === "upscaling") setStage(t.stageUpscaling);
-          else if (label === "sharpening") setStage(t.stageSharpening);
-          else if (label === "encoding") setStage(t.stageEncoding);
-        },
-      );
+      // The ceiling is an advisory, never an error state: the op clamps the
+      // multiplier to the measured ceiling itself, and if the device still
+      // cannot hold the job mid-flight, one retry at 2× runs before anything
+      // is called a failure (PRD s2: prompt the lower multiplier, never
+      // refuse; P17: only what truly cannot be done stops the job).
+      let attempt = scale > 0 ? scale : 2;
+      let result = await upscaleRun({ image: file, scale: String(attempt) }, params, onProgress);
+      if (result.status === "error" && result.detail === "memory" && attempt > 2) {
+        attempt = 2;
+        setStage(t.stageReading);
+        setFraction(0.04);
+        result = await upscaleRun({ image: file, scale: String(attempt) }, params, onProgress);
+      }
       if (result.status === "success" && result.file) {
         setFraction(1);
         setEtaSeconds(null);
+        const dims = dimsFromDiagnostics(result.diagnostics);
         setDone({
           url: result.file.url,
           name: result.file.name,
           bytes: result.file.bytes,
-          ...dimsFromDiagnostics(result.diagnostics),
+          ...dims,
         });
         setSplit(50);
+        // The op may have stepped the multiplier down to what the ceiling
+        // allows — the result's own meta names what really ran. Keep the
+        // chips on the multiplier that ran and note what was asked for, so
+        // the choice survives "Enlarge another image" (the chips remount
+        // then).
+        const ranScale = dims.inW > 0 ? Math.round(dims.outW / dims.inW) : attempt;
+        if (ranScale > 0 && ranScale !== scale) {
+          setScale(ranScale);
+          setChipNote(formatMessage(t.chipLimit, { scale: `${scale}x`, w: dims.inW * scale, h: dims.inH * scale, max: `${ranScale}x` }));
+        }
         setPhase("success");
+      } else if (result.status !== "success") {
+        const detail = result.detail ?? "";
+        setErrorDetail(detail);
+        if (detail === "oversize") {
+          // Pick already refuses over-cap files; this keeps the honest size
+          // error should the op still report one.
+          setError(t.errTooLarge);
+          setEtaSeconds(null);
+          setPhase("error");
+        } else {
+          // The file decoded at pick, so the format is proven: a failure
+          // from here on (a transient re-decode, an allocation, an encode)
+          // is this device, not the visitor's file — the advisory beside the
+          // chips is the honest answer, and the state contract's error stays
+          // reserved for unsupported or undecodable files.
+          if (srcW > 0 && srcH > 0) {
+            setChipNote(formatMessage(t.chipNoFit, { scale: `${scale}x`, w: srcW * scale, h: srcH * scale }));
+          }
+          setFraction(0);
+          setEtaSeconds(null);
+          setStage("");
+          setPhase("idle");
+        }
       } else {
-        const detail = result.status === "error" ? result.detail ?? "" : "";
-        if (detail === "memory") setError(formatMessage(t.errMemory, { scale }));
-        else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
+        // Success is always accompanied by a file; an empty one would be a
+        // defect worth surfacing as a note, never a dead error state.
+        setErrorDetail("empty-result");
+        setChipNote(t.errGeneric);
+        setFraction(0);
         setEtaSeconds(null);
-        setPhase("error");
+        setStage("");
+        setPhase("idle");
       }
     } catch {
       setError(t.errGeneric);
