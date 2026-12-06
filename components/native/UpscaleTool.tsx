@@ -51,6 +51,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const [errorDetail, setErrorDetail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
   const [split, setSplit] = useState(50);
+  const [previewBroken, setPreviewBroken] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const loupeRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -72,6 +73,20 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     setSrcH(0);
     setChipNote("");
   }, [resetJob]);
+
+  // Owner request orq_r1rqno875h (P31): Remove truly removes — the preview's
+  // object URL is revoked and the hidden input cleared, so picking the same
+  // file again fires change instead of appearing to do nothing.
+  const removeFile = useCallback(() => {
+    reset();
+    setFile(null);
+    setPreviewBroken(false);
+    setSourceUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return null;
+    });
+    if (inputRef.current) inputRef.current.value = "";
+  }, [reset]);
 
   // PRD s2: the multiplier is constrained by the output size. A multiplier
   // whose output would outgrow the device (the canvas ceiling, measured when
@@ -242,50 +257,65 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       <div className="toolcard">
         <div className="tool-input">
           {done ? null : (
-            <div
-              className="drop"
-              role="region"
-              aria-label={t.dropZoneLabel}
-              onClick={() => inputRef.current?.click()}
-              onDragOver={(event) => {
-                event.preventDefault();
-                event.currentTarget.classList.add("over");
-              }}
-              onDragLeave={(event) => event.currentTarget.classList.remove("over")}
-              onDrop={(event) => {
-                event.preventDefault();
-                event.currentTarget.classList.remove("over");
-                pick(event.dataTransfer.files?.[0]);
-              }}
-            >
-              <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
-                <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
-                <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
-              </svg>
-              <p className="drop-title">{t.dropTitle}</p>
-              <p className="drop-hint">{t.dropHint}</p>
-              <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
-                {t.chooseImage}
-              </button>
+            <>
+              {/* The hidden input sits outside the drop zone: once a file is
+                  picked the preview below replaces the drop zone, and the
+                  input must still exist for the next pick (re-picking the
+                  same file re-fires change because its value is cleared). */}
               <input
                 ref={inputRef}
                 type="file"
                 accept={ACCEPT.join(",")}
                 hidden
                 data-tool-input="image"
-                onChange={(event) => pick(event.target.files?.[0])}
+                onChange={(event) => {
+                  setPreviewBroken(false);
+                  pick(event.target.files?.[0]);
+                  event.target.value = "";
+                }}
               />
-            </div>
+              {file && sourceUrl && !previewBroken ? (
+                <figure className="preview">
+                  <img src={sourceUrl} alt="" onError={() => setPreviewBroken(true)} />
+                  <figcaption className="fileline">
+                    {formatMessage(t.selectedFile, { name: file.name })}{" "}
+                    <button type="button" className="quiet-link" onClick={removeFile}>
+                      {t.removeImage}
+                    </button>
+                  </figcaption>
+                </figure>
+              ) : (
+                <div
+                  className="drop"
+                  role="region"
+                  aria-label={t.dropZoneLabel}
+                  onClick={() => inputRef.current?.click()}
+                  onDragOver={(event) => {
+                    event.preventDefault();
+                    event.currentTarget.classList.add("over");
+                  }}
+                  onDragLeave={(event) => event.currentTarget.classList.remove("over")}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    event.currentTarget.classList.remove("over");
+                    setPreviewBroken(false);
+                    pick(event.dataTransfer.files?.[0]);
+                  }}
+                >
+                  <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
+                    <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
+                    <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
+                  </svg>
+                  <p className="drop-title">{t.dropTitle}</p>
+                  <p className="drop-hint">{t.dropHint}</p>
+                  <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+                    {t.chooseImage}
+                  </button>
+                </div>
+              )}
+            </>
           )}
-          {file && phase !== "success" ? (
-            <p className="fileline">
-              {formatMessage(t.selectedFile, { name: file.name })}{" "}
-              <button type="button" className="quiet-link" onClick={() => { pick(null); setFile(null); }}>
-                {t.removeImage}
-              </button>
-            </p>
-          ) : null}
           {phase === "error" && error ? (
             <p className="errorline" role="alert">
               {error}

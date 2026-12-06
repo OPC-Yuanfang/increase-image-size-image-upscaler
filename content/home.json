@@ -1,8 +1,8 @@
 {
   "title": "Increase Image Size / Image Upscaler — Free Online, up to 8x",
   "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded, and the enlarged file is yours to download.",
-  "h1": "Increase Image Size / Image Upscaler — enlarge photos up to 8x, free and online",
-  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and the enlarged file downloads free with no watermark. You choose 2x, 4x or 8x, compare before and after, and if you ever need a larger file or the strongest AI model, the paid Pro plan handles that in the cloud.",
+  "h1": "Enlarge photos up to 8x, free and online",
+  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and the enlarged file downloads free with no watermark. You choose 2x, 4x or 8x, compare before and after, and if you ever need a larger file or face enhancement, the paid Pro plan handles that in the cloud.",
   "ctas": [
     {
       "label": "Upscale an image now",
@@ -65,7 +65,7 @@
         },
         {
           "title": "Pro, in the cloud",
-          "body": "A stronger AI model with face enhancement, uploads up to 100MB, input images up to 4000x4000 pixels, 120 generations a month and priority in the queue. [See the plans](/pricing/)."
+          "body": "Face enhancement in the cloud, uploads up to 100MB, input images up to 4000x4000 pixels, 120 generations a month and priority in the queue. [See the plans](/pricing/)."
         },
         {
           "title": "The honest boundary",
@@ -88,7 +88,7 @@
         },
         {
           "title": "Real enhancement, not just stretching",
-          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The AI model here rebuilds edges and faces, and Pro uses the strongest cloud version of it."
+          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here enlarges in progressive steps and rebuilds edge contrast with an unsharp mask as it goes, and Pro adds face enhancement in the cloud."
         }
       ]
     },

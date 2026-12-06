@@ -214,10 +214,6 @@
   ],
   "nav": [
     {
-      "label": "Image Upscaler",
-      "href": "/"
-    },
-    {
       "label": "Pricing",
       "href": "/pricing/"
     }
