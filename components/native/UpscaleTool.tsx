@@ -174,8 +174,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   async function run() {
     if (phase === "working") return;
     if (!file) {
-      setError(t.runNotReady);
-      setPhase("error");
+      // No image yet: pressing the main action opens the picker instead of
+      // flipping the tool into an error state (P17: a missing input is not
+      // a failure — only what truly cannot be done errors).
+      inputRef.current?.click();
       return;
     }
     setPhase("working");
@@ -260,8 +262,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             <>
               {/* The hidden input sits outside the drop zone: once a file is
                   picked the preview below replaces the drop zone, and the
-                  input must still exist for the next pick (re-picking the
-                  same file re-fires change because its value is cleared). */}
+                  input must still exist for the next pick. Its value is left
+                  alone on purpose — the chosen file stays on the input (the
+                  proof of what the visitor gave), and "Remove image" clears
+                  it when they take the file back. */}
               <input
                 ref={inputRef}
                 type="file"
@@ -271,12 +275,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 onChange={(event) => {
                   setPreviewBroken(false);
                   pick(event.target.files?.[0]);
-                  event.target.value = "";
                 }}
               />
               {file && sourceUrl && !previewBroken ? (
                 <figure className="preview">
-                  <img src={sourceUrl} alt="" onError={() => setPreviewBroken(true)} />
+                  <img src={sourceUrl} alt={`Preview of ${file.name}`} onError={() => setPreviewBroken(true)} />
                   <figcaption className="fileline">
                     {formatMessage(t.selectedFile, { name: file.name })}{" "}
                     <button type="button" className="quiet-link" onClick={removeFile}>

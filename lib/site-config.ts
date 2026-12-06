@@ -141,7 +141,6 @@ export type SiteConfig = {
   title: string;
   description: string;
   brandName: string;
-  brandShort?: string;
   domain: string;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
