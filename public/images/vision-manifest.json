@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T15:32:19.252Z",
+  "assets": {
+    "/images/hero-lighttable.png": {
+      "path": "/images/hero-lighttable.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#593829",
+        "#615b56",
+        "#473228",
+        "#5a5552",
+        "#251c17"
+      ],
+      "contentDescription": "Photographic slide mounts lie on a dark wooden surface with a vintage film camera out of focus in the background, shot with shallow depth of field.",
+      "subjectTags": [
+        "photography",
+        "film",
+        "slides",
+        "camera",
+        "wooden-table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "31320bf11f4bd361b261e30e417c62f7"
+    },
+    "/images/laptop-photo-screen.png": {
+      "path": "/images/laptop-photo-screen.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#080a07",
+        "#562918",
+        "#5b4633",
+        "#3b2516",
+        "#110d08"
+      ],
+      "contentDescription": "A laptop on a wooden desk in a dark room displays a web gallery of portrait photos, with a silhouetted person in the foreground and a lamp arm visible.",
+      "subjectTags": [
+        "laptop",
+        "dark-room",
+        "photo-editing",
+        "screen",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "b148bfd81f5124b676749c2d90e199bb"
+    },
+    "/images/old-photo-hands.png": {
+      "path": "/images/old-photo-hands.png",
+      "width": 862,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#484825",
+        "#5a5630",
+        "#333718",
+        "#7a512b",
+        "#7a6d45"
+      ],
+      "contentDescription": "Two hands hold a creased, faded vintage photograph showing three women posed outdoors, against a patterned rug and floral fabric background.",
+      "subjectTags": [
+        "hands",
+        "vintage-photo",
+        "family",
+        "portrait",
+        "film-look"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "b4a8ada7deda5af77120c04688897934"
+    },
+    "/images/phone-photo-gallery.png": {
+      "path": "/images/phone-photo-gallery.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#c7c7cb",
+        "#b9b9bc",
+        "#cdcdd1",
+        "#bdbec1",
+        "#bfc0c3"
+      ],
+      "contentDescription": "A hand holds a smartphone against a white brick wall; the screen shows a grid gallery of travel photos within an app interface.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "photo-gallery",
+        "app",
+        "brick-wall"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "163277d7295bcaaaab0f74038106fca6"
+    },
+    "/images/prints-stack.png": {
+      "path": "/images/prints-stack.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#955c45",
+        "#a69895",
+        "#7a4837",
+        "#c4bdbc",
+        "#b88367"
+      ],
+      "contentDescription": "A person in a peach shirt holds a small stack of printed photographs over a light table with more prints scattered on it; shallow depth of field.",
+      "subjectTags": [
+        "photographs",
+        "hands",
+        "prints",
+        "table",
+        "shallow-focus"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "610f357270d46fe45f7af561bdf2e67c"
+    },
+    "/images/writing-note-laptop.png": {
+      "path": "/images/writing-note-laptop.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a9a9a9",
+        "#555555",
+        "#b4b4b4",
+        "#e6e6e6",
+        "#c7c7c7"
+      ],
+      "contentDescription": "Black and white close-up of hands typing on a laptop keyboard at a desk near a bright window with a blurred city view.",
+      "subjectTags": [
+        "laptop",
+        "typing",
+        "hands",
+        "desk",
+        "black-and-white",
+        "window"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T15:32:19.252Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T15:32:19.252Z"
+  }
+}

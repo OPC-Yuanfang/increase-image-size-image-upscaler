@@ -1,0 +1,16 @@
+{
+  "name": "Increase Image Size Image Upscaler",
+  "short_name": "Increase Image Size Imag",
+  "description": "Free image upscaler that runs in your browser: enlarge 2x–8x with no sign-up, no queue and no watermark, compare before and after, and download the full-size result free.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#10202a",
+  "theme_color": "#10202a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
