@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/hero-lighttable.png",
+    "/images/laptop-photo-screen.png",
+    "/images/old-photo-hands.png",
+    "/images/phone-photo-gallery.png",
+    "/images/prints-stack.png",
+    "/images/vision-manifest.json",
+    "/images/writing-note-laptop.png",
+    "/images/entities/cmp-runs.svg",
+    "/images/entities/cmp-generations.svg",
+    "/images/entities/cmp-upload.svg",
+    "/images/entities/cmp-input.svg",
+    "/images/entities/cmp-face.svg",
+    "/images/entities/cmp-queue.svg"
+  ],
+  "missing": []
+}

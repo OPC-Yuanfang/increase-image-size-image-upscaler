@@ -1,0 +1,113 @@
+// Shared section renderer for the pages that carry approved copy: one
+// section's body, items, steps, table and image, with the markdown links the
+// copy freezes rendered as real anchors.
+
+import type { PageSection } from "@/lib/content";
+
+export type SectionsProps = { sections: PageSection[] };
+
+export function Prose({ text, className }: { text: string; className?: string }) {
+  if (!text) return null;
+  const parts = text.split(/\[([^\]]+)\]\(([^)\s]+)\)/g);
+  if (parts.length === 1 && !className) return <p className="lead">{text}</p>;
+  return (
+    <p className={className || "lead"}>
+      {parts.map((part, i) =>
+        i % 3 === 0 ? (
+          <span key={i}>{part}</span>
+        ) : i % 3 === 1 ? (
+          <a key={i} href={parts[i + 1]}>{part}</a>
+        ) : null,
+      )}
+    </p>
+  );
+}
+
+export function WithLinks({ text }: { text: string }) {
+  if (!text) return null;
+  const parts = text.split(/\[([^\]]+)\]\(([^)\s]+)\)/g);
+  if (parts.length === 1) return <p>{text}</p>;
+  return (
+    <p>
+      {parts.map((part, i) =>
+        i % 3 === 0 ? (
+          <span key={i}>{part}</span>
+        ) : i % 3 === 1 ? (
+          <a key={i} href={parts[i + 1]}>{part}</a>
+        ) : null,
+      )}
+    </p>
+  );
+}
+
+export function SectionBody({ sections, single, midFigure }: SectionsProps & { single: PageSection; midFigure?: React.ReactNode }) {
+  void sections;
+  const s = single;
+  return (
+    <div className={s.items?.length || s.steps?.length ? "section-body split" : "section-body"}>
+      <div className="section-main">
+        <WithLinks text={s.body} />
+        {s.table ? (
+          <div className="table-wrap">
+            <table className="data-table">
+              {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {s.table.columns.map((col) => (
+                    <th key={col} scope="col">{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {s.table.rows.map((row) => (
+                  <tr key={row.cells.join("|")}>
+                    {row.cells.map((cell, i) =>
+                      i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>,
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {s.table.lastCheckedAt ? (
+              <p className="table-note">
+                Checked <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        {s.image ? (
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={s.image.src} alt={s.image.alt} loading="lazy" />
+            {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
+          </figure>
+        ) : null}
+        {midFigure}
+      </div>
+      {s.items?.length || s.steps?.length ? (
+        <div className="list-grid">
+          {s.items?.length ? (
+            <ul className="item-list">
+              {s.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <WithLinks text={item.body} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {s.steps?.length ? (
+            <ol className="step-list">
+              {s.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <WithLinks text={step.body} />
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -1,0 +1,65 @@
+{
+  "title": "Cookie Policy — Increase Image Size Image Upscaler",
+  "description": "Cookie Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Increase Image Size Image Upscaler. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "strictly-necessary-session-cookies-paid-tier-onl",
+      "title": "Strictly Necessary Session Cookies (Paid Tier Only)",
+      "body": "This site sets no sign-in session cookies today. Buying Pro creates an account during the payment provider's checkout, and your billing status is kept by the payment provider's own session, not by a cookie this site stores. If a strictly necessary session cookie is ever needed here, this policy will be updated first."
+    },
+    {
+      "id": "no-functional-analytics-or-advertising-cookies",
+      "title": "No Functional, Analytics Or Advertising Cookies",
+      "body": "No functional, analytics or advertising cookies are used, so there is nothing to opt out of and no consent banner is shown. If such cookies are ever introduced, this policy will be updated first and consent collected as described."
+    },
+    {
+      "id": "aggregate-cookieless-measurement-statement",
+      "title": "Aggregate Cookieless Measurement Statement",
+      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "cookies-set-at-checkout-by-payment-provider",
+      "title": "Cookies Set At Checkout By The Payment Provider",
+      "body": "A purchase never happens on this domain. Checkout opens on the payment provider's own hosted page, where the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require, and where the provider's own privacy notice applies. Those identifiers belong to the provider and this site cannot read them. The provider's page is also the only place a card number is ever typed for a purchase here, because this site has no payment fields of its own. Because there is no cart or marketing system here at all, an unfinished checkout leaves nothing on our side to remind you about."
+    },
+    {
+      "id": "what-the-free-tier-stores-in-your-browser",
+      "title": "What The Free Tier Stores In Your Browser",
+      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and handed back as a download. No part of the site writes to your browser on a normal visit: no localStorage entry, no sessionStorage entry and no indexedDB database is created, and no service worker keeps an offline copy of the page — the only storage-related code here is a reserved split-test helper that stays unused while no page experiment is running. The one file the page holds is the image you chose, kept in the tab's memory only until you replace it or close the tab."
+    },
+    {
+      "id": "blocking-or-clearing-cookies-here",
+      "title": "Blocking Or Clearing Cookies Here",
+      "body": "Every mainstream browser can show which sites stored data, and delete it site by site. Doing that to this site costs you nothing today: with no consent banner, no analytics identifier and no session of our own, there is nothing to re-consent to and no preference to lose. A paid session lives at the payment provider, so clearing this site's data does not touch it, and this site never held it in the first place. A cookie the provider set on its own checkout page is cleared from that provider's site-data entry, not from this one."
+    },
+    {
+      "id": "cookies-and-the-privacy-policy",
+      "title": "How This Page Relates To The Privacy Policy",
+      "body": "Cookies are one data practice among several, and this page covers only that one. The privacy policy is where the site's other data practices are written down: what a cloud job's anonymous summary records and why it holds no file content or name, how long a cloud lane keeps a file, and how to exercise your rights through the contact form. Where the two pages overlap, the privacy policy carries the fuller explanation, and the footer keeps it one link away."
+    },
+    {
+      "id": "asking-about-this-policy",
+      "title": "Asking About This Policy",
+      "body": "Free use creates no account: there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete. An account exists only on the paid side — buying Pro creates it during the payment provider's checkout, the privacy policy's account-email section says what that account holds, and the terms and refund pages cover cancelling the subscription from it. The only place a free visitor's own words sit on our side is a message sent through the contact page, which holds what you typed and the reply address you chose, for as long as answering it takes. Anything to ask, correct or object to on this page starts on that same contact page."
+    },
+    {
+      "id": "sites-this-page-links-out-to",
+      "title": "Pages This Site Links To",
+      "body": "Links can leave this site: the privacy policy, the terms page and any credit for a sample image all point elsewhere, and every site you reach that way makes its own decisions about cookies. This policy stops at our domain. A page you open from here sets what it sets under its own notice, and clearing this site's data never touches what another site stored about you. Sample-image credits, where a page names the source of an example picture, are the same kind of outbound door: the licence lives on the source's page, not here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-05"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "title": "Increase Image Size / Image Upscaler — Free Online, up to 8x",
+  "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded, and the enlarged file is yours to download.",
+  "h1": "Increase Image Size / Image Upscaler — enlarge photos up to 8x, free and online",
+  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and the enlarged file downloads free with no watermark. You choose 2x, 4x or 8x, compare before and after, and if you ever need a larger file or face enhancement, the paid Pro plan handles that in the cloud.",
+  "ctas": [
+    {
+      "label": "Upscale an image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Refund and cancel policy",
+      "href": "/refund-policy/",
+      "primary": false
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to enlarge an image",
+      "body": "Three decisions stand between you and a bigger picture: the file, the multiplier, and the download. Everything else the tool decides for you.",
+      "steps": [
+        {
+          "title": "Choose your image",
+          "body": "Pick a photo from your device: a product shot, a profile picture, an old scan or a screenshot that came out too small. Files up to 20MB work in the browser, in JPG, PNG or WebP format."
+        },
+        {
+          "title": "Pick the size",
+          "body": "Choose 2x to double a picture, 4x for print-sized enlargements, or 8x when you need every pixel you can get. The original pixel count times the multiplier is the size you end up with."
+        },
+        {
+          "title": "Compare before and after",
+          "body": "The tool shows the original and the enlarged version side by side, so you can check that faces, text and edges stayed sharp before you commit."
+        },
+        {
+          "title": "Download the file",
+          "body": "Save the enlarged image straight to your device. It is a free download, carries no watermark, and no account is asked for at any point."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What free and Pro each do",
+      "body": "The free path runs entirely in your browser, which keeps it private but bounds it by your device. The Pro plan runs those jobs on a cloud server instead, for the ones a phone or laptop cannot finish.",
+      "items": [
+        {
+          "title": "Free, on your device",
+          "body": "2x, 4x and 8x enlargement, files up to 20MB, no watermark, a before-and-after comparison and a free download. No sign-in, no monthly count."
+        },
+        {
+          "title": "Pro, in the cloud",
+          "body": "Face enhancement in the cloud, uploads up to 100MB, input images up to 4000x4000 pixels, 120 generations a month and priority in the queue. [See the plans](/pricing/)."
+        },
+        {
+          "title": "The honest boundary",
+          "body": "Very large free jobs are limited by your device memory, and 8x on a big original can take a while on an older phone. If a job outgrows your hardware, Pro is the way through."
+        }
+      ]
+    },
+    {
+      "id": "why-here",
+      "title": "Why this one finishes the job",
+      "body": "Most free online upscalers cap the free tier hard, and those caps are exactly where a one-off job stalls.",
+      "items": [
+        {
+          "title": "No monthly image count",
+          "body": "Some free tiers allow only around 20 images a month before asking for payment; Bigjpg's free tier caps uploads at 10MB and 3000×3000px and offers 2x, 4x and 8x with queued processing ([bigjpg.com](https://bigjpg.com), read 2026-12-05). Here the browser path has no monthly count."
+        },
+        {
+          "title": "No queue before you see anything",
+          "body": "Free tiers of cloud upscalers put you in a slow queue because every job costs the site money. This site's free path uses your own hardware instead, so it starts when you click."
+        },
+        {
+          "title": "Real enhancement, not just stretching",
+          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here enlarges in progressive steps and rebuilds edge contrast with an unsharp mask as it goes, and Pro adds face enhancement in the cloud."
+        }
+      ]
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your photo stays yours",
+      "body": "On the free path the image never leaves your device: the work happens in your browser's own memory and no copy reaches any server. The [privacy policy](/privacy/) covers the paid plan's handling of uploaded files."
+    },
+    {
+      "id": "closing",
+      "title": "Ready when you are",
+      "body": "One sentence more would be one too many."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this image upscaler really free?",
+      "answer": "Yes. Enlarging 2x to 8x, the before-and-after comparison and the download cost nothing and need no account, because the work runs on your own device. The only paid part is Pro, for files up to 100MB, face enhancement and 120 generations a month."
+    },
+    {
+      "question": "Do my photos get uploaded anywhere?",
+      "answer": "Not on the free path. The enlargement runs inside your browser, so the image stays on your device and no server receives a copy. Only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing."
+    },
+    {
+      "question": "How large can my image be?",
+      "answer": "The free browser path takes files up to 20MB in JPG, PNG or WebP. Pro raises this to uploads of 100MB and input images of up to 4000x4000 pixels."
+    },
+    {
+      "question": "What does 2x, 4x and 8x mean?",
+      "answer": "It is how many times wider and taller the result becomes. A 500x400 picture at 4x comes out 2000x1600. Larger multipliers give more pixels to work with but cannot invent detail that a very small original never contained."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size Image Upscaler",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "15.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "159.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this image upscaler really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enlarging 2x to 8x, the before-and-after comparison and the download cost nothing and need no account, because the work runs on your own device. The only paid part is Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my photos get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the free path. Only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
