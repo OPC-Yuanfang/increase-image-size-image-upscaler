@@ -1,0 +1,90 @@
+{
+  "title": "Anime Image Upscaler — Upscale Anime Images Online Free",
+  "description": "Upscale anime images 2x–16x in your browser, no sign-up and no queue. Real before-and-after examples from our own tool, plus how anime differs from photos.",
+  "h1": "Anime Image Upscaler",
+  "heroText": "Anime art upscales differently from photos — clean line work, flat color areas and stylized faces punish generic photo upscalers. This page shows you how to enlarge anime images 2x to 16x right in your browser, with no sign-up and no queue, and with before-and-after examples produced by this site's own tool. When you're ready, the tool is one click away.",
+  "ctas": [
+    {
+      "label": "Upscale your anime image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "anime-vs-photo",
+      "title": "Why anime is not a photo",
+      "body": "A photo upscaler trained on photographs expects textures: skin pores, fabric weave, foliage, noise. Anime breaks every one of those expectations. Line art is made of long, deliberate strokes — often just one or two pixels wide at screenshot resolution — where a photo model sees blur to be smoothed and softens the very strokes that carry the drawing. Flat color areas are the opposite problem: they should stay perfectly flat, but photo-style enhancement hallucinates texture into them, giving cheeks and skies a grainy, fabric-like sheen that was never in the art.",
+      "items": [
+        {
+          "title": "Screenshots suffer most",
+          "body": "A frame from an episode was already compressed once for broadcast or streaming, then compressed again by the site you saved it from. The edges carry compression ringing, and a generic upscaler amplifies that ringing into halos around every character."
+        },
+        {
+          "title": "Waifu-style art lives or dies on the face",
+          "body": "Stylized faces are drawn with a handful of precise shapes — the eye highlight, the mouth line, the blush edge. Photo-oriented face enhancement tries to invent realistic skin and eyes, which drifts the result away from the artist's style and toward an uncanny, over-rendered look."
+        },
+        {
+          "title": "Game art needs its edges straight",
+          "body": "Sprites, visual-novel art and UI elements have hard, geometric boundaries. Enlarging them with a photo model rounds corners and doubles edges. The right approach for all of these is an upscaler that reconstructs lines and preserves flat regions instead of treating them as failed photographs."
+        }
+      ]
+    },
+    {
+      "id": "how-to-upscale-anime",
+      "title": "How to upscale an anime image in three steps",
+      "body": "The steps below mirror the live tool exactly — everything you read here is a control you will see. No account is needed at any point.",
+      "items": [
+        {
+          "title": "1. Upload your anime image",
+          "body": "Drag the screenshot, illustration or sprite onto the upload area, or pick it from your device. The preview appears immediately and the tool reads its current dimensions so you know your starting point. The whole process runs in your browser — the file never leaves your device on the free tier."
+        },
+        {
+          "title": "2. Choose a scale from 2x to 16x",
+          "body": "Pick how much larger you need the image. 2x or 4x suits most screenshots and avatars; higher scales are there for print or wallpaper-sized outputs. The estimated output size is shown beside the choice, so you can judge before you commit."
+        },
+        {
+          "title": "3. Check the before/after slider and download",
+          "body": "When processing finishes, slide between the original and the enlarged version to inspect the line work, the flat areas and the face for yourself. Happy with it? Download the full-size file — the complete result, not a preview and not a watermarked copy."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "Real before-and-after anime comparisons",
+      "body": "Every pair below was produced by this site's own tool on anime images we hold licenses to publish — no stock mock-ups, no borrowed screenshots. Each example shows the original beside the enlargement at the same on-screen size, so you are judging sharpness rather than dimensions. Look at the line edges first, then the flat color areas, then the face: those are the three places upscaling fails on anime, and the places worth checking in your own result too."
+    },
+    {
+      "id": "free-or-cloud",
+      "title": "After your result: when the cloud lane helps",
+      "body": "If your enlargement came out just right, you're done — download it and go. The moment to consider upgrading arrives right after a result: the file was too large for your device to process, you want a bigger jump than your device handled comfortably, or you'd rather not wait. The cloud lane takes larger files, runs stronger models and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page, and if you mainly work with photos rather than anime, the free upscaler guide covers that path instead."
+    },
+    {
+      "id": "keep-going",
+      "title": "Try it on your own image",
+      "body": "You have read the whole flow — using it takes about as long. Upload a screenshot or illustration, pick a scale, and judge the line work on the before/after slider yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this work the same for anime screenshots and drawn art?",
+      "answer": "The steps are identical, but judge the result differently. Screenshots carry compression artifacts from broadcast and re-saving, so check whether the upscaler cleaned the edges or amplified the ringing. Drawn art is usually cleaner at the source, so the thing to check is whether the artist's strokes and flat fills came through unchanged. Higher source quality generally means a cleaner enlargement in both cases."
+    },
+    {
+      "question": "Why do the line edges stay crisp instead of blurring?",
+      "answer": "Because the tool's models are built to reconstruct edges and preserve flat regions rather than to synthesize photographic texture. A line stroke is treated as a line to be kept sharp, and a flat color area is kept flat, which is the opposite of what a generic photo enhancer does with them."
+    },
+    {
+      "question": "Is there a file size limit on the free tier?",
+      "answer": "The limit is your device's memory, not an artificial cap — how large a file the browser can process depends on the device you're using, and a modern laptop or phone handles typical screenshots and illustrations without trouble. If a file is too big for your device, the cloud lane accepts larger inputs."
+    },
+    {
+      "question": "Will the result keep the original art style?",
+      "answer": "That is the goal: the enlargement should look like the same drawing, only bigger — same line character, same flat fills, same facial proportions. The tool does not re-render faces toward photorealism, so a stylized face stays stylized. The before/after slider exists precisely so you can confirm this on your own image before downloading."
+    }
+  ]
+}

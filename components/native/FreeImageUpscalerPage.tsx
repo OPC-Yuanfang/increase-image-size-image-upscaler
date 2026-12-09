@@ -52,6 +52,14 @@ export default function FreeImageUpscalerPage({ content, config }: NativeRoutePr
             </div>
           </section>
         ) : null}
+        <section className="section" aria-labelledby="h-related">
+          <h2 id="h-related">Related pages</h2>
+          <p>
+            Working from anime art or screenshots instead? The{" "}
+            <a href="/anime-image-upscaler/">anime image upscaler guide</a> covers what changes with line art — clean
+            strokes, flat color areas and stylized faces — before you open the tool.
+          </p>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

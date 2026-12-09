@@ -97,6 +97,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </div>
           </section>
         ) : null}
+
+        <section className="section" aria-labelledby="h-related">
+          <h2 id="h-related">Related pages</h2>
+          <p>
+            Not sure you need a plan yet? Start with the <a href="/free-image-upscaler/">free image upscaler</a> — free
+            use needs no account — or read the <a href="/anime-image-upscaler/">anime image upscaler guide</a> if your
+            images are line art.
+          </p>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

@@ -221,12 +221,27 @@
       "navLabel": "Free Upscaler",
       "lastModified": "2026-12-06",
       "canonical": "/free-image-upscaler/"
+    },
+    {
+      "path": "/anime-image-upscaler/",
+      "contentKey": "anime-image-upscaler",
+      "role": "guide",
+      "title": "Anime Image Upscaler — Upscale Anime Images Online Free",
+      "description": "Upscale anime images 2x–16x in your browser, no sign-up and no queue. Real before-and-after examples from our own tool, plus how anime differs from photos.",
+      "index": true,
+      "navLabel": "Anime Upscaler",
+      "lastModified": "2026-12-09",
+      "canonical": "/anime-image-upscaler/"
     }
   ],
   "nav": [
     {
       "label": "Free Upscaler",
       "href": "/free-image-upscaler/"
+    },
+    {
+      "label": "Anime Upscaler",
+      "href": "/anime-image-upscaler/"
     },
     {
       "label": "Pricing",
