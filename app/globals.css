@@ -261,7 +261,13 @@ a {
 }
 
 .section {
-  padding: var(--space-5) 0;
+  padding: 64px 0;
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding: 96px 0;
+  }
 }
 
 .section > h2 {
@@ -525,7 +531,7 @@ anchors on every screen via item headings. */
 /* ---- FAQ -------------------------------------------------------------- */
 
 .faq-list {
-  max-width: 72ch;
+  max-width: 48rem;
   display: grid;
   gap: 12px;
 }
@@ -548,6 +554,22 @@ anchors on every screen via item headings. */
 
 .faq-list details[open] summary {
   color: var(--accent);
+}
+
+.faq-list summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.faq-list details[open] summary::after {
+  transform: rotate(225deg);
 }
 
 .faq-list details p {
@@ -746,12 +768,12 @@ anchors on every screen via item headings. */
   color: var(--muted); text-align: center; margin: 0;
 }
 .wb-actions { display: flex; justify-content: center; gap: 12px; margin-top: 2px; }
-button.run, .wb-primary {
+button.run, .wb-primary, .header-cta {
   background: var(--accent); color: #fff; border: none; border-radius: 12px; cursor: pointer;
   font-weight: 700; font-size: 14.5px; padding: 11px 26px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
 }
-button.run:hover, .wb-primary:hover { background: var(--accent-hover); }
+button.run:hover, .wb-primary:hover, .header-cta:hover { background: var(--accent-hover); }
 button.run:disabled { opacity: 0.55; cursor: default; }
 .wb-quiet {
   background: transparent; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
@@ -870,4 +892,76 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
     --line: oklch(0.3 0.02 258);
     --footer-bg: oklch(0.1 0.008 258);
   }
+}
+
+/* ---- Hero (orq_r6fqzj5j7c): extremely compact, centred ------------------- */
+
+.hero {
+  padding: 32px 0 0;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 auto 12px;
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.hero-sub {
+  margin: 0 auto 24px;
+  max-width: 58ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---- Closing CTA (orq_r9ddf9n1fi): centred white card ------------------- */
+
+.closing-card {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 48px 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+}
+
+.closing-card h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.closing-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.closing-card .header-cta {
+  justify-self: center;
+  margin-top: 8px;
+}
+
+/* ---- Why Choose (orq_r14ix4wx1l): icon cards on a light band ------------- */
+
+.why-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in oklch, var(--accent) 12%, transparent);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.why-icon svg {
+  width: 20px;
+  height: 20px;
 }

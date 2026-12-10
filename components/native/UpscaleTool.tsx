@@ -333,85 +333,144 @@ export default function UpscaleTool({ language, offer }: { language: string; off
 
   return (
     <div className="tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
-      <div className="toolcard">
-        <div className="tool-input">
-          {done ? null : (
-            <>
-              {/* The hidden input sits outside the drop zone: once a file is
-                  picked the preview below replaces the drop zone, and the
-                  input must still exist for the next pick. Its value is left
-                  alone on purpose — the chosen file stays on the input (the
-                  proof of what the visitor gave), and "Remove image" clears
-                  it when they take the file back. */}
-              <input
-                ref={inputRef}
-                type="file"
-                accept={ACCEPT.join(",")}
-                hidden
-                data-tool-input="image"
-                onChange={(event) => {
-                  setPreviewBroken(false);
-                  pick(event.target.files?.[0]);
-                }}
-              />
-              {file && sourceUrl && !previewBroken ? (
-                <figure className="preview">
-                  <img src={sourceUrl} alt={`Preview of ${file.name}`} onError={() => setPreviewBroken(true)} />
-                  <figcaption className="fileline">
-                    {formatMessage(t.selectedFile, { name: file.name })}{" "}
-                    <button type="button" className="quiet-link" onClick={removeFile}>
-                      {t.removeImage}
-                    </button>
-                  </figcaption>
-                </figure>
-              ) : (
-                <div
-                  className="drop"
-                  role="region"
-                  aria-label={t.dropZoneLabel}
-                  onClick={() => inputRef.current?.click()}
-                  onDragOver={(event) => {
-                    event.preventDefault();
-                    event.currentTarget.classList.add("over");
-                  }}
-                  onDragLeave={(event) => event.currentTarget.classList.remove("over")}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    event.currentTarget.classList.remove("over");
-                    setPreviewBroken(false);
-                    pick(event.dataTransfer.files?.[0]);
-                  }}
-                >
-                  <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
-                    <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
-                    <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
-                  </svg>
-                  <p className="drop-title">{t.dropTitle}</p>
-                  <p className="drop-hint">{t.dropHint}</p>
-                  <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
-                    {t.chooseImage}
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-          {phase === "error" && error ? (
-            <p className="errorline" role="alert">
-              {error}
+      {/* The hidden input sits outside the drop zone: once a file is picked
+          the preview below replaces the drop zone, and the input must still
+          exist for the next pick. Its value is left alone on purpose — the
+          chosen file stays on the input (the proof of what the visitor
+          gave), and "Remove image" clears it when they take the file back. */}
+      <input
+        ref={inputRef}
+        type="file"
+        accept={ACCEPT.join(",")}
+        hidden
+        data-tool-input="image"
+        onChange={(event) => {
+          setPreviewBroken(false);
+          pick(event.target.files?.[0]);
+        }}
+      />
+      {/* Left card: the picture — drop zone, live preview, then the
+          before/after result. Right card: the controls beside it. */}
+      <div className="wb-card wb-preview">
+        {done && sourceUrl ? (
+          <>
+            <div
+              className="wb-canvas"
+              ref={loupeRef}
+              role="slider"
+              aria-label={t.loupeLabel}
+              aria-valuenow={split}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              tabIndex={0}
+              style={{ aspectRatio: aspect, ["--split" as string]: `${split}%` }}
+              onPointerDown={(event) => {
+                dragging.current = true;
+                moveSplit(event.clientX);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft") setSplit((value) => Math.max(0, value - 4));
+                if (event.key === "ArrowRight") setSplit((value) => Math.min(100, value + 4));
+              }}
+            >
+              <img src={done.url} alt="" width={done.outW} height={done.outH} className="wb-after" />
+              <img src={sourceUrl} alt="" width={done.inW} height={done.inH} className="wb-before" />
+              <span className="wb-divider" aria-hidden="true" />
+              <span className="wb-handle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
+                </svg>
+              </span>
+              <span className="wb-pill wb-pill-b">{formatMessage(t.labOriginal, { w: done.inW, h: done.inH })}</span>
+              <span className="wb-pill wb-pill-a">{formatMessage(t.labEnlarged, { w: done.outW, h: done.outH })}</span>
+            </div>
+            <p
+              className="resultmeta"
+              data-tool-output={formatMessage(t.resultMeta, {
+                w: done.outW,
+                h: done.outH,
+                size: fileSize(done.bytes),
+              })}
+            >
+              {formatMessage(t.resultMeta, {
+                w: done.outW,
+                h: done.outH,
+                size: fileSize(done.bytes),
+              })}
             </p>
-          ) : null}
+            <div className="wb-actions">
+              <a className="download" href={done.url} download={done.name}>
+                {t.downloadFree}
+              </a>
+              <button type="button" className="wb-quiet" onClick={resetJob}>
+                {t.startOver}
+              </button>
+            </div>
+            {offerShowable ? (
+              <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} />
+            ) : null}
+          </>
+        ) : file && sourceUrl && !previewBroken ? (
+          <>
+            <figure className="wb-canvas" style={{ aspectRatio: aspect }}>
+              <img src={sourceUrl} alt={`Preview of ${file.name}`} onError={() => setPreviewBroken(true)} />
+            </figure>
+            <p className="wb-fileline">
+              {formatMessage(t.selectedFile, { name: file.name })}{" "}
+              <button type="button" className="wb-quiet" onClick={removeFile}>
+                {t.removeImage}
+              </button>
+            </p>
+          </>
+        ) : (
+          <div
+            className="wb-drop"
+            role="region"
+            aria-label={t.dropZoneLabel}
+            onClick={() => inputRef.current?.click()}
+            onDragOver={(event) => {
+              event.preventDefault();
+              event.currentTarget.classList.add("over");
+            }}
+            onDragLeave={(event) => event.currentTarget.classList.remove("over")}
+            onDrop={(event) => {
+              event.preventDefault();
+              event.currentTarget.classList.remove("over");
+              setPreviewBroken(false);
+              pick(event.dataTransfer.files?.[0]);
+            }}
+          >
+            <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
+              <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
+              <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
+            </svg>
+            <p className="drop-title">{t.dropTitle}</p>
+            <p className="drop-hint">{t.dropHint}</p>
+            <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+              {t.chooseImage}
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="wb-card wb-panel">
+        {phase === "error" && error ? (
+          <p className="wb-notice" role="alert">
+            {error}
+          </p>
+        ) : null}
 
-          {/* The multiplier is a native radio group styled as the tool's chips
-              (one field the acceptance contract can set, parity T3's chips):
-              native radios keep keyboard arrows, forms semantics and screen
-              readers working; the visible face is the chip label itself. */}
-          <div className="chips" role="radiogroup" aria-label={t.enlargeBy} data-tool-input="scale">
-            <span className="chips-label">{t.enlargeBy}</span>
+        {/* The multiplier is a native radio group styled as the tool's chips
+            (one field the acceptance contract can set, parity T3's chips):
+            native radios keep keyboard arrows, forms semantics and screen
+            readers working; the visible face is the chip label itself. */}
+        <div role="radiogroup" aria-label={t.enlargeBy} data-tool-input="scale" className="wb-scale-group">
+          <p className="wb-label">{t.enlargeBy}</p>
+          <div className="wb-scales">
             {(srcW > 0 && outputFits(16, srcW, srcH) ? SCALES : SCALES.filter((value) => value !== 16)).map((value) => {
               const allowed = srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
               return (
-                <label key={value} className={allowed ? "chip" : "chip chip-limit"} data-on={scale === value || undefined}>
+                <label key={value} className={allowed ? "wb-scale" : "wb-scale wb-scale-limit"} data-on={scale === value || undefined}>
                   <input
                     type="radio"
                     name="upscale-scale"
@@ -425,119 +484,61 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               );
             })}
           </div>
-          {chipNote ? (
-            <p className="chipnote" role="status">
-              {chipNote}
-            </p>
-          ) : null}
-
-          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
-            {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
-          </button>
-
-          {phase === "working" ? (
-            <div className="progress" role="progressbar" aria-label={t.progressLabel} aria-valuenow={Math.round(fraction * 100)} aria-valuemin={0} aria-valuemax={100}>
-              <div className="stage-row">
-                <p className="stage">{stage}</p>
-                {etaSeconds !== null ? <span className="eta">{formatMessage(t.etaRemaining, { seconds: etaSeconds })}</span> : null}
-              </div>
-              <div className="track">
-                <div className="fill" style={{ width: `${Math.round(fraction * 100)}%` }} />
-              </div>
-            </div>
-          ) : (
-            <p className="privacy-inline">{t.privacyInline}</p>
-          )}
-
-          {/* The estimated output, live: real numbers the moment the image's
-              dimensions are known, and never a placeholder — before they
-              are known this line does not render at all (parity T3: the
-              readback is the tool's one .readback element and always carries
-              the estimate). */}
-          {file && srcW > 0 && srcH > 0 && phase !== "success" ? (
-            <p className="readback" aria-live="polite">
-              {formatMessage(t.readback, {
-                inW: srcW,
-                inH: srcH,
-                outW: srcW * scale,
-                outH: srcH * scale,
-              })}
-            </p>
-          ) : null}
-
         </div>
-
-        {/* The Pro offer sits beside the result on desktop (grid col 1, row 2)
-            and directly after the result on mobile, so result + offer stay in
-            the first screen at both widths (memory: no page shift on run). */}
-        {phase === "success" && !offerShowable ? (
-          <aside className="pro-card" aria-label={t.proCardAria}>
-            <p className="pro-kicker">{t.proCardKicker}</p>
-            <p className="pro-line">{t.proCardLine}</p>
-            <a className="pro-cta" href="/pricing/">{t.proCardCta}</a>
-            <p className="pro-terms">{t.proCardTerms}</p>
-          </aside>
+        {chipNote ? (
+          <p className="wb-notice" role="status">
+            {chipNote}
+          </p>
         ) : null}
 
-        <div className="tool-result">
-          {done && sourceUrl ? (
-            <>
-              <div
-                className="loupe"
-                ref={loupeRef}
-                role="slider"
-                aria-label={t.loupeLabel}
-                aria-valuenow={split}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                tabIndex={0}
-                style={{ aspectRatio: aspect }}
-                onPointerDown={(event) => {
-                  dragging.current = true;
-                  moveSplit(event.clientX);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowLeft") setSplit((value) => Math.max(0, value - 4));
-                  if (event.key === "ArrowRight") setSplit((value) => Math.min(100, value + 4));
-                }}
-              >
-                <img src={sourceUrl} alt="" />
-                <img src={done.url} alt="" className="after" style={{ clipPath: `inset(0 0 0 ${split}%)` }} />
-                <div className="bar" style={{ left: `${split}%` }} />
-                <span className="handle" style={{ left: `${split}%` }}>
-                  {t.compareHandle}
-                </span>
-                <span className="lab orig">{formatMessage(t.labOriginal, { w: done.inW, h: done.inH })}</span>
-                <span className="lab up">{formatMessage(t.labEnlarged, { w: done.outW, h: done.outH })}</span>
-              </div>
-              <p
-                className="resultmeta"
-                data-tool-output={formatMessage(t.resultMeta, {
-                  w: done.outW,
-                  h: done.outH,
-                  size: fileSize(done.bytes),
-                })}
-              >
-                {formatMessage(t.resultMeta, {
-                  w: done.outW,
-                  h: done.outH,
-                  size: fileSize(done.bytes),
-                })}
-              </p>
-              <div className="result-actions">
-                <a className="download" href={done.url} download={done.name}>
-                  {t.downloadFree}
-                </a>
-                <button type="button" className="choose" onClick={resetJob}>
-                  {t.startOver}
-                </button>
-              </div>
-              {offerShowable ? (
-                <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} />
-              ) : null}
-            </>
-          ) : null}
-        </div>
+        <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
+          {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
+        </button>
+
+        {phase === "working" ? (
+          <div className="wb-progress-wrap">
+            <div className="wb-progress" role="progressbar" aria-label={t.progressLabel} aria-valuenow={Math.round(fraction * 100)} aria-valuemin={0} aria-valuemax={100}>
+              <div className="wb-bar" style={{ width: `${Math.round(fraction * 100)}%` }} />
+            </div>
+            <div className="wb-stage">
+              <span className="spin" aria-hidden="true" />
+              <p className="stage">{stage}</p>
+              {etaSeconds !== null ? <span className="eta">{formatMessage(t.etaRemaining, { seconds: etaSeconds })}</span> : null}
+            </div>
+          </div>
+        ) : (
+          <p className="wb-trust">{t.privacyInline}</p>
+        )}
+
+        {/* The estimated output, live: real numbers the moment the image's
+            dimensions are known, and never a placeholder — before they are
+            known this line does not render at all (parity T3: the readback
+            is the tool's one .readback element and always carries the
+            estimate). */}
+        {file && srcW > 0 && srcH > 0 && phase !== "success" ? (
+          <p className="readback" aria-live="polite">
+            {formatMessage(t.readback, {
+              inW: srcW,
+              inH: srcH,
+              outW: srcW * scale,
+              outH: srcH * scale,
+            })}
+          </p>
+        ) : null}
+
+        {/* The Pro offer sits under the controls on desktop and stays beside
+            the result on mobile, so result + offer stay close at both
+            widths (memory: no page shift on run). */}
+        {phase === "success" && !offerShowable ? (
+          <div role="group" className="wb-notice" aria-label={t.proCardAria}>
+            <p className="pro-kicker">{t.proCardKicker}</p>
+            <p className="pro-line">{t.proCardLine}</p>
+            <p className="pro-cta">
+              <a className="uc-link" href="/pricing/">{t.proCardCta}</a>
+            </p>
+            <p className="pro-terms">{t.proCardTerms}</p>
+          </div>
+        ) : null}
       </div>
     </div>
   );
