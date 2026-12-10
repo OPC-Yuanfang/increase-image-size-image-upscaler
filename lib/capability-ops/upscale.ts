@@ -6,6 +6,7 @@ import {
   type CapabilityValue,
   type RunnerProgress,
 } from "../capability-runtime";
+import pica from "pica";
 
 // The browser-upscale operation: decode the visitor's JPG/PNG/WebP and enlarge
 // it 2x / 4x / 8x / 16x with a real neural super-resolution model — an
@@ -17,14 +18,33 @@ import {
 // model runs in overlapping tiles so its memory stays bounded however large
 // the image is. The multipliers map to model passes plus resampling: 2x = one
 // pass written back at 2x, 4x = one pass, 8x = one pass then a 2x resample of
-// the model's 4x output, 16x = two chained tiled passes. The result is
-// encoded as a lossless PNG. Everything runs in this tab: nothing is
+// the model's 4x output, 16x = two chained tiled passes. The Fast Resample
+// engine runs pica's Lanczos resampler instead of the model (near-instant,
+// no download). The result is encoded as PNG, or JPG/WebP at the chosen
+// quality. Everything runs in this tab: nothing is
 // uploaded. A job that would outgrow the device's memory is refused honestly
 // at the size check, never downscaled silently.
 
 export type ProgressFn = RunnerProgress;
 
 const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+/** Set from the tool's Cancel button; checked at stage boundaries and between
+ * model tiles, so a job stops promptly instead of running to the end. */
+let cancelRequested = false;
+export function cancelUpscale(): void {
+  cancelRequested = true;
+}
+
+/** One pica instance for the page: it owns a small worker pool, so create it
+ * once and reuse it for every Fast Resample job. */
+let resampler: {
+  resize(
+    from: HTMLCanvasElement,
+    to: HTMLCanvasElement,
+    options?: Record<string, unknown>,
+  ): Promise<HTMLCanvasElement>;
+} | null = null;
 
 /** Free input limit; UpscaleTool.tsx passes the same number as maxInputBytes. */
 const MAX_INPUT_BYTES = 20 * 1024 * 1024;
@@ -323,6 +343,7 @@ async function runTiledPass(
   let done = 0;
   for (let tileY = 0; tileY < tilesY; tileY += 1) {
     for (let tileX = 0; tileX < tilesX; tileX += 1) {
+      if (cancelRequested) throw new Error("cancelled");
       const x0 = tileX * tile;
       const y0 = tileY * tile;
       const w = Math.min(tile, inWidth - x0);
@@ -443,9 +464,17 @@ export async function run(
   context: CapabilityRunContext,
   onProgress?: ProgressFn,
 ): Promise<CapabilityResult> {
+  cancelRequested = false;
   const image = values.image;
   const scaleRaw = Number(values.scale);
   const scale = Number.isFinite(scaleRaw) && scaleRaw > 0 ? scaleRaw : 4;
+  const engine = values.engine === "fast" ? "fast" : "ai";
+  const format = values.format === "jpg" || values.format === "webp" ? values.format : "png";
+  const qualityRaw = Number(values.quality);
+  const quality =
+    Number.isFinite(qualityRaw) && qualityRaw >= 50 && qualityRaw <= 100
+      ? Math.round(qualityRaw)
+      : 90;
   const maxInputBytes = paramNumber(context.params, "maxInputBytes", MAX_INPUT_BYTES);
   if (!(image instanceof File) || image.size === 0) {
     return {
@@ -490,11 +519,30 @@ export async function run(
     sourceCtx.drawImage(bitmap, 0, 0);
     const hasAlpha = sourceHasAlpha(sourceCtx, inWidth, inHeight);
     bitmap.close();
-    const model = await loadModel(onProgress);
     const output = document.createElement("canvas");
     output.width = inWidth * scale;
     output.height = inHeight * scale;
-    if (scale === 16) {
+    if (scale === 1) {
+      // "As-is": copy the pixels through so the chosen format and quality
+      // still apply — no model, no resample.
+      const passCtx = output.getContext("2d");
+      if (!passCtx) throw new Error("canvas_unavailable");
+      passCtx.drawImage(source, 0, 0);
+      onProgress?.(0.6, "upscaling");
+    } else if (engine === "fast") {
+      // Fast Resample: pica's Lanczos resampler with a light unsharp pass —
+      // near-instant, no model fetch, honest about what it is.
+      onProgress?.(0.2, "resample");
+      if (!resampler) resampler = pica();
+      await resampler.resize(source, output, {
+        unsharpAmount: 60,
+        unsharpRadius: 1,
+        unsharpThreshold: 2,
+      });
+      onProgress?.(0.9, "resample");
+    } else {
+      const model = await loadModel(onProgress);
+      if (scale === 16) {
       const mid = document.createElement("canvas");
       mid.width = inWidth * MODEL_SCALE;
       mid.height = inHeight * MODEL_SCALE;
@@ -525,13 +573,16 @@ export async function run(
         scale === 2 ? 2 : MODEL_SCALE,
         (fraction) => onProgress?.(0.12 + fraction * 0.76, "upscaling"),
       );
+      }
     }
     if (hasAlpha) applyAlpha(source, output);
     onProgress?.(0.92, "encoding");
     const outputCtx = output.getContext("2d");
     if (!outputCtx) throw new Error("canvas_unavailable");
+    const mime =
+      format === "jpg" ? "image/jpeg" : format === "webp" ? "image/webp" : "image/png";
     const blob = await new Promise<Blob | null>((resolve) =>
-      output.toBlob(resolve, "image/png"),
+      output.toBlob(resolve, mime, format === "png" ? undefined : quality / 100),
     );
     if (!blob) throw new Error("encode");
     onProgress?.(1, "done");
@@ -545,13 +596,20 @@ export async function run(
       ],
       file: {
         url: URL.createObjectURL(blob),
-        name: image.name.replace(/\.[^.]+$/, "") + `-${scale}x.png`,
+        name: image.name.replace(/\.[^.]+$/, "") + `-${scale}x.${format}`,
         bytes: blob.size,
-        mimeType: "image/png",
+        mimeType: mime,
       },
     };
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
+    if (reason === "cancelled") {
+      return {
+        status: "error",
+        message: "The job was cancelled. Nothing was kept.",
+        detail: "cancelled",
+      };
+    }
     if (
       reason === "memory" ||
       reason === "canvas_unavailable" ||
