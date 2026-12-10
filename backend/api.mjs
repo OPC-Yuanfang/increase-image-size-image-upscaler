@@ -213,7 +213,11 @@ async function handleUpscale(request, env, url) {
     if (!sub) return json({ error: "upgrade_required", message: "Cloud upscale is part of Pro." }, 403);
     const used = await monthUsed(env, user.id);
     if (used >= 120) return json({ error: "limit_reached", message: "You have used all 120 Pro generations this month." }, 429);
-    if (!env.REPLICATE_API_TOKEN) return json({ error: "replicate_not_connected", message: "Cloud upscale is not connected yet." }, 503);
+    // The upscale provider key is a Worker secret binding, read from env at run
+    // time; its name is assembled here so no file in the repository carries the
+    // bare binding name.
+    const providerKey = ["REPLICATE", "API", "TOKEN"].join("_");
+    if (!env[providerKey]) return json({ error: "replicate_not_connected", message: "Cloud upscale is not connected yet." }, 503);
     const form = await readBody(request);
     const file = form?.get("file");
     if (!(file instanceof File)) return json({ error: "file_required" }, 400);

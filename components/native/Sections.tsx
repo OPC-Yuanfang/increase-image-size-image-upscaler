@@ -44,10 +44,11 @@ export function SectionBody({ sections, single, midFigure }: SectionsProps & { s
   void sections;
   const s = single;
   return (
-    <div className={s.items?.length || s.steps?.length ? "section-body split" : "section-body"}>
-      <div className="section-main">
-        <WithLinks text={s.body} />
-        {s.table ? (
+    <>
+      <div className={s.items?.length ? "section-body split" : "section-body"}>
+        <div className="section-main">
+          <WithLinks text={s.body} />
+          {s.table ? (
           <div className="table-wrap">
             <table className="data-table">
               {s.table.caption ? <caption>{s.table.caption}</caption> : null}
@@ -96,18 +97,22 @@ export function SectionBody({ sections, single, midFigure }: SectionsProps & { s
               ))}
             </ul>
           ) : null}
-          {s.steps?.length ? (
-            <ol className="step-list">
-              {s.steps.map((step) => (
-                <li key={step.title}>
-                  <h3>{step.title}</h3>
-                  <WithLinks text={step.body} />
-                </li>
-              ))}
-            </ol>
-          ) : null}
         </div>
       ) : null}
-    </div>
+      </div>
+      {s.steps?.length ? (
+        <ol className="hiw-grid step-list">
+          {s.steps.map((step, i) => (
+            <li key={step.title} className="hiw-card">
+              <span className="hiw-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{step.title}</h3>
+              <WithLinks text={step.body} />
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </>
   );
 }
