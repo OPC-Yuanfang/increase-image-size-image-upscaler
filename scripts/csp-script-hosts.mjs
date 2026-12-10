@@ -24,6 +24,9 @@
 // that built it (owner rule 2026-11-12); its runtime is its own
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
+  // onnxruntime-web's loader, fetched on demand by the browser upscaler's
+  // Real-ESRGAN engine (lib/capability-ops/upscale.ts) when a job starts.
+  "https://cdn.jsdelivr.net/npm/onnxruntime-web@",
   "https://www.googletagmanager.com/gtag/js",
   // Google Tag Manager's container loader (the owner's analyticsTags.gtm).
   "https://www.googletagmanager.com/gtm.js",

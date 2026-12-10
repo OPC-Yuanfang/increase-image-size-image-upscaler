@@ -102,7 +102,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         resetJob();
         return;
       }
-      const best = bestScale(w, h, SCALES);
+      const best = bestScale(w, h);
       resetJob();
       if (best > 0) {
         setScale(best);
@@ -131,7 +131,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       // engines clamp a huge canvas silently instead of throwing), then a
       // multiplier picked before the dimensions were known is constrained,
       // the same as a fresh chip click.
-      measureDeviceCeiling(w, h, SCALES);
+      measureDeviceCeiling();
       chooseScale(scale, w, h);
       } catch {
         // The browser could not decode this file: say so now, not after a
@@ -200,8 +200,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             setEtaSeconds(Math.max(1, Math.round((elapsed / value) * (1 - value))));
           }
           if (label === "reading") setStage(t.stageReading);
+          else if (label === "model") setStage(t.stageModel);
+          else if (label === "webgpu") setStage(t.stageWebGPU);
+          else if (label === "wasm") setStage(t.stageWasm);
           else if (label === "upscaling") setStage(t.stageUpscaling);
-          else if (label === "sharpening") setStage(t.stageSharpening);
           else if (label === "encoding") setStage(t.stageEncoding);
         },
       );
@@ -219,6 +221,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale }));
+        else if (detail === "model") setError(t.errModel);
         else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
         setEtaSeconds(null);
         setPhase("error");

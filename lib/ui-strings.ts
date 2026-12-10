@@ -43,8 +43,10 @@ const primary = {
 
   // Tool: progress stages
   stageReading: "Reading your image…",
+  stageModel: "Loading the Real-ESRGAN model (about 5 MB, first time only)…",
+  stageWebGPU: "GPU detected — upscaling with Real-ESRGAN on your graphics card…",
+  stageWasm: "WebGPU is not available here — upscaling with Real-ESRGAN on your CPU…",
   stageUpscaling: "Upscaling your image…",
-  stageSharpening: "Rebuilding edges and detail…",
   stageEncoding: "Finishing the file…",
   progressLabel: "Upscale progress",
   etaRemaining: "About {seconds}s remaining",
@@ -72,6 +74,7 @@ const primary = {
   errFormat: "That format is not supported. Use JPG, PNG or WebP.",
   errEmpty: "That file could not be read as an image. Try another file.",
   errMemory: "This enlargement outgrew your device's memory at {scale}. Try a lower multiplier, or take this job to Pro's cloud, which handles big originals up to 4000×4000 px.",
+  errModel: "The Real-ESRGAN model could not be loaded right now. Nothing was changed — check your connection and try again.",
   errGeneric: "The enlargement failed before a result existed. Nothing was changed — try again.",
   errRetry: "Try again",
 

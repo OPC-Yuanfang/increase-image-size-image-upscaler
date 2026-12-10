@@ -1317,9 +1317,8 @@
   ],
   "footerNote": "Free enlargement runs on your own device; only a Pro cloud upload is stored, and it is deleted within 24 hours of processing. This site is independent and not affiliated with EZGIF, iLoveIMG, Nero AI, Bigjpg or Upscayl.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "payment_platform"
     ]

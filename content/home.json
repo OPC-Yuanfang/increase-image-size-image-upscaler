@@ -88,7 +88,7 @@
         },
         {
           "title": "Real enhancement, not just stretching",
-          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here enlarges in progressive steps and rebuilds edge contrast with an unsharp mask as it goes, and Pro adds face enhancement in the cloud."
+          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds face enhancement in the cloud."
         }
       ]
     },
