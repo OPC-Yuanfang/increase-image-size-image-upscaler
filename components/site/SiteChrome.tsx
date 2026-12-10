@@ -29,7 +29,7 @@ const FOOTER_COLUMNS: FooterGroup[] = [
   {
     title: "Tool",
     links: [
-      { label: "Upscale an image", href: "/#tool" },
+      { label: "Upscale an image", href: "/#workbench" },
       { label: "How it works", href: "/#how-it-works" },
       { label: "Use cases", href: "/#use-cases" },
       { label: "FAQ", href: "/#faq" },
@@ -131,9 +131,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         <div className="site-header-actions">
           <ThemeToggle />
           {onHome ? (
-            <a className="run-link header-cta" href="#tool">Start Upscaling <span aria-hidden="true">→</span></a>
+            <a className="run-link header-cta" href="#workbench">Start Upscaling <span aria-hidden="true">→</span></a>
           ) : (
-            <Link className="run-link header-cta" href="/#tool">Start Upscaling <span aria-hidden="true">→</span></Link>
+            <Link className="run-link header-cta" href="/#workbench">Start Upscaling <span aria-hidden="true">→</span></Link>
           )}
         </div>
       </div>
