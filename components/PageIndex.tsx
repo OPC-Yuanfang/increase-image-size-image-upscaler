@@ -12,15 +12,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** "On this page" in the languages a site may serve; another language shows the list without the word. */
-const LABELS: Record<string, string> = {
-  en: "On this page", zh: "本页内容", ja: "このページの内容", ko: "이 페이지의 내용", es: "En esta página", pt: "Nesta página",
-  fr: "Sur cette page", de: "Auf dieser Seite", it: "In questa pagina", nl: "Op deze pagina", ru: "На этой странице",
-  pl: "Na tej stronie", tr: "Bu sayfada", id: "Di halaman ini", vi: "Trên trang này", th: "ในหน้านี้", ar: "في هذه الصفحة", hi: "इस पृष्ठ पर",
-};
+/** The index's label; this site serves English only. */
+const LABEL = "On this page";
 
 type Entry = { id: string; title: string };
-type Index = { entries: Entry[]; sections: HTMLElement[]; label: string | null };
+type Index = { entries: Entry[]; sections: HTMLElement[] };
 
 /** Mounted inside a reading Section; renders nothing on the server and nothing unless it is its page's first. */
 export function PageIndex({ indexedPage }: { indexedPage: string }) {
@@ -37,8 +33,7 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     if (siblings.find((el) => el.matches(".ss-section[data-reading][aria-labelledby]")) !== section) return;
     const sections = siblings.slice(siblings.indexOf(section)).filter((el) => el.matches(".ss-section[aria-labelledby]:not(.ss-closing)") && el.id);
     const entries = sections.map((el) => ({ id: el.id, title: (document.getElementById(el.getAttribute("aria-labelledby") ?? "")?.textContent ?? "").trim() }));
-    const lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0] ?? "en";
-    setIndex({ entries, sections, label: LABELS[lang] ?? null });
+    setIndex({ entries, sections });
   }, [indexedPage]);
 
   // Sticky beside the prose from the first indexed heading to the end of the last indexed section.
@@ -90,8 +85,8 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       {index ? createPortal(
         <div className="ss-index">
           <div className="ss-container">
-            <nav ref={nav} className="ss-index-nav" aria-label={index.label ?? LABELS.en}>
-              {index.label ? <p className="ss-index-label">{index.label}</p> : null}
+            <nav ref={nav} className="ss-index-nav" aria-label={LABEL}>
+              <p className="ss-index-label">{LABEL}</p>
               <ol className="ss-index-list">
                 {index.entries.map((entry, i) => (
                   <li key={entry.id}><a href={`#${entry.id}`} aria-current={i === active ? "location" : undefined}>{entry.title}</a></li>
