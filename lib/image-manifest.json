@@ -99,6 +99,22 @@
       }
     ]
   },
+  "/images/sample-photo.png": {
+    "width": 128,
+    "height": 85,
+    "variants": [
+      {
+        "src": "/images/derived/sample-photo.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-photo.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/writing-note-laptop.png": {
     "width": 1880,
     "height": 1255,
