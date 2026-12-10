@@ -431,7 +431,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             </p>
           ) : null}
 
-          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={!ready} onClick={run}>
+          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
             {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
           </button>
 
