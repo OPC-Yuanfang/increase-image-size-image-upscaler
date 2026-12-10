@@ -1,50 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* This site's own styles. The design's recipe (palette, type, the tool's
-controls) lives in components/native/recipe-styles.ts, which the page
-renderer links into every page; this file carries everything the pages use
-beyond it: chrome, section rhythm, prose, pricing grid, forms, tables. No
-comp class is redefined here. */
+/* Optical Cobalt — the design system's tokens. The design's recipe (the
+   tool's own controls) lives in components/native/recipe-styles.ts and reads
+   these same CSS variables, so a theme change here restyles the whole site.
+   Light mode is the default; .dark on <html> switches to the darkroom. */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #10202a;
-  --surface: #17313d;
-  --surface2: #1d3d4b;
-  --text: #eaf2f4;
-  --muted: #a9c3c6;
-  --accent: #ffc258;
-  --ink: #10202a;
-  --line: #2b4d5c;
-  --radius: 14px;
-  --radius-control: 8px;
+  /* Light: a cold, near-white studio */
+  --background: oklch(0.988 0.003 250);
+  --surface: oklch(1 0 0);
+  --surface2: oklch(0.965 0.008 250);
+  --text: oklch(0.19 0.015 255);
+  --muted: oklch(0.446 0.02 255);
+  --accent: oklch(0.51 0.19 258);
+  --accent-hover: oklch(0.46 0.19 258);
+  --accent-soft: oklch(0.942 0.024 248);
+  --ink: oklch(0.99 0.005 250);
+  --line: oklch(0.905 0.008 250);
+  --footer-bg: oklch(0.145 0.005 258);
+  --radius: 16px;
+  --radius-control: 10px;
   --container: 1200px;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 40px;
   --space-5: 64px;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
   --font-text: "Inter", system-ui, sans-serif;
 }
 
-html {
+html.dark {
   color-scheme: dark;
+  /* Dark: darkroom charcoal — images stay vivid on a deep grey ground */
+  --background: oklch(0.145 0.01 258);
+  --surface: oklch(0.185 0.012 258);
+  --surface2: oklch(0.22 0.015 258);
+  --text: oklch(0.93 0.008 255);
+  --muted: oklch(0.68 0.015 255);
+  --accent: oklch(0.67 0.17 255);
+  --accent-hover: oklch(0.72 0.16 255);
+  --accent-soft: oklch(0.28 0.06 255);
+  --ink: oklch(0.13 0.02 258);
+  --line: oklch(0.3 0.02 258);
+  --footer-bg: oklch(0.1 0.008 258);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--text);
   font-family: var(--font-text);
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 1.6;
   margin: 0;
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
+  font-weight: 700;
   line-height: 1.15;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -57,20 +91,43 @@ a {
   outline-offset: 2px;
 }
 
+/* Numeric data reads like an instrument, everywhere it appears. */
+.mono-data {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* The transparency checkerboard under a before/after canvas. */
+.demo-checker {
+  background-color: var(--surface2);
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--muted) 14%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--muted) 14%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--muted) 14%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--muted) 14%, transparent) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
 /* ---- Chrome --------------------------------------------------------- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--background) 88%, transparent);
-  backdrop-filter: blur(8px);
+  height: 64px;
+  background: color-mix(in srgb, var(--background) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header-inner {
   max-width: calc(var(--container) + 48px);
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 0 24px;
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -86,6 +143,10 @@ a {
   font-weight: 700;
   font-size: 17px;
   letter-spacing: -0.01em;
+}
+
+.brand-logo {
+  border-radius: 8px;
 }
 
 .site-nav {
@@ -108,17 +169,22 @@ a {
 
 .site-nav a:hover {
   color: var(--text);
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .site-nav a[aria-current="page"] {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .site-footer {
   margin-top: var(--space-5);
-  background: var(--surface);
+  background: var(--footer-bg);
+  color: oklch(0.92 0.01 258);
+}
+
+.site-footer a {
+  color: inherit;
 }
 
 .site-footer-inner {
@@ -137,7 +203,7 @@ a {
   margin: 0 0 10px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
+  color: oklch(0.65 0.015 258);
 }
 
 .footer-group ul {
@@ -149,7 +215,7 @@ a {
 }
 
 .footer-group a {
-  color: var(--text);
+  color: inherit;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -157,7 +223,7 @@ a {
 }
 
 .footer-group a:hover {
-  color: var(--accent);
+  color: white;
   text-decoration: underline;
 }
 
@@ -166,14 +232,24 @@ a {
   max-width: 68ch;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--muted);
+  color: oklch(0.72 0.012 258);
 }
 
 .footer-updated {
   margin: 12px 0 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--muted);
+  color: oklch(0.6 0.012 258);
+}
+
+.footer-brand {
+  margin: 0 0 28px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: white;
+  max-width: 30ch;
 }
 
 /* ---- Page scaffolding ----------------------------------------------- */
@@ -189,7 +265,7 @@ a {
 }
 
 .section > h2 {
-  font-size: 28px;
+  font-size: 30px;
   margin: 0 0 16px;
 }
 
@@ -218,6 +294,7 @@ anchors on every screen via item headings. */
 
 .item-card {
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px 24px;
   margin: 0 0 16px;
@@ -249,11 +326,7 @@ anchors on every screen via item headings. */
   counter-reset: step;
 }
 
-.steps-list .item-card {
-  position: relative;
-}
-
-/* ---- Pricing --------------------------------------------------------- */
+/* ---- Subscription tiers page ---------------------------------------- */
 
 .plangrid {
   display: grid;
@@ -264,6 +337,7 @@ anchors on every screen via item headings. */
 
 .plan {
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 28px 24px;
   display: flex;
@@ -272,7 +346,7 @@ anchors on every screen via item headings. */
 }
 
 .plan.featured {
-  background: var(--surface2);
+  background: var(--surface);
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
@@ -289,6 +363,7 @@ anchors on every screen via item headings. */
   font-weight: 800;
   font-size: 40px;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   margin: 4px 0 0;
 }
 
@@ -339,7 +414,7 @@ anchors on every screen via item headings. */
 }
 
 .plan .cta:hover {
-  background: #ffd07e;
+  background: var(--accent-hover);
 }
 
 .plan .cta.quiet {
@@ -433,7 +508,7 @@ anchors on every screen via item headings. */
 }
 
 .form-submit:hover {
-  background: #ffd07e;
+  background: var(--accent-hover);
 }
 
 .form-submit[disabled] {
@@ -457,6 +532,7 @@ anchors on every screen via item headings. */
 
 .faq-list details {
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-control);
   padding: 0 20px;
 }
@@ -486,6 +562,7 @@ anchors on every screen via item headings. */
   width: 100%;
   border-collapse: collapse;
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
   font-variant-numeric: tabular-nums;
@@ -556,6 +633,10 @@ anchors on every screen via item headings. */
     padding: 10px 16px;
   }
 
+  .site-header {
+    height: auto;
+  }
+
   .site-nav {
     order: 3;
     width: 100%;
@@ -580,7 +661,7 @@ anchors on every screen via item headings. */
   }
 
   .site-footer-inner {
-    padding: 40px 0 32px;
+    padding: 40px 16px 32px;
   }
 
   .data-table {
@@ -601,18 +682,192 @@ anchors on every screen via item headings. */
 }
 
 .notice {
-  background: var(--tone-band, #eef4f7);
-  border-left: 3px solid var(--accent, #ffc258);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
   padding: 14px 18px;
   border-radius: 8px;
   max-width: 720px;
 }
 
-/* Inner-page display title (pricing, contact, legal): the h1 is display
-   type at its own size, not body copy. */
+/* Inner-page display title: the h1 is display type at its own size. */
 .page h1 {
   font-family: var(--font-display);
   font-size: clamp(30px, 4.5vw, 42px);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+/* ——— Optical Cobalt: the upscale workbench (12-col grid, gap 24px) ——— */
+:root { --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+.tool {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px;
+  align-items: stretch; margin-top: 28px; text-align: left;
+}
+.wb-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+  padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+}
+.wb-preview { grid-column: span 7; }
+.wb-panel { grid-column: span 5; }
+.wb-canvas {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px;
+  border: 1px solid var(--line);
+  background: repeating-conic-gradient(color-mix(in srgb, var(--muted) 10%, var(--surface)) 0% 25%, var(--surface) 0% 50%) 0 0 / 22px 22px;
+  touch-action: none;
+}
+.wb-canvas img, .wb-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.wb-after { z-index: 1; }
+.wb-before { z-index: 2; clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.wb-divider { position: absolute; top: 0; bottom: 0; width: 0.5px; background: rgba(255, 255, 255, 0.9); left: var(--split, 50%); z-index: 3; pointer-events: none; }
+.wb-handle {
+  position: absolute; top: 50%; left: var(--split, 50%); transform: translate(-50%, -50%);
+  width: 40px; height: 40px; border-radius: 999px; background: #fff; z-index: 4;
+  display: flex; align-items: center; justify-content: center; color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent), 0 2px 8px rgba(15, 23, 42, 0.25);
+  cursor: ew-resize; border: none; padding: 0;
+}
+.wb-handle svg { width: 18px; height: 18px; }
+.wb-pill {
+  position: absolute; top: 10px; z-index: 5; background: rgba(0, 0, 0, 0.65); color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.02em; padding: 2px 10px; border-radius: 999px;
+}
+.wb-pill-b { left: 10px; } .wb-pill-a { right: 10px; }
+.wb-scenes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.wb-scene {
+  font-size: 12.5px; font-weight: 600; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+}
+.wb-scene[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.wb-scene:hover { border-color: var(--accent); color: var(--accent); }
+.wb-scene[aria-pressed="true"]:hover { color: var(--ink); }
+.wb-meta, .readback, .resultmeta {
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px;
+  color: var(--muted); text-align: center; margin: 0;
+}
+.wb-actions { display: flex; justify-content: center; gap: 12px; margin-top: 2px; }
+button.run, .wb-primary {
+  background: var(--accent); color: #fff; border: none; border-radius: 12px; cursor: pointer;
+  font-weight: 700; font-size: 14.5px; padding: 11px 26px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+}
+button.run:hover, .wb-primary:hover { background: var(--accent-hover); }
+button.run:disabled { opacity: 0.55; cursor: default; }
+.wb-quiet {
+  background: transparent; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+  color: var(--text); font-size: 13px; font-weight: 600; padding: 8px 14px;
+}
+.wb-quiet:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.wb-label {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); margin: 4px 0 0;
+}
+.wb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: color-mix(in srgb, var(--muted) 8%, transparent); border-radius: 10px; padding: 4px; }
+.wb-tab {
+  border: 1px solid transparent; background: transparent; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--muted); padding: 7px 10px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.wb-tab[aria-pressed="true"] { background: var(--surface); border-color: var(--line); color: var(--accent); }
+.wb-badge { background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.wb-engines { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wb-engine {
+  border: 1px solid var(--line); border-radius: 12px; background: transparent; cursor: pointer;
+  padding: 10px 12px; text-align: left; color: var(--text);
+}
+.wb-engine h4 { margin: 0; font-size: 13.5px; font-weight: 700; }
+.wb-engine p { margin: 3px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.wb-engine[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.wb-scales, .wb-formats { display: grid; gap: 8px; }
+.wb-scales { grid-template-columns: repeat(4, 1fr); }
+.wb-formats { grid-template-columns: repeat(3, 1fr); }
+.wb-scale, .wb-format {
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 600;
+  padding: 9px 4px; border-radius: 10px; border: 1px solid var(--line); background: transparent;
+  color: var(--text); cursor: pointer;
+}
+.wb-scale[aria-pressed="true"], .wb-format[aria-pressed="true"] {
+  background: var(--accent); border-color: var(--accent); color: #fff;
+}
+.wb-quality { width: 100%; accent-color: var(--accent); }
+.wb-drop {
+  border: 1.5px dashed color-mix(in srgb, var(--line) 55%, var(--muted)); border-radius: 12px;
+  padding: 20px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--muted); cursor: pointer; background: transparent;
+}
+.wb-drop.over, .wb-drop:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.wb-drop svg { width: 22px; height: 22px; color: var(--accent); }
+.wb-drop .choose { background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 13.5px; padding: 9px 20px; cursor: pointer; }
+.wb-drop p { margin: 0; font-size: 12px; }
+.wb-trust {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+  font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--muted); margin: 2px 0 0;
+}
+.wb-progress { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 12%, transparent); overflow: hidden; }
+.wb-bar { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+.wb-stage { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: var(--text); }
+.spin { width: 16px; height: 16px; border-radius: 999px; border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent); border-top-color: var(--accent); animation: wb-spin 0.8s linear infinite; }
+@keyframes wb-spin { to { transform: rotate(360deg); } }
+.wb-fileline { font-size: 13px; color: var(--text); text-align: center; margin: 0; }
+.wb-notice { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: 13px; background: var(--accent-soft); }
+.wb-notice[role="alert"] { border-left-color: #b3452e; }
+a.download, button.download { background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 13.5px; padding: 9px 18px; cursor: pointer; text-decoration: none; display: inline-block; }
+a.download:hover, button.download:hover { background: var(--accent-hover); }
+
+/* ——— Section rhythm: alternate bands, redesigned section grids ——— */
+.section-band { background: color-mix(in srgb, var(--muted) 10%, transparent); border-radius: var(--radius); padding: 36px 32px; }
+.hiw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
+.hiw-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); padding: 20px; }
+.hiw-num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 13px; display: block; margin-bottom: 10px; }
+.hiw-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.hiw-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.uc-list { display: grid; gap: 40px; margin-top: 24px; }
+.uc-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: center; }
+.uc-row.flip .uc-media { order: 2; }
+.uc-media { min-width: 0; }
+.uc-note { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+.uc-body h3 { font-size: 1.5rem; font-weight: 600; margin: 0 0 8px; }
+.uc-body p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.uc-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+.uc-link:hover { text-decoration: underline; }
+.why-grid, .uses-grid { display: grid; gap: 20px; margin-top: 24px; }
+.why-grid { grid-template-columns: repeat(3, 1fr); }
+.uses-grid { grid-template-columns: repeat(3, 1fr); }
+.why-card, .use-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); padding: 18px; }
+.why-card svg, .use-card svg { width: 22px; height: 22px; color: var(--accent); margin-bottom: 10px; }
+.why-card h3 { margin: 0 0 5px; font-size: 15px; font-weight: 700; }
+.use-card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.why-card p, .use-card p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 1020px) {
+  .tool { display: block; }
+  .wb-preview, .wb-panel { margin-top: 16px; }
+  .hiw-grid { grid-template-columns: repeat(2, 1fr); }
+  .uc-row { grid-template-columns: 1fr; gap: 16px; }
+  .uc-row.flip .uc-media { order: 0; }
+  .why-grid, .uses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .hiw-grid, .why-grid, .uses-grid { grid-template-columns: 1fr; }
+  .wb-engines, .wb-tabs { grid-template-columns: 1fr; }
+}
+
+/* System-preference dark mode: the default before any stored choice is
+   applied, so followers of the OS setting never see a light flash and no
+   inline script is needed. An explicit user choice wins via html.light
+   (sticky light) or html.dark (sticky dark). */
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.145 0.01 258);
+    --surface: oklch(0.185 0.012 258);
+    --surface2: oklch(0.22 0.015 258);
+    --text: oklch(0.93 0.008 255);
+    --muted: oklch(0.68 0.015 255);
+    --accent: oklch(0.67 0.17 255);
+    --accent-hover: oklch(0.72 0.16 255);
+    --accent-soft: oklch(0.28 0.06 255);
+    --ink: oklch(0.13 0.02 258);
+    --line: oklch(0.3 0.02 258);
+    --footer-bg: oklch(0.1 0.008 258);
+  }
 }

@@ -225,8 +225,16 @@
   ],
   "nav": [
     {
-      "label": "Free Upscaler",
-      "href": "/free-image-upscaler/"
+      "label": "How It Works",
+      "href": "/#how-it-works"
+    },
+    {
+      "label": "Use Cases",
+      "href": "/#use-cases"
+    },
+    {
+      "label": "Why Choose",
+      "href": "/#why-choose"
     },
     {
       "label": "Pricing",
