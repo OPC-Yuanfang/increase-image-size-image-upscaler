@@ -1,4 +1,248 @@
 {
+  "/images/demo/hero-lighttable-after.jpg": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/derived/demo/hero-lighttable-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/hero-lighttable-after.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/hero-lighttable-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/demo/hero-lighttable-after.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/hero-lighttable-before.jpg": {
+    "width": 300,
+    "height": 200,
+    "variants": [
+      {
+        "src": "/images/derived/demo/hero-lighttable-before.w300.avif",
+        "width": 300,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/hero-lighttable-before.w300.webp",
+        "width": 300,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/laptop-photo-screen-after.jpg": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/demo/laptop-photo-screen-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/laptop-photo-screen-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/laptop-photo-screen-before.jpg": {
+    "width": 217,
+    "height": 326,
+    "variants": [
+      {
+        "src": "/images/derived/demo/laptop-photo-screen-before.w217.avif",
+        "width": 217,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/laptop-photo-screen-before.w217.webp",
+        "width": 217,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/old-photo-hands-after.jpg": {
+    "width": 862,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/demo/old-photo-hands-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/old-photo-hands-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/old-photo-hands-before.jpg": {
+    "width": 216,
+    "height": 326,
+    "variants": [
+      {
+        "src": "/images/derived/demo/old-photo-hands-before.w216.avif",
+        "width": 216,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/old-photo-hands-before.w216.webp",
+        "width": 216,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/phone-photo-gallery-after.jpg": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/demo/phone-photo-gallery-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/phone-photo-gallery-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/phone-photo-gallery-before.jpg": {
+    "width": 217,
+    "height": 326,
+    "variants": [
+      {
+        "src": "/images/derived/demo/phone-photo-gallery-before.w217.avif",
+        "width": 217,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/phone-photo-gallery-before.w217.webp",
+        "width": 217,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/prints-stack-after.jpg": {
+    "width": 868,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/demo/prints-stack-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/prints-stack-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/prints-stack-before.jpg": {
+    "width": 217,
+    "height": 325,
+    "variants": [
+      {
+        "src": "/images/derived/demo/prints-stack-before.w217.avif",
+        "width": 217,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/prints-stack-before.w217.webp",
+        "width": 217,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/sample-photo-after.jpg": {
+    "width": 128,
+    "height": 85,
+    "variants": [
+      {
+        "src": "/images/derived/demo/sample-photo-after.w128.avif",
+        "width": 128,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/sample-photo-after.w128.webp",
+        "width": 128,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/sample-photo-before.jpg": {
+    "width": 120,
+    "height": 80,
+    "variants": [
+      {
+        "src": "/images/derived/demo/sample-photo-before.w120.avif",
+        "width": 120,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/sample-photo-before.w120.webp",
+        "width": 120,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/writing-note-laptop-after.jpg": {
+    "width": 1200,
+    "height": 801,
+    "variants": [
+      {
+        "src": "/images/derived/demo/writing-note-laptop-after.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/writing-note-laptop-after.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/writing-note-laptop-after.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/demo/writing-note-laptop-after.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/demo/writing-note-laptop-before.jpg": {
+    "width": 300,
+    "height": 200,
+    "variants": [
+      {
+        "src": "/images/derived/demo/writing-note-laptop-before.w300.avif",
+        "width": 300,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/demo/writing-note-laptop-before.w300.webp",
+        "width": 300,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/hero-lighttable.png": {
     "width": 1880,
     "height": 1253,

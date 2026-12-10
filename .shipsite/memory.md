@@ -28,7 +28,7 @@ _(none yet)_
 - 2026-12-05 · UpscaleTool 的 data-state 与 data-tool-output 是自动化验收的契约：任务开始置 working，结束必须翻到 success/error 并写入真实输出尺寸与文件大小（<1MB 用 KB）；改工具时这两个属性与可见结果必须同步，不能只画结果不翻状态。 — why: run_a8ec1a81-767 QA 因点击主操作后 data-state 停在 idle 11.5s、data-tool-output 不变而阻断（route-1 e2e），尽管访客能看到 ~2s 出结果；本轮 build 已修，后续改 UpscaleTool.tsx 不得回退。 (from run_a8ec1a81-767-infra-qa)
 
 ## Open issues
-- 2026-12-10 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:browser-upscale:capability_action_failed: observed error state — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_4c7eb8fa-080-infra-qa)
+- 2026-12-10 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:browser-upscale:capability_action_failed: observed error state — why: it blocked 12 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 12×] (from run_49318b50-660-infra-qa)
 - 2026-12-06 · 首页主按钮（button.run，data-jtbd-action=tool_primary_action）在未选文件时曾只返回 status:"empty"（"Choose an image first."），任务永不开始，div.tool 停在 data-state="idle"——QA 的 e2e 探针就是从这里连续 7 轮读到 "observed error state"。修复方式：主按钮必须自足（无文件时自己加载内置样例并跑完 — why: 我于 2026-12-06 在 SERVED 页实测：chunk 0tfw_t-8hpdyq.js 中无任何样例加载代码（"Try the sample"/"sample photo" 全部 miss），点主按钮后 state 仍为 idle；而 tester 的真实上传步骤 s1 是 pass 的。08:24 与 09:58 两轮 build 都只在源码树写样例按钮，从未落到 served 页。 (from run_bda0d461-ddf)
 
 ## Lessons
