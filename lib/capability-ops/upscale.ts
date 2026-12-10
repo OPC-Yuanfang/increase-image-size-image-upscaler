@@ -41,6 +41,15 @@ const MAX_INPUT_BYTES = 20 * 1024 * 1024;
 export const MAX_OUTPUT_SIDE = 16_384;
 export const MAX_OUTPUT_PIXELS = MAX_OUTPUT_SIDE * MAX_OUTPUT_SIDE;
 
+/** Every engine this tool runs on honestly holds a canvas at or under this
+ * side (4096 px a side, ~16.7M px — iOS Safari's documented canvas area
+ * limit), so an output at or under the floor is promised without allocating
+ * or probing anything: picking a file, the multiplier chips and the run
+ * button stay off the probing path for typical images. Only a candidate
+ * above the floor is ever probed, and only in the background. */
+export const SAFE_OUTPUT_SIDE = 4096;
+const SAFE_OUTPUT_PIXELS = SAFE_OUTPUT_SIDE * SAFE_OUTPUT_SIDE;
+
 let ceilingSide = MAX_OUTPUT_SIDE;
 let ceilingPixels = MAX_OUTPUT_PIXELS;
 const probed = new Map<string, boolean>();
@@ -79,26 +88,39 @@ export function outputFits(scale: number, width: number, height: number): boolea
   const outHeight = height * scale;
   if (outWidth > ceilingSide || outHeight > ceilingSide) return false;
   if (outWidth * outHeight > ceilingPixels) return false;
+  if (outWidth <= SAFE_OUTPUT_SIDE && outHeight <= SAFE_OUTPUT_SIDE) return true;
   return canvasHolds(outWidth, outHeight);
 }
 
-/** Prove the device's real ceiling once: find the largest canvas this device
- * genuinely holds, starting from the Chromium ceiling and shrinking to the
- * first size that survives the allocation-and-readback probe. */
-export function measureDeviceCeiling(): { side: number; pixels: number } {
+let ceilingMeasure: Promise<{ side: number; pixels: number }> | null = null;
+
+/** Prove the device's real ceiling once, off the main thread: binary-search
+ * from the safe floor (already proven by construction) up to the largest
+ * canvas this device genuinely holds, yielding to the event loop between
+ * probes so clicks and keystrokes are processed while it runs. The first
+ * caller starts the search; every caller after it awaits the same answer,
+ * and the ceiling only ever shrinks. Nothing on the pick path awaits it: the
+ * safe floor has already answered for anything it covers, so a multiplier is
+ * never promised late and the tool's state never stalls on a probe. */
+export function measureDeviceCeilingAsync(): Promise<{ side: number; pixels: number }> {
   if (typeof document === "undefined") {
+    return Promise.resolve({ side: ceilingSide, pixels: ceilingPixels });
+  }
+  if (ceilingMeasure) return ceilingMeasure;
+  ceilingMeasure = (async () => {
+    let low = SAFE_OUTPUT_SIDE;
+    let high = ceilingSide;
+    while (low < high) {
+      await yieldFrame();
+      const mid = Math.floor((low + high + 1) / 2);
+      if (canvasHolds(mid, mid)) low = mid;
+      else high = mid - 1;
+    }
+    ceilingSide = low;
+    ceilingPixels = low * low;
     return { side: ceilingSide, pixels: ceilingPixels };
-  }
-  let low = 1024;
-  let high = ceilingSide;
-  while (low < high) {
-    const mid = Math.floor((low + high + 1) / 2);
-    if (canvasHolds(mid, mid)) low = mid;
-    else high = mid - 1;
-  }
-  ceilingSide = low;
-  ceilingPixels = low * low;
-  return { side: ceilingSide, pixels: ceilingPixels };
+  })();
+  return ceilingMeasure;
 }
 
 /** The largest multiplier this device can honestly deliver for this image. */
@@ -249,6 +271,16 @@ function loadModel(onProgress?: ProgressFn): Promise<ModelSession> {
     });
   }
   return modelPromise;
+}
+
+/** Warm the engine in the background (mount-time idle work): fetch the
+ * runtime and the model bytes and open the session so the first real job
+ * skips the download. Failures are swallowed — a warmup that cannot reach
+ * the CDN must never surface as an error; the first job reports it honestly
+ * instead. */
+export function warmupEngine(): void {
+  if (typeof document === "undefined") return;
+  void loadModel().catch(() => {});
 }
 
 function clampByte(value: number): number {

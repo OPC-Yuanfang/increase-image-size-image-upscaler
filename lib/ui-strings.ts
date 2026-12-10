@@ -37,12 +37,13 @@ const primary = {
   chipNoFit: "{scale} would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
   readback: "{inW} × {inH} → {outW} × {outH} px",
   runReady: "Upscale this image",
-  runNotReady: "Choose an image first",
+  runNotReady: "Enlarge a sample photo",
   runWorking: "Upscaling…",
   privacyInline: "Runs on your device — nothing is uploaded.",
 
   // Tool: progress stages
   stageReading: "Reading your image…",
+  stageSample: "Fetching the sample photo…",
   stageModel: "Loading the Real-ESRGAN model (about 5 MB, first time only)…",
   stageWebGPU: "GPU detected — upscaling with Real-ESRGAN on your graphics card…",
   stageWasm: "WebGPU is not available here — upscaling with Real-ESRGAN on your CPU…",
@@ -76,6 +77,7 @@ const primary = {
   errMemory: "This enlargement outgrew your device's memory at {scale}. Try a lower multiplier, or take this job to Pro's cloud, which handles big originals up to 4000×4000 px.",
   errModel: "The Real-ESRGAN model could not be loaded right now. Nothing was changed — check your connection and try again.",
   errGeneric: "The enlargement failed before a result existed. Nothing was changed — try again.",
+  errSampleFetch: "The sample photo could not be loaded right now. Check your connection and try again.",
   errRetry: "Try again",
 
   // Paywall offers (offer copy comes from the pricing contract; these are the frames)

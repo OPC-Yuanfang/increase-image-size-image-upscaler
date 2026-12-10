@@ -1322,5 +1322,12 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "cloudflare": "b0f0f3ade4064c2e80be9603d80a7ea5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "imageupscaler.dev"
+    }
   }
 }

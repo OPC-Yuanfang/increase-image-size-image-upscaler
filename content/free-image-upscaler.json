@@ -18,7 +18,12 @@
     {
       "id": "what-free-means",
       "title": "What \"free\" actually means here",
-      "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works."
+      "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works.",
+      "image": {
+        "src": "/images/laptop-photo-screen.png",
+        "alt": "A laptop on a wooden desk in a dark room displays a web gallery of portrait photos, with a silhouetted person in the foreground.",
+        "caption": "The whole job runs in the browser on your own machine — no sign-up, no upload, no queue."
+      }
     },
     {
       "id": "how-to-upscale",
@@ -43,6 +48,11 @@
       "id": "before-and-after",
       "title": "Real before-and-after examples",
       "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours.",
+      "image": {
+        "src": "/images/phone-photo-gallery.png",
+        "alt": "A hand holds a smartphone against a white brick wall; the screen shows a grid gallery of travel photos.",
+        "caption": "Judge a result the way you judge any gallery: at the detail, not the dimensions."
+      },
       "items": [
         {
           "title": "Compare the detail, not the size",
@@ -53,7 +63,12 @@
     {
       "id": "free-or-cloud",
       "title": "When free is enough — and when the cloud lane helps",
-      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page."
+      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page.",
+      "image": {
+        "src": "/images/prints-stack.png",
+        "alt": "A person holds a small stack of printed photographs over a light table with more prints scattered on it.",
+        "caption": "When a job outgrows the browser, the Pro cloud lane takes it the rest of the way."
+      }
     },
     {
       "id": "keep-going",

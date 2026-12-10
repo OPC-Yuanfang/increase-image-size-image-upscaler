@@ -76,7 +76,12 @@
     {
       "id": "why-here",
       "title": "Why this one finishes the job",
-      "body": "Most free online upscalers cap the free tier hard, and those caps are exactly where a one-off job stalls.",
+      "body": "Most free online upscalers cap the free tier hard, and those caps are exactly where a one-off job stalls. Increase Image Size / Image Upscaler runs its browser path free of those caps: no monthly count, no queue before you see anything, and real enhancement rather than a plain stretch.",
+      "image": {
+        "src": "/images/hero-lighttable.png",
+        "alt": "Photographic slide mounts lie on a dark wooden surface with a vintage film camera out of focus in the background.",
+        "caption": "Enlarging is a craft: the browser path rebuilds detail with Real-ESRGAN instead of stretching pixels."
+      },
       "items": [
         {
           "title": "No monthly image count",
@@ -95,7 +100,12 @@
     {
       "id": "privacy-note",
       "title": "Your photo stays yours",
-      "body": "On the free path the image never leaves your device: the work happens in your browser's own memory and no copy reaches any server. The [privacy policy](/privacy/) covers the paid plan's handling of uploaded files."
+      "body": "On the free path the image never leaves your device: the work happens in your browser's own memory and no copy reaches any server. Increase Image Size / Image Upscaler does not ask for the photo to be sent anywhere before it returns the enlargement; the [privacy policy](/privacy/) covers the paid plan's handling of uploaded files.",
+      "image": {
+        "src": "/images/old-photo-hands.png",
+        "alt": "Two hands hold a creased, faded vintage photograph showing three women posed outdoors.",
+        "caption": "Free use keeps the photograph in your hands: the enlargement runs in your browser's memory, and no copy reaches any server."
+      }
     },
     {
       "id": "closing",
@@ -106,7 +116,7 @@
   "faq": [
     {
       "question": "Is this image upscaler really free?",
-      "answer": "Yes. Enlarging 2x to 8x, the before-and-after comparison and the download cost nothing and need no account, because the work runs on your own device. The only paid part is Pro, for files up to 100MB, face enhancement and 120 generations a month."
+      "answer": "Yes — Increase Image Size / Image Upscaler charges nothing for enlarging 2x to 8x, the before-and-after comparison and the download, and it needs no account, because the work runs on your own device. The only paid part is Pro, for files up to 100MB, face enhancement and 120 generations a month."
     },
     {
       "question": "Do my photos get uploaded anywhere?",
