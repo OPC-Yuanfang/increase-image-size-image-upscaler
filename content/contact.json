@@ -20,6 +20,11 @@
       "id": "what-to-write",
       "title": "What to include",
       "body": "A sentence about the problem is a start; these details make it answerable in one reply.",
+      "image": {
+        "src": "/images/writing-note-laptop.png",
+        "alt": "Black and white close-up of hands typing on a laptop keyboard at a desk near a bright window.",
+        "caption": "The more you can tell us in one message, the faster the reply."
+      },
       "items": [
         {
           "title": "A result that looks wrong",

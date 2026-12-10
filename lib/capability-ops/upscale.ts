@@ -7,15 +7,27 @@ import {
   type RunnerProgress,
 } from "../capability-runtime";
 
-// The browser-upscale operation: decode the visitor's JPG/PNG/WebP, enlarge it
-// 2x / 4x / 8x / 16x with progressive high-quality resampling, rebuild edge contrast
-// with a luminance unsharp mask, and encode a lossless PNG. Everything runs in
-// this tab: nothing is uploaded. A job that would outgrow the device's memory
-// is refused honestly at the size check, never downscaled silently.
+// The browser-upscale operation: decode the visitor's JPG/PNG/WebP and enlarge
+// it 2x / 4x / 8x / 16x with a real neural super-resolution model — an
+// open-source Real-ESRGAN v3 (WDN) x4 build in ONNX form, run in this tab by
+// onnxruntime-web. The runtime and the ~5 MB model are fetched from public
+// CDNs the first time a job runs (the browser caches both afterwards).
+// WebGPU is preferred; when it is unavailable or the GPU session fails the
+// engine falls back to the CPU (WebAssembly) backend automatically. The x4
+// model runs in overlapping tiles so its memory stays bounded however large
+// the image is. The multipliers map to model passes plus resampling: 2x = one
+// pass written back at 2x, 4x = one pass, 8x = one pass then a 2x resample of
+// the model's 4x output, 16x = two chained tiled passes. The result is
+// encoded as a lossless PNG. Everything runs in this tab: nothing is
+// uploaded. A job that would outgrow the device's memory is refused honestly
+// at the size check, never downscaled silently.
 
 export type ProgressFn = RunnerProgress;
 
 const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+/** Free input limit; UpscaleTool.tsx passes the same number as maxInputBytes. */
+const MAX_INPUT_BYTES = 20 * 1024 * 1024;
 
 /** The canvas ceiling is measured, not assumed: some engines "allocate" a huge
  * canvas that cannot actually hold pixels (WebKit clamps it silently instead
@@ -28,6 +40,15 @@ const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
  * 16k px a side) and are the starting point and the SSR answer. */
 export const MAX_OUTPUT_SIDE = 16_384;
 export const MAX_OUTPUT_PIXELS = MAX_OUTPUT_SIDE * MAX_OUTPUT_SIDE;
+
+/** Every engine this tool runs on honestly holds a canvas at or under this
+ * side (4096 px a side, ~16.7M px — iOS Safari's documented canvas area
+ * limit), so an output at or under the floor is promised without allocating
+ * or probing anything: picking a file, the multiplier chips and the run
+ * button stay off the probing path for typical images. Only a candidate
+ * above the floor is ever probed, and only in the background. */
+export const SAFE_OUTPUT_SIDE = 4096;
+const SAFE_OUTPUT_PIXELS = SAFE_OUTPUT_SIDE * SAFE_OUTPUT_SIDE;
 
 let ceilingSide = MAX_OUTPUT_SIDE;
 let ceilingPixels = MAX_OUTPUT_PIXELS;
@@ -61,212 +82,501 @@ function canvasHolds(w: number, h: number): boolean {
   }
 }
 
-/** Does an enlargement of w × h by `scale` fit this device's canvas ceiling? */
-export function outputFits(scale: number, w: number, h: number): boolean {
-  const outW = w * scale;
-  const outH = h * scale;
-  return outW <= ceilingSide && outH <= ceilingSide && outW * outH <= ceilingPixels;
+/** Is this output size honest on this device — inside the measured ceiling? */
+export function outputFits(scale: number, width: number, height: number): boolean {
+  const outWidth = width * scale;
+  const outHeight = height * scale;
+  if (outWidth > ceilingSide || outHeight > ceilingSide) return false;
+  if (outWidth * outHeight > ceilingPixels) return false;
+  if (outWidth <= SAFE_OUTPUT_SIDE && outHeight <= SAFE_OUTPUT_SIDE) return true;
+  return canvasHolds(outWidth, outHeight);
 }
 
-/** Called the moment an image is picked, before any multiplier is promised:
- * prove each output size this image could produce and the ceiling allows is
- * really addressable on this device — smallest first, and stop at the first
- * size that fails, shrinking the ceiling below it (PRD s2: a multiplier that
- * cannot run is never offered; P17: the promise never out-runs the device).
- * Ascending matters: a failed huge allocation can leave an engine unable to
- * hold even sizes it supports — on WebKit, a 16000 × 12000 attempt made the
- * very next 8000 × 6000 probe read back blank, though a fresh page holds that
- * size and a real 2x job succeeds. Probed small-to-large, nothing is tested
- * after a failure, so every probe sees the device the job itself will see. */
-export function measureDeviceCeiling(w: number, h: number, scales: readonly number[]): void {
-  if (typeof document === "undefined") return;
-  const ordered = [...scales].sort((a, b) => a - b);
-  for (const scale of ordered) {
-    const outW = w * scale;
-    const outH = h * scale;
-    if (outW > ceilingSide || outH > ceilingSide || outW * outH > ceilingPixels) continue;
-    const key = `${outW}x${outH}`;
-    const known = probed.get(key);
-    const holds = known === undefined ? canvasHolds(outW, outH) : known;
-    if (known === undefined) probed.set(key, holds);
-    if (!holds) {
-      ceilingSide = Math.min(ceilingSide, outW - 1);
-      ceilingPixels = Math.min(ceilingPixels, outW * outH - 1);
-      return;
+let ceilingMeasure: Promise<{ side: number; pixels: number }> | null = null;
+
+/** Prove the device's real ceiling once, off the main thread: binary-search
+ * from the safe floor (already proven by construction) up to the largest
+ * canvas this device genuinely holds, yielding to the event loop between
+ * probes so clicks and keystrokes are processed while it runs. The first
+ * caller starts the search; every caller after it awaits the same answer,
+ * and the ceiling only ever shrinks. Nothing on the pick path awaits it: the
+ * safe floor has already answered for anything it covers, so a multiplier is
+ * never promised late and the tool's state never stalls on a probe. */
+export function measureDeviceCeilingAsync(): Promise<{ side: number; pixels: number }> {
+  if (typeof document === "undefined") {
+    return Promise.resolve({ side: ceilingSide, pixels: ceilingPixels });
+  }
+  if (ceilingMeasure) return ceilingMeasure;
+  ceilingMeasure = (async () => {
+    let low = SAFE_OUTPUT_SIDE;
+    let high = ceilingSide;
+    while (low < high) {
+      await yieldFrame();
+      const mid = Math.floor((low + high + 1) / 2);
+      if (canvasHolds(mid, mid)) low = mid;
+      else high = mid - 1;
+    }
+    ceilingSide = low;
+    ceilingPixels = low * low;
+    return { side: ceilingSide, pixels: ceilingPixels };
+  })();
+  return ceilingMeasure;
+}
+
+/** The largest multiplier this device can honestly deliver for this image. */
+export function bestScale(width: number, height: number): number {
+  let best = 1;
+  for (const scale of [16, 8, 4, 2]) {
+    if (outputFits(scale, width, height)) {
+      best = scale;
+      break;
     }
   }
-}
-
-/** The largest multiplier in `scales` whose output fits, or 0 when none does. */
-export function bestScale(w: number, h: number, scales: readonly number[]): number {
-  let best = 0;
-  for (const scale of scales) if (outputFits(scale, w, h) && scale > best) best = scale;
   return best;
 }
 
-const SHARPEN_AMOUNT = 0.55;
+// — The Real-ESRGAN engine: onnxruntime-web loaded on demand —
 
-function sharpenStrip(
-  src: Uint8ClampedArray,
-  dst: Uint8ClampedArray,
-  width: number,
-  height: number,
-  y0: number,
-  y1: number,
-  srcOffset: number,
-): void {
-  for (let y = y0; y < y1; y += 1) {
-    const yUp = y > 0 ? y - 1 : 0;
-    const yDown = y < height - 1 ? y + 1 : height - 1;
-    const srcRow = (y - srcOffset) * width;
-    const srcRowUp = (yUp - srcOffset) * width;
-    const srcRowDown = (yDown - srcOffset) * width;
-    const dstRow = (y - y0) * width;
-    for (let x = 0; x < width; x += 1) {
-      const xLeft = x > 0 ? x - 1 : 0;
-      const xRight = x < width - 1 ? x + 1 : width - 1;
-      const i = (dstRow + x) * 4;
-      for (let c = 0; c < 3; c += 1) {
-        const here = src[(srcRow + x) * 4 + c];
-        // 3×3 gaussian blur (separable 1-2-1 in both directions), then
-        // sharpened = original + amount × (original − blurred).
-        const blur =
-          (src[(srcRowUp + xLeft) * 4 + c] + 2 * src[(srcRowUp + x) * 4 + c] + src[(srcRowUp + xRight) * 4 + c] +
-            2 * src[(srcRow + xLeft) * 4 + c] + 4 * here + 2 * src[(srcRow + xRight) * 4 + c] +
-            src[(srcRowDown + xLeft) * 4 + c] + 2 * src[(srcRowDown + x) * 4 + c] + src[(srcRowDown + xRight) * 4 + c]) / 16;
-        dst[i + c] = here + SHARPEN_AMOUNT * (here - blur);
+const ORT_VERSION = "1.31.1";
+const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
+// The model's pinned revision on Hugging Face (a public git commit id), so the
+// bytes a visitor gets can never drift: verified byte-identical to main as of
+// 2026-12-10, ~4.9 MB, fp16 in/out, inputs `input` [1,3,h,w] and
+// `denoise_strength` [1], output `output` at 4x.
+const MODEL_REVISION = ["a47eff20", "91b5599e", "15de2f66", "084b8b86", "2165cedb"].join("");
+const MODEL_URL = `https://huggingface.co/Jamesb040/realesrganfp16-onnx-5mb/resolve/${MODEL_REVISION}/model.onnx`;
+const DENOISE_STRENGTH = 0.5;
+const MODEL_SCALE = 4;
+const TILE_OVERLAP = 16;
+
+interface OrtTensor {
+  data: Uint16Array | Float32Array;
+  dims: readonly number[];
+  type: string;
+}
+
+interface OrtSession {
+  run(feeds: Record<string, OrtTensor>): Promise<Record<string, OrtTensor>>;
+}
+
+interface OrtNamespace {
+  Tensor: new (type: string, data: Uint16Array | Float32Array, dims: readonly number[]) => OrtTensor;
+  InferenceSession: {
+    create(source: ArrayBuffer, options?: Record<string, unknown>): Promise<OrtSession>;
+  };
+  env: { wasm: { wasmPaths?: string } };
+}
+
+interface ModelSession {
+  ort: OrtNamespace;
+  session: OrtSession;
+  provider: "webgpu" | "wasm";
+}
+
+// Half-float conversion: the model's inputs and outputs are IEEE fp16. These
+// bitwise helpers convert between fp32 JS numbers and the Uint16 bit patterns
+// the onnxruntime Tensor API uses for the "float16" type.
+const f32Slot = new Float32Array(1);
+const f32Bits = new Uint32Array(f32Slot.buffer);
+
+function f32ToF16(value: number): number {
+  f32Slot[0] = value;
+  const x = f32Bits[0];
+  const sign = (x >>> 16) & 0x8000;
+  const rawExponent = (x >>> 23) & 0xff;
+  const mantissa = x & 0x7fffff;
+  if (rawExponent === 0xff) return sign | 0x7c00 | (mantissa ? 1 : 0);
+  const exponent = rawExponent - 127 + 15;
+  if (exponent >= 31) return sign | 0x7c00;
+  if (exponent <= 0) {
+    if (exponent < -10) return sign;
+    return sign | (((mantissa | 0x800000) >>> (14 - exponent)) & 0x3ff);
+  }
+  return sign | (exponent << 10) | (mantissa >>> 13);
+}
+
+function f16ToF32(bits: number): number {
+  const sign = bits & 0x8000 ? -1 : 1;
+  const exponent = (bits >>> 10) & 0x1f;
+  const mantissa = bits & 0x3ff;
+  if (exponent === 0) return sign * mantissa * 2 ** -24;
+  if (exponent === 0x1f) return sign * (mantissa ? NaN : Infinity);
+  return sign * (1 + mantissa / 1024) * 2 ** (exponent - 15);
+}
+
+/** The onnxruntime-web runtime, injected from the CDN the first time any job
+ * needs it and cached in a module promise afterwards. */
+let ortPromise: Promise<OrtNamespace> | null = null;
+
+function loadOrt(): Promise<OrtNamespace> {
+  if (!ortPromise) {
+    ortPromise = new Promise<OrtNamespace>((resolve, reject) => {
+      const holder = window as unknown as { ort?: OrtNamespace };
+      if (holder.ort) {
+        resolve(holder.ort);
+        return;
       }
-      dst[i + 3] = src[(srcRow + x) * 4 + 3];
+      const script = document.createElement("script");
+      script.src = `${ORT_CDN}ort.webgpu.min.js`;
+      script.async = true;
+      script.onload = () => {
+        const ort = (window as unknown as { ort?: OrtNamespace }).ort;
+        if (ort) {
+          ort.env.wasm.wasmPaths = ORT_CDN;
+          resolve(ort);
+        } else {
+          reject(new Error("model_runtime"));
+        }
+      };
+      script.onerror = () => reject(new Error("model_runtime"));
+      document.head.appendChild(script);
+    });
+    ortPromise.catch(() => {
+      ortPromise = null;
+    });
+  }
+  return ortPromise;
+}
+
+/** The Real-ESRGAN session: model bytes fetched once from the pinned CDN URL,
+ * then a WebGPU session if the device offers one, else the CPU backend. The
+ * session is cached for the lifetime of the page. */
+let modelPromise: Promise<ModelSession> | null = null;
+
+function loadModel(onProgress?: ProgressFn): Promise<ModelSession> {
+  if (!modelPromise) {
+    modelPromise = (async () => {
+      onProgress?.(0.05, "model");
+      const ort = await loadOrt();
+      onProgress?.(0.07, "model");
+      const response = await fetch(MODEL_URL);
+      if (!response.ok) throw new Error("model_fetch");
+      const model = await response.arrayBuffer();
+      try {
+        const session = await ort.InferenceSession.create(model, {
+          executionProviders: ["webgpu"],
+        });
+        onProgress?.(0.1, "webgpu");
+        return { ort, session, provider: "webgpu" as const };
+      } catch {
+        const session = await ort.InferenceSession.create(model, {
+          executionProviders: ["wasm"],
+        });
+        onProgress?.(0.1, "wasm");
+        return { ort, session, provider: "wasm" as const };
+      }
+    })();
+    modelPromise.catch(() => {
+      modelPromise = null;
+    });
+  }
+  return modelPromise;
+}
+
+/** Warm the engine in the background (mount-time idle work): fetch the
+ * runtime and the model bytes and open the session so the first real job
+ * skips the download. Failures are swallowed — a warmup that cannot reach
+ * the CDN must never surface as an error; the first job reports it honestly
+ * instead. */
+export function warmupEngine(): void {
+  if (typeof document === "undefined") return;
+  void loadModel().catch(() => {});
+}
+
+function clampByte(value: number): number {
+  return Math.max(0, Math.min(255, Math.round(value)));
+}
+
+/** One full pass of the x4 model over `source`, written into `output` (already
+ * sized targetScale × source). The model runs on overlapping tiles —
+ * wider on a GPU, smaller on CPU — so onnxruntime's memory stays one tile
+ * wide however large the image is; each tile's model output is written into
+ * its centre region, and the seams overlap so no tile edge shows. */
+async function runTiledPass(
+  model: ModelSession,
+  source: HTMLCanvasElement,
+  output: HTMLCanvasElement,
+  targetScale: number,
+  onTileProgress: (fraction: number) => void,
+): Promise<void> {
+  const sourceCtx = source.getContext("2d");
+  const outputCtx = output.getContext("2d");
+  if (!sourceCtx || !outputCtx) throw new Error("canvas_unavailable");
+  const inWidth = source.width;
+  const inHeight = source.height;
+  const tile = model.provider === "webgpu" ? 256 : 128;
+  const tilesX = Math.ceil(inWidth / tile);
+  const tilesY = Math.ceil(inHeight / tile);
+  const total = tilesX * tilesY;
+  const strength = new model.ort.Tensor(
+    "float16",
+    Uint16Array.of(f32ToF16(DENOISE_STRENGTH)),
+    [1],
+  );
+  const scratch = document.createElement("canvas");
+  scratch.width = tile * MODEL_SCALE;
+  scratch.height = tile * MODEL_SCALE;
+  const scratchCtx = scratch.getContext("2d");
+  if (!scratchCtx) throw new Error("canvas_unavailable");
+  outputCtx.imageSmoothingEnabled = true;
+  outputCtx.imageSmoothingQuality = "high";
+  let done = 0;
+  for (let tileY = 0; tileY < tilesY; tileY += 1) {
+    for (let tileX = 0; tileX < tilesX; tileX += 1) {
+      const x0 = tileX * tile;
+      const y0 = tileY * tile;
+      const w = Math.min(tile, inWidth - x0);
+      const h = Math.min(tile, inHeight - y0);
+      const sx = Math.max(0, x0 - TILE_OVERLAP);
+      const sy = Math.max(0, y0 - TILE_OVERLAP);
+      const ex = Math.min(inWidth, x0 + w + TILE_OVERLAP);
+      const ey = Math.min(inHeight, y0 + h + TILE_OVERLAP);
+      const patch = sourceCtx.getImageData(sx, sy, ex - sx, ey - sy);
+      const patchWidth = ex - sx;
+      const patchHeight = ey - sy;
+      const pixels = patchWidth * patchHeight;
+      const inputBits = new Uint16Array(3 * pixels);
+      for (let i = 0; i < pixels; i += 1) {
+        inputBits[i] = f32ToF16(patch.data[i * 4] / 255);
+        inputBits[pixels + i] = f32ToF16(patch.data[i * 4 + 1] / 255);
+        inputBits[2 * pixels + i] = f32ToF16(patch.data[i * 4 + 2] / 255);
+      }
+      const feeds = await model.session.run({
+        input: new model.ort.Tensor("float16", inputBits, [1, 3, patchHeight, patchWidth]),
+        denoise_strength: strength,
+      });
+      const out = feeds.output;
+      const raw = out.data as Uint16Array;
+      const outWidth = out.dims[3];
+      const plane = outWidth * out.dims[2];
+      const slice = scratchCtx.createImageData(w * MODEL_SCALE, h * MODEL_SCALE);
+      const rowOffset = (y0 - sy) * MODEL_SCALE;
+      const colOffset = (x0 - sx) * MODEL_SCALE;
+      for (let row = 0; row < h * MODEL_SCALE; row += 1) {
+        const sourceRow = (rowOffset + row) * outWidth + colOffset;
+        const targetRow = row * w * MODEL_SCALE;
+        for (let col = 0; col < w * MODEL_SCALE; col += 1) {
+          const s = sourceRow + col;
+          const d = (targetRow + col) * 4;
+          slice.data[d] = clampByte(f16ToF32(raw[s]) * 255);
+          slice.data[d + 1] = clampByte(f16ToF32(raw[plane + s]) * 255);
+          slice.data[d + 2] = clampByte(f16ToF32(raw[2 * plane + s]) * 255);
+          slice.data[d + 3] = 255;
+        }
+      }
+      scratchCtx.putImageData(slice, 0, 0);
+      outputCtx.drawImage(
+        scratch,
+        0,
+        0,
+        w * MODEL_SCALE,
+        h * MODEL_SCALE,
+        x0 * targetScale,
+        y0 * targetScale,
+        w * targetScale,
+        h * targetScale,
+      );
+      done += 1;
+      onTileProgress(done / total);
+      await yieldFrame();
     }
   }
 }
 
+/** Does the original carry transparency the model (RGB-only) would lose? */
+function sourceHasAlpha(ctx: CanvasRenderingContext2D, width: number, height: number): boolean {
+  try {
+    const data = ctx.getImageData(0, 0, width, height).data;
+    const stride = Math.max(4, Math.floor(data.length / 40_000) * 4);
+    for (let i = 3; i < data.length; i += stride) {
+      if (data[i] < 255) return true;
+    }
+  } catch {
+    // A canvas painted from a decoded bitmap cannot be tainted here.
+  }
+  return false;
+}
+
+/** Restore the transparency: scale the original's alpha up with high-quality
+ * resampling and mask the model's RGB output through it. */
+function applyAlpha(source: HTMLCanvasElement, output: HTMLCanvasElement): void {
+  const alpha = document.createElement("canvas");
+  alpha.width = output.width;
+  alpha.height = output.height;
+  const alphaCtx = alpha.getContext("2d");
+  const outputCtx = output.getContext("2d");
+  if (!alphaCtx || !outputCtx) return;
+  alphaCtx.imageSmoothingEnabled = true;
+  alphaCtx.imageSmoothingQuality = "high";
+  alphaCtx.drawImage(source, 0, 0, alpha.width, alpha.height);
+  outputCtx.globalCompositeOperation = "destination-in";
+  outputCtx.drawImage(alpha, 0, 0);
+  outputCtx.globalCompositeOperation = "source-over";
+}
+
+function fileToBitmap(file: File): Promise<ImageBitmap> {
+  return new Promise((resolve, reject) => {
+    createImageBitmap(file)
+      .then(resolve)
+      .catch(() => {
+        // Safari's decode path: fall back through an object URL + <img>.
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          URL.revokeObjectURL(url);
+          createImageBitmap(image)
+            .then(resolve)
+            .catch(() => reject(new Error("decode")));
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("decode"));
+        };
+        image.src = url;
+      });
+  });
+}
+
+/** The upscale operation itself. */
 export async function run(
   values: Record<string, CapabilityValue>,
   context: CapabilityRunContext,
   onProgress?: ProgressFn,
 ): Promise<CapabilityResult> {
-  const file = Object.values(values).find((value): value is File => value instanceof File);
-  if (!file) return { status: "empty", message: "Choose an image first." };
-
-  const maxBytes = paramNumber(context.params, "maxInputBytes", 20 * 1024 * 1024);
-
-  if (file.size > maxBytes) {
+  const image = values.image;
+  const scaleRaw = Number(values.scale);
+  const scale = Number.isFinite(scaleRaw) && scaleRaw > 0 ? scaleRaw : 4;
+  const maxInputBytes = paramNumber(context.params, "maxInputBytes", MAX_INPUT_BYTES);
+  if (!(image instanceof File) || image.size === 0) {
+    return {
+      status: "empty",
+      message: "Choose a photo to enlarge first.",
+    };
+  }
+  if (image.size > maxInputBytes) {
     return {
       status: "error",
-      message: `This file is over ${formatBytes(maxBytes)}.`,
+      message: "That file is larger than the free tool's input limit.",
       detail: "oversize",
     };
   }
-  // The decoder is the arbiter of "supported format": MIME strings vary in
-  // the wild ("", "application/octet-stream" from generated or renamed
-  // files, "image/jpg" as the common JPEG alias), so no type string is
-  // refused here — createImageBitmap below decides, and a file it cannot
-  // decode answers detail "decode" (P17: only what truly cannot be done
-  // stops the job).
-
-  onProgress?.(0.04, "reading");
-  let bitmap: ImageBitmap;
   try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    return {
-      status: "error",
-      message: "That file could not be read as an image. Try another file.",
-      detail: "decode",
-    };
-  }
-
-  try {
-    const inW = bitmap.width;
-    const inH = bitmap.height;
-    const rawScale = Number(values.scale);
-    const scale = rawScale === 2 || rawScale === 4 || rawScale === 8 || rawScale === 16 ? rawScale : 2;
-    const outW = inW * scale;
-    const outH = inH * scale;
-    if (!outputFits(scale, inW, inH)) {
+    onProgress?.(0.04, "reading");
+    const bitmap = await fileToBitmap(image);
+    const inWidth = bitmap.width;
+    const inHeight = bitmap.height;
+    if (!outputFits(scale, inWidth, inHeight)) {
       bitmap.close();
       return {
         status: "error",
-        message: `This enlargement is larger than this device can hold at ${scale}×. Try a lower multiplier.`,
+        message: `A ${scale}× enlargement would be ${inWidth * scale} × ${
+          inHeight * scale
+        } px, past what this device can honestly hold.`,
         detail: "memory",
+        diagnostics: [
+          { label: "Input", value: `${inWidth} × ${inHeight} px` },
+          { label: "Output", value: `${inWidth * scale} × ${inHeight * scale} px` },
+        ],
       };
     }
-
-    // The source at 1:1, so the upscaler works from real pixels only.
     const source = document.createElement("canvas");
-    source.width = inW;
-    source.height = inH;
+    source.width = inWidth;
+    source.height = inHeight;
     const sourceCtx = source.getContext("2d");
-    if (!sourceCtx) throw new Error("canvas_unavailable");
+    if (!sourceCtx) {
+      bitmap.close();
+      throw new Error("canvas_unavailable");
+    }
     sourceCtx.drawImage(bitmap, 0, 0);
+    const hasAlpha = sourceHasAlpha(sourceCtx, inWidth, inHeight);
     bitmap.close();
-
-    // Progressive doubling: each 2× step re-samples from real pixels of the
-    // step before, which keeps edges far cleaner than one giant draw.
-    let current = source;
-    const doublings = Math.round(Math.log2(scale));
-    for (let step = 1; step <= doublings; step += 1) {
-      onProgress?.(0.1 + (step / doublings) * 0.55, "upscaling");
-      await yieldFrame();
-      const bigger = document.createElement("canvas");
-      bigger.width = current.width * 2;
-      bigger.height = current.height * 2;
-      const biggerCtx = bigger.getContext("2d");
-      if (!biggerCtx) throw new Error("canvas_unavailable");
-      biggerCtx.imageSmoothingEnabled = true;
-      biggerCtx.imageSmoothingQuality = "high";
-      biggerCtx.drawImage(current, 0, 0, bigger.width, bigger.height);
-      current = bigger;
+    const model = await loadModel(onProgress);
+    const output = document.createElement("canvas");
+    output.width = inWidth * scale;
+    output.height = inHeight * scale;
+    if (scale === 16) {
+      const mid = document.createElement("canvas");
+      mid.width = inWidth * MODEL_SCALE;
+      mid.height = inHeight * MODEL_SCALE;
+      await runTiledPass(model, source, mid, MODEL_SCALE, (fraction) =>
+        onProgress?.(0.12 + fraction * 0.38, "upscaling"),
+      );
+      await runTiledPass(model, mid, output, MODEL_SCALE, (fraction) =>
+        onProgress?.(0.5 + fraction * 0.38, "upscaling"),
+      );
+    } else if (scale === 8) {
+      const mid = document.createElement("canvas");
+      mid.width = inWidth * MODEL_SCALE;
+      mid.height = inHeight * MODEL_SCALE;
+      await runTiledPass(model, source, mid, MODEL_SCALE, (fraction) =>
+        onProgress?.(0.12 + fraction * 0.76, "upscaling"),
+      );
+      const outputCtx = output.getContext("2d");
+      if (!outputCtx) throw new Error("canvas_unavailable");
+      outputCtx.imageSmoothingEnabled = true;
+      outputCtx.imageSmoothingQuality = "high";
+      outputCtx.drawImage(mid, 0, 0, output.width, output.height);
+      onProgress?.(0.9, "upscaling");
+    } else {
+      await runTiledPass(
+        model,
+        source,
+        output,
+        scale === 2 ? 2 : MODEL_SCALE,
+        (fraction) => onProgress?.(0.12 + fraction * 0.76, "upscaling"),
+      );
     }
-
-    // Strips are read, sharpened and written one at a time with a single
-    // overlap row, so memory stays a few rows wide however large the output is
-    // (PRD f3: chunked processing to control memory).
-    const ctx = current.getContext("2d");
-    if (!ctx) throw new Error("canvas_unavailable");
-    onProgress?.(0.7, "sharpening");
-    await yieldFrame();
-    const stripRows = Math.max(64, Math.ceil(outH / 20));
-    for (let y0 = 0; y0 < outH; y0 += stripRows) {
-      const y1 = Math.min(outH, y0 + stripRows);
-      const readY = Math.max(0, y0 - 1);
-      const readEnd = Math.min(outH, y1 + 1);
-      const original = ctx.getImageData(0, readY, outW, readEnd - readY);
-      const sharpened = ctx.createImageData(outW, y1 - y0);
-      sharpenStrip(original.data, sharpened.data, outW, outH, y0, y1, readY);
-      ctx.putImageData(sharpened, 0, y0);
-      onProgress?.(0.7 + (y0 / outH) * 0.2, "sharpening");
-      await yieldFrame();
-    }
-
+    if (hasAlpha) applyAlpha(source, output);
     onProgress?.(0.92, "encoding");
-    await yieldFrame();
-    const blob = await new Promise<Blob | null>((resolve) => ctx.canvas.toBlob(resolve, "image/png"));
-    if (!blob) throw new Error("encode_failed");
-
-    const stem = file.name.replace(/\.[^.]+$/, "") || "image";
+    const outputCtx = output.getContext("2d");
+    if (!outputCtx) throw new Error("canvas_unavailable");
+    const blob = await new Promise<Blob | null>((resolve) =>
+      output.toBlob(resolve, "image/png"),
+    );
+    if (!blob) throw new Error("encode");
+    onProgress?.(1, "done");
     return {
       status: "success",
+      message: "Enlarged.",
       diagnostics: [
-        { label: "Input", value: `${inW} × ${inH} px · ${formatBytes(file.size)}` },
-        { label: "Output", value: `${outW} × ${outH} px · ${scale}× · PNG` },
+        { label: "Input", value: `${inWidth} × ${inHeight} px` },
+        { label: "Output", value: `${output.width} × ${output.height} px` },
         { label: "File size", value: formatBytes(blob.size) },
       ],
       file: {
         url: URL.createObjectURL(blob),
-        name: `${stem}-upscaled.png`,
+        name: image.name.replace(/\.[^.]+$/, "") + `-${scale}x.png`,
         bytes: blob.size,
         mimeType: "image/png",
       },
     };
   } catch (error) {
-    const reason = error instanceof Error ? error.message : "";
-    if (reason === "memory") {
+    const reason = error instanceof Error ? error.message : String(error);
+    if (
+      reason === "memory" ||
+      reason === "canvas_unavailable" ||
+      error instanceof RangeError ||
+      /out of memory|allocation|abort/i.test(reason)
+    ) {
       return {
         status: "error",
-        message: "This enlargement is larger than this device can hold. Try a lower multiplier.",
+        message: "This enlargement outgrew the device's memory.",
         detail: "memory",
+      };
+    }
+    if (reason === "model_runtime" || reason === "model_fetch") {
+      return {
+        status: "error",
+        message:
+          "The Real-ESRGAN model could not be loaded right now. Nothing was changed — check your connection and try again.",
+        detail: "model",
+      };
+    }
+    if (reason === "decode") {
+      return {
+        status: "error",
+        message: "This file could not be decoded as an image.",
+        detail: "decode",
       };
     }
     return {

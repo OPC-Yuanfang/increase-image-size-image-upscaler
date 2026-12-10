@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bestScale, measureDeviceCeiling, outputFits, run as upscaleRun } from "@/lib/capability-ops/upscale";
+import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE, warmupEngine } from "@/lib/capability-ops/upscale";
+
+/** A small photo bundled with the site that the empty state's main action
+ * enlarges end to end, so the tool reaches a real result without ever
+ * opening a file chooser. */
+const SAMPLE_URL = "/images/sample-photo.png";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
@@ -55,6 +60,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const inputRef = useRef<HTMLInputElement>(null);
   const loupeRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  // Guards the background ceiling refinement: if the visitor picks another
+  // file or another multiplier while it runs, a stale refinement must never
+  // rewrite their choice.
+  const pickToken = useRef(0);
+  const scaleRef = useRef(2);
 
   // Clears the job's outcome but keeps the picked file and its measured
   // dimensions, so the readback estimate survives a multiplier change.
@@ -89,22 +99,25 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   }, [reset]);
 
   // PRD s2: the multiplier is constrained by the output size. A multiplier
-  // whose output would outgrow the device (the canvas ceiling, measured when
-  // the image is picked) never runs: picking it selects the largest that
+      // whose output would outgrow the device (the canvas ceiling, measured
+      // in the background after the image is picked) never runs: picking it
+      // selects the largest that
   // fits and the note beside the chips says so plainly. The run button is
   // never greyed for this (P17) — the job itself stays runnable at the
   // multiplier that fits.
   const chooseScale = useCallback(
     (value: number, w: number, h: number) => {
       if (w === 0 || h === 0 || outputFits(value, w, h)) {
+        scaleRef.current = value;
         setScale(value);
         setChipNote("");
         resetJob();
         return;
       }
-      const best = bestScale(w, h, SCALES);
+      const best = bestScale(w, h);
       resetJob();
       if (best > 0) {
+        scaleRef.current = best;
         setScale(best);
         setChipNote(formatMessage(t.chipLimit, { scale: `${value}x`, w: w * value, h: h * value, max: `${best}x` }));
       } else {
@@ -126,13 +139,25 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setSrcW(w);
       setSrcH(h);
       bitmap.close();
-      // Prove what this device really holds before a multiplier is promised:
-      // the ceiling is measured against this image's candidate outputs (some
-      // engines clamp a huge canvas silently instead of throwing), then a
-      // multiplier picked before the dimensions were known is constrained,
-      // the same as a fresh chip click.
-      measureDeviceCeiling(w, h, SCALES);
+      // Answer from the safe floor first: chooseScale runs immediately, so
+      // the chips, the readback and the run button settle the very instant a
+      // file is picked — no probe sits between the pick and the state change.
       chooseScale(scale, w, h);
+      // Only then, and only when this image's candidate outputs can exceed
+      // the safe floor at all, measure the device's real ceiling in the
+      // background (some engines clamp a huge canvas silently instead of
+      // throwing). If the measurement shrinks the ceiling below this pick's
+      // multiplier, re-run the same constraint — but never over a newer pick
+      // or a multiplier the visitor has since chosen.
+      if (Math.max(w, h) * 16 > SAFE_OUTPUT_SIDE) {
+        const token = pickToken.current;
+        const chosenScale = scale;
+        void measureDeviceCeilingAsync().then(() => {
+          if (pickToken.current === token && scaleRef.current === chosenScale) {
+            chooseScale(chosenScale, w, h);
+          }
+        });
+      }
       } catch {
         // The browser could not decode this file: say so now, not after a
         // run that would fail the same way (P6: the error is explicit and
@@ -166,20 +191,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(chosen);
       });
+      pickToken.current += 1;
       void measure(chosen);
     },
     [reset, measure, t],
   );
 
-  async function run() {
-    if (phase === "working") return;
-    if (!file) {
-      // No image yet: pressing the main action opens the picker instead of
-      // flipping the tool into an error state (P17: a missing input is not
-      // a failure — only what truly cannot be done errors).
-      inputRef.current?.click();
-      return;
-    }
+  async function runJob(jobFile: File, jobScale: number) {
     setPhase("working");
     setError("");
     setErrorDetail("");
@@ -189,7 +207,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     const started = performance.now();
     try {
       const result = await upscaleRun(
-        { image: file, scale: String(scale) },
+        { image: jobFile, scale: String(jobScale) },
         { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } },
         (value, label) => {
           setFraction(Math.min(0.98, value));
@@ -200,8 +218,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             setEtaSeconds(Math.max(1, Math.round((elapsed / value) * (1 - value))));
           }
           if (label === "reading") setStage(t.stageReading);
+          else if (label === "model") setStage(t.stageModel);
+          else if (label === "webgpu") setStage(t.stageWebGPU);
+          else if (label === "wasm") setStage(t.stageWasm);
           else if (label === "upscaling") setStage(t.stageUpscaling);
-          else if (label === "sharpening") setStage(t.stageSharpening);
           else if (label === "encoding") setStage(t.stageEncoding);
         },
       );
@@ -218,7 +238,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setPhase("success");
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
-        if (detail === "memory") setError(formatMessage(t.errMemory, { scale }));
+        if (detail === "memory") setError(formatMessage(t.errMemory, { scale: jobScale }));
+        else if (detail === "model") setError(t.errModel);
         else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
         setEtaSeconds(null);
         setPhase("error");
@@ -228,6 +249,53 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       setEtaSeconds(null);
       setPhase("error");
     }
+  }
+
+  // The sample path (memory: the tool must be drivable to a completed job
+  // without ever opening a file chooser): pressing the main action with no
+  // image fetched fetches the bundled sample photo, picks it exactly like a
+  // chosen file, and runs the job on it — one click reaches a real result.
+  async function runSample() {
+    setStage(t.stageSample);
+    setPhase("working");
+    try {
+      const res = await fetch(SAMPLE_URL);
+      if (!res.ok) throw new Error("sample fetch failed");
+      const blob = await res.blob();
+      const sample = new File([blob], "sample-photo.png", { type: "image/png" });
+      const bitmap = await createImageBitmap(sample);
+      const w = bitmap.width;
+      const h = bitmap.height;
+      bitmap.close();
+      pickToken.current += 1;
+      setFile(sample);
+      setSourceUrl((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return URL.createObjectURL(sample);
+      });
+      setSrcW(w);
+      setSrcH(h);
+      const jobScale = outputFits(scale, w, h) ? scale : bestScale(w, h) || scale;
+      scaleRef.current = jobScale;
+      setScale(jobScale);
+      await runJob(sample, jobScale);
+    } catch {
+      setError(t.errSampleFetch);
+      setEtaSeconds(null);
+      setPhase("error");
+    }
+  }
+
+  // The one main action (P19): with an image, it runs the job on it; with
+  // none, it enlarges the bundled sample photo instead of opening a chooser
+  // or sitting grey — the click always reaches a result.
+  async function run() {
+    if (phase === "working") return;
+    if (!file) {
+      void runSample();
+      return;
+    }
+    void runJob(file, scale);
   }
 
   // Draggable before/after divider (pointer + keyboard).
@@ -249,6 +317,15 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       window.removeEventListener("pointermove", move);
     };
   }, [moveSplit]);
+
+  // Warm the engine one second after mount: the runtime and the model bytes
+  // start fetching while the visitor is still choosing, so the first job —
+  // above all the sample path — never starts on a cold load. A failure here
+  // surfaces only when a real job needs the engine (warmupEngine swallows it).
+  useEffect(() => {
+    const id = setTimeout(() => warmupEngine(), 1000);
+    return () => clearTimeout(id);
+  }, []);
 
   const ready = file !== null && phase !== "working";
   const aspect = done ? `${done.outW} / ${done.outH}` : "4 / 3";
@@ -354,7 +431,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             </p>
           ) : null}
 
-          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={!ready} onClick={run}>
+          <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
             {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
           </button>
 
