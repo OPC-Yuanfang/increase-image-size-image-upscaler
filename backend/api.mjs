@@ -473,8 +473,9 @@ async function handleEvents(request, env) {
         "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
       ).bind(`evt_${crypto.randomUUID()}`, name, pathStr, props, sid, probe, new Date().toISOString()).run();
     } catch (err) {
+      // Measurement must never break the visitor's action: a failed event
+      // write is logged and swallowed, the answer stays ok.
       console.error("event insert failed", err);
-      return json({ error: "store_failed" }, 500);
     }
   }
   return json({ ok: true });

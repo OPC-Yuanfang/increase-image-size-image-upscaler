@@ -56,6 +56,9 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const [error, setError] = useState("");
   const [errorDetail, setErrorDetail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  // The funnel's last step, "used it after paying": fired once, on the first
+  // result a signed-in Pro visitor completes.
+  const paidUseFired = useRef(false);
   // Pro batch queue (orq_r1n47kczk7): files picked beyond the first wait in
   // `queue` and run one after another; each finished output joins `batch`,
   // the strip every result of the session is taken away from.
@@ -284,6 +287,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setBatch((prev) => (prev.some((b) => b.url === item.url) ? prev : [...prev, item]));
         setSplit(50);
         setPhase("success");
+        if (pro && !paidUseFired.current) {
+          paidUseFired.current = true;
+          track("first_paid_use", { scale: jobScale });
+        }
         track("result", { scale: jobScale });
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
