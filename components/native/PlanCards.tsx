@@ -52,9 +52,15 @@ export default function PlanCards({ language }: { language: string }) {
             <li>{t.proList2}</li>
             <li>{t.proList3}</li>
           </ul>
-          <button className="cta" disabled>
-            {t.proCtaSoon}
-          </button>
+          <a
+            className="cta"
+            data-shipsite-checkout="true"
+            data-product={annual ? "pro-annual" : "pro"}
+            href={annual ? "/api/pay/checkout?plan=pro-annual" : "/api/pay/checkout?plan=pro"}
+            rel="nofollow"
+          >
+            {t.proCta}
+          </a>
         </article>
       </div>
     </>

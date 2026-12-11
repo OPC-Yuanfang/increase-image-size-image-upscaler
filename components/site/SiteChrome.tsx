@@ -129,6 +129,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           })}
         </nav>
         <div className="site-header-actions">
+          <AccountArea />
           <ThemeToggle />
           {onHome ? (
             <a className="run-link header-cta" href="#workbench">Start Upscaling <span aria-hidden="true">→</span></a>

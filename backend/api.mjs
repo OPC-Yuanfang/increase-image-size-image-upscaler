@@ -155,7 +155,7 @@ async function handlePay(request, env, url) {
         plans: [
           { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
           { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
-          { tierId: "pro-yearly", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
+          { tierId: "pro-annual", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
         ],
       });
     }
@@ -169,12 +169,25 @@ async function handlePay(request, env, url) {
     });
   }
   if (url.pathname === "/api/pay/status") {
-    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY || "";
-    return json({ keysBound: Boolean(key), mode: isLiveKey(key) ? "live" : "test" });
+    // Waffo: the checkout charges with the merchant's signed requests; which
+    // key pair applies follows the environment the Worker runs in (preview
+    // takes the test keys, production the live ones), never a key prefix.
+    const merchant = env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID || "";
+    const privateKey = env.PAYMENT_PRIVATE_KEY || env.PAYMENT_TEST_PRIVATE_KEY || "";
+    const bound = Boolean(env.WAFFO_STORE_ID && merchant && privateKey);
+    const products = ["pro", "pro-annual"]
+      .map((tier) => env[`WAFFO_PRICE_${tier.toUpperCase().replaceAll("-", "_")}`])
+      .filter((id) => typeof id === "string" && id.length > 0);
+    return json({
+      keysBound: bound,
+      mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+      project: env.SHIPSITE_PROJECT_ID || null,
+      products,
+    });
   }
   if (url.pathname === "/api/pay/checkout") {
     const tier = url.searchParams.get("plan") || "";
-    if (!["pro", "pro-yearly"].includes(tier)) return json({ error: "unknown_plan" }, 400);
+    if (!["pro", "pro-annual"].includes(tier)) return json({ error: "unknown_plan" }, 400);
     const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
     if (!key) {
       // Not connected yet: send the click to the pricing page, where a plain

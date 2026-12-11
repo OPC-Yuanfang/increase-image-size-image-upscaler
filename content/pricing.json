@@ -8,17 +8,17 @@
       "label": "Start Pro",
       "href": "/pricing/",
       "primary": true,
-      "action": "coming_soon",
+      "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Start Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "coming_soon",
+      "action": "checkout",
       "product": "pro-annual",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Contact",
@@ -134,7 +134,7 @@
     {
       "id": "trust",
       "title": "Secure checkout",
-      "body": "Payments run through Stripe. Cancel anytime; the refund terms are in the FAQ below."
+      "body": "Payments are taken by Waffo, a hosted payment provider: card details never touch this site's servers. Cancel anytime; the refund terms are in the FAQ below."
     }
   ],
   "faq": [

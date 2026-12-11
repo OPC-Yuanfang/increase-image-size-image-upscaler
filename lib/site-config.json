@@ -1023,9 +1023,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1319,13 +1319,6 @@
     }
   ],
   "footerNote": "Free enlargement runs on your own device; only a Pro cloud upload is stored, and it is deleted within 24 hours of processing. This site is independent and not affiliated with EZGIF, iLoveIMG, Nero AI, Bigjpg or Upscayl.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-RCLMFFSV2R",
     "clarity": "zr3z2ojmiq",
