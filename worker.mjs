@@ -133,11 +133,6 @@ export default {
         // A malformed NEXT_PUBLIC_SITE_URL never takes the site down.
       }
     }
-    // /cookies was merged into /privacy (growth decision strat-2026-12-11-d4221822):
-    // the old document answers a permanent redirect, so old links keep working.
-    if (requestUrl.pathname === "/cookies" || requestUrl.pathname === "/cookies/") {
-      return Response.redirect(new URL("/privacy/", requestUrl).toString(), 301);
-    }
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
       return handleApi(request, env, requestUrl);
     }

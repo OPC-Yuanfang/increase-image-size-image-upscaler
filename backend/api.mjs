@@ -5,6 +5,8 @@
 // Without the owner's keys the paid paths answer their contract's
 // not-connected codes; the free path never depends on a secret.
 
+import { verifyWebhook } from "@waffo/pancake-ts";
+
 const SESSION_COOKIE = "session";
 
 function json(body, status = 200, extraHeaders = {}) {
@@ -207,10 +209,80 @@ async function handlePay(request, env, url) {
     return Response.redirect(`${url.origin}/contact/?billing=unavailable`, 302);
   }
   if (url.pathname === "/api/pay/webhook") {
-    // No provider configured: nothing to verify, nothing to grant.
-    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
-    if (!key) return json({ error: "webhook_not_configured" }, 503);
-    return json({ error: "webhook_not_configured" }, 503);
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    // Waffo signs every webhook with its own per-environment key, so the raw
+    // body must be read before anything else (verification hashes the bytes).
+    const raw = await request.text();
+    const signature = request.headers.get("X-Waffo-Signature") || "";
+    // Refusals are answers, never throws: a bad signature is a 400 the
+    // provider treats as a rejection (it does not retry), not a route failure.
+    let event;
+    try {
+      // verifyWebhook returns the verified, parsed event object; it throws on
+      // any signature mismatch or malformed payload.
+      event = verifyWebhook(raw, signature);
+    } catch {
+      return json({ error: "invalid_signature" }, 400);
+    }
+    if (!event || typeof event !== "object") {
+      return json({ error: "invalid_payload" }, 400);
+    }
+    // Event shape per @waffo/pancake-ts docs/webhook-guide.md:
+    // { eventType, eventId, data: { orderId, buyerEmail, amount, orderMetadata, ... } }
+    const type = typeof event.eventType === "string" ? event.eventType : "";
+    const data = event.data && typeof event.data === "object" ? event.data : {};
+    if (type === "order.completed" || type === "subscription.activated" || type === "subscription.renewed") {
+      // Grant the plan the event carries: the tier and buyer ride in the
+      // order metadata the checkout set (this site's tier ids per contract).
+      const meta = data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : {};
+      const tierId = meta.tierId || meta.tier_id || "";
+      const userId = meta.userId || meta.user_id || "";
+      if (env.DB && tierId && userId) {
+        try {
+          const periodEnd = data.currentPeriodEnd
+            ? new Date(data.currentPeriodEnd).toISOString()
+            : null;
+          await env.DB
+            .prepare(
+              `INSERT INTO subscriptions (id, user_id, tier_id, status, period_end, provider, amount_usd)
+               VALUES (?, ?, ?, 'active', ?, 'waffo', ?)
+               ON CONFLICT(id) DO UPDATE SET
+                 status = 'active', period_end = excluded.period_end,
+                 amount_usd = excluded.amount_usd, updated_at = datetime('now')`
+            )
+            .bind(
+              data.subscriptionId || data.orderId || crypto.randomUUID(),
+              userId,
+              tierId === "pro-annual" ? "pro" : tierId,
+              periodEnd,
+              Number(data.amount || 0) || null
+            )
+            .run();
+        } catch (err) {
+          console.error("webhook grant failed", err);
+          // A stable code with the failure, not a throw: the provider retries
+          // on 5xx, so the grant is not silently lost.
+          return json({ error: "grant_failed", status: 500 }, 500);
+        }
+      }
+      return json({ received: true, event: type });
+    }
+    if (type === "refund.succeeded" || type === "order.refunded" || type === "subscription.canceled") {
+      if (env.DB) {
+        try {
+          await env.DB
+            .prepare("UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE id = ?")
+            .bind(data.subscriptionId || data.orderId || "")
+            .run();
+        } catch (err) {
+          console.error("webhook cancel failed", err);
+          return json({ error: "grant_failed", status: 500 }, 500);
+        }
+      }
+      return json({ received: true, event: type });
+    }
+    // Unknown event types are accepted, not errors.
+    return json({ received: true });
   }
   return null;
 }

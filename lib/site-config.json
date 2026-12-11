@@ -131,6 +131,20 @@
       "lastModified": "2026-12-05"
     },
     {
+      "path": "/cookies/",
+      "contentKey": "legal-cookies",
+      "title": "Cookie Policy — Increase Image Size / Image Upscaler",
+      "description": "No tracking, analytics or advertising cookies are used: what the free tool keeps in your tab, what the payment provider sets at checkout, and how to clear it.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service — Increase Image Size / Image Upscaler",
