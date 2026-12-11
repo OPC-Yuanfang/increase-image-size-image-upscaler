@@ -5,7 +5,7 @@
 // Without the owner's keys the paid paths answer their contract's
 // not-connected codes; the free path never depends on a secret.
 
-import { verifyWebhook } from "@waffo/pancake-ts";
+import { verifyWebhook, WaffoPancake as PancakeClient } from "@waffo/pancake-ts";
 
 const SESSION_COOKIE = "session";
 
@@ -14,6 +14,19 @@ function json(body, status = 200, extraHeaders = {}) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
   });
+}
+
+// A Worker-recorded funnel event (checkout_started, checkout_completed,
+// purchase, refund): the money steps the browser never reports itself, so the
+// conversion funnel cannot be faked from the page.
+async function recordEvent(env, name, props) {
+  if (!env.DB) return;
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, props, probe, created_at) VALUES (?, ?, ?, 0, ?)"
+  ).bind(`evs_${id}`, name, props ? JSON.stringify(props).slice(0, 2000) : null, new Date().toISOString()).run();
 }
 
 function getCookie(request, name) {
@@ -190,6 +203,12 @@ async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/checkout") {
     const tier = url.searchParams.get("plan") || "";
     if (!["pro", "pro-annual"].includes(tier)) return json({ error: "unknown_plan" }, 400);
+    // A crawler following a buy link must never open a checkout: this answers
+    // before any provider session or checkout_started row is made.
+    const agent = request.headers.get("User-Agent") || "";
+    if (/(googlebot|bingbot|gptbot|claudebot|\b(?:bot|crawler|spider)\b)/i.test(agent)) {
+      return json({ error: "crawler_refused" }, 403);
+    }
     // Waffo checkout: a signed request opens the provider's hosted page. Which
     // key pair applies follows the environment the Worker runs in (preview
     // takes the test pair, production the live one), never a key prefix.
@@ -202,6 +221,9 @@ async function handlePay(request, env, url) {
       // notice explains it — never a raw JSON error behind a visitor click.
       return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
     }
+    // The buyer rides in the order metadata so the webhook can grant the plan
+    // to their account (a guest purchase is recovered by its email).
+    const user = await userFromRequest(request, env);
     const client = new PancakeClient({ merchantId: merchant, privateKey, storeId: env.WAFFO_STORE_ID });
     const session = await client.checkout.anonymous.create({
       productId,
@@ -211,11 +233,15 @@ async function handlePay(request, env, url) {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
         shipsite_tier_id: tier,
         shipsite_plan: tier,
+        ...(user ? { userId: user.id, userEmail: user.email } : {}),
       },
       // The first-month offer is a coupon for one billing period (Once), shown
       // locked on the hosted page; the annual tier carries no intro offer.
       ...(tier === "pro" && env.WAFFO_INTRO_COUPON ? { couponId: env.WAFFO_INTRO_COUPON } : {}),
     });
+    // The funnel's "opened the payment page" step, recorded by the Worker the
+    // moment the hosted checkout session exists.
+    await recordEvent(env, "checkout_started", { tier, plan: tier });
     return Response.redirect(session.checkoutUrl, 303);
   }
   if (url.pathname === "/api/stats/week") {
@@ -226,7 +252,7 @@ async function handlePay(request, env, url) {
     const since = new Date(Date.now() - 7 * 86_400_000).toISOString().replace("T", " ").slice(0, 19);
     const events = await env.DB
       .prepare(
-        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('tool_result','upscale_result','export','download') AND probe = 0 AND created_at > ?"
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('result','task_complete','export') AND probe = 0 AND created_at > ?"
       )
       .bind(since)
       .first();
@@ -237,7 +263,10 @@ async function handlePay(request, env, url) {
     return json({ results: (events?.n || 0) + (cloud?.n || 0) });
   }
   if (url.pathname === "/api/pay/return") {
-    return Response.redirect(`${url.origin}/pricing/`, 302);
+    // The buyer is back from the hosted page. The purchase itself is granted
+    // by the webhook; this only records the completed-checkout step.
+    await recordEvent(env, "checkout_completed", {});
+    return Response.redirect(`${url.origin}/pricing/?checkout=done`, 302);
   }
   if (url.pathname === "/api/pay/portal") {
     const user = await userFromRequest(request, env);
@@ -288,13 +317,29 @@ async function handlePay(request, env, url) {
       // Grant the plan the event carries: the tier and buyer ride in the
       // order metadata the checkout set (this site's tier ids per contract).
       const meta = data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : {};
-      const tierId = meta.tierId || meta.tier_id || "";
-      const userId = meta.userId || meta.user_id || "";
-      if (env.DB && tierId && userId) {
+      const tierId = String(meta.shipsite_tier_id ?? meta.shipsite_plan ?? meta.tierId ?? meta.tier_id ?? "");
+      let userId = meta.userId || meta.user_id || "";
+      const email = String(meta.userEmail || meta.user_email || data.buyerEmail || data.email || "")
+        .trim()
+        .toLowerCase();
+      if (env.DB && tierId && (userId || email)) {
         try {
+          if (!userId && email) {
+            // A guest purchase carries no user id: keep the plan on the
+            // account with the receipt's email, creating it when new, so
+            // signing in with that email recovers the purchase on any device.
+            const existing = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+            if (existing) userId = existing.id;
+            else {
+              userId = crypto.randomUUID();
+              await env.DB.prepare("INSERT INTO users (id, email, display_name) VALUES (?, ?, ?)")
+                .bind(userId, email, email.split("@")[0] || null)
+                .run();
+            }
+          }
           const periodEnd = data.currentPeriodEnd
             ? new Date(data.currentPeriodEnd).toISOString()
-            : null;
+            : new Date(Date.now() + (tierId === "pro-annual" ? 365 : 31) * 86_400_000).toISOString();
           await env.DB
             .prepare(
               `INSERT INTO subscriptions (id, user_id, tier_id, status, period_end, provider, amount_usd)
@@ -311,6 +356,13 @@ async function handlePay(request, env, url) {
               Number(data.amount || 0) || null
             )
             .run();
+          // The funnel's "paid" step, recorded by the Worker only, with the
+          // tier and the amount actually paid.
+          await recordEvent(env, "purchase", {
+            tier: tierId,
+            plan: tierId,
+            amount_usd: Number(data.amount || 0) || null,
+          });
         } catch (err) {
           console.error("webhook grant failed", err);
           // A stable code with the failure, not a throw: the provider retries
@@ -330,6 +382,11 @@ async function handlePay(request, env, url) {
         } catch (err) {
           console.error("webhook cancel failed", err);
           return json({ error: "grant_failed", status: 500 }, 500);
+        }
+        if (type !== "subscription.canceled") {
+          await recordEvent(env, "refund", {
+            amount_usd: Number(data.amount || 0) || null,
+          });
         }
       }
       return json({ received: true, event: type });
@@ -401,6 +458,11 @@ async function handleEvents(request, env) {
   }
   const name = typeof body?.name === "string" ? body.name : "";
   if (!/^[a-z][a-z0-9_]{0,39}$/.test(name)) return json({ error: "bad_name" }, 400);
+  // The money events are the Worker's own (checkout, return and the webhook
+  // write them): a browser-reported one would be forgery, so it is refused.
+  if (["checkout_started", "checkout_completed", "purchase", "refund"].includes(name)) {
+    return json({ error: "worker_only_event" }, 400);
+  }
   const pathStr = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
   const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : null;
   const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
