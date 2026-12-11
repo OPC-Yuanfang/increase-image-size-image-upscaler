@@ -186,33 +186,6 @@
       "lastModified": "2026-12-05"
     },
     {
-      "path": "/cookies/",
-      "contentKey": "legal-cookies",
-      "title": "Cookie Policy — Increase Image Size Image Upscaler",
-      "description": "Cookie Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8e6247fc310dcb19d3b040ada96125e08443a5bcc5eeea3b57a1bedc4052d51e",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-05"
-    },
-    {
       "path": "/free-image-upscaler/",
       "contentKey": "free-image-upscaler",
       "role": "guide",
@@ -1310,10 +1283,6 @@
         {
           "label": "Terms of Service",
           "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
         }
       ]
     }

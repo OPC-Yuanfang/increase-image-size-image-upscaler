@@ -86,6 +86,46 @@
       }
     },
     {
+      "id": "anime-why-resolution-loss",
+      "title": "Why anime images lose resolution: screenshot compression, crops and platform limits",
+      "body": "Anime frames rarely start from a master file. A screenshot is already compressed by the video codec; cropping a frame out of a timeline keeps only a slice of the original pixels; and chat apps and social feeds re-compress every image on upload, trading line crispness for a smaller file. By the time you have the picture, the fine detail — thin outlines, eyelashes, small highlights — is softened or gone. Upscaling cannot recover information that was never saved, but it can rebuild the edges anime depends on and give the file back the pixels the platforms took away."
+    },
+    {
+      "id": "anime-upscale-difficulty",
+      "title": "The hard part of upscaling anime: rebuilding line sharpness and flat colour fields",
+      "body": "Anime is unforgiving in a way photos are not. Every line sits against a flat colour field, so a blurry edge is instantly visible — there is no texture to hide it. A good enlargement keeps lines crisp without inventing stair-steps, and rebuilds the flat areas — skin fills, hair colour, skies — without banding or blotches. Real-ESRGAN is built for exactly this geometry: it reconstructs sharp edges and clean flat fields, which is why anime frames and illustration art usually enlarge more cleanly than photographs of the same resolution."
+    },
+    {
+      "id": "anime-three-steps",
+      "title": "Upscale an anime image in three steps",
+      "body": "The steps are the same workbench steps the free tool already uses, at the top of this page. 1. Upload the frame: drag it onto the upload area; the preview appears at once, with its current dimensions beside it. 2. Pick a scale: 2x for a soft screenshot, 4x for a wallpaper, 8x for a small crop — the estimated output size shows beside the choice. 3. Compare and export: slide between the original and the enlargement, run the detail checks below, then download the full-size file. Nothing leaves your device, and the download carries no watermark."
+    },
+    {
+      "id": "anime-scale-choice",
+      "title": "2x, 4x or 8x: which multiple suits a wallpaper, a print or an avatar",
+      "body": "2x is the safe choice for a screenshot or a social post: it restores what compression lost without inventing detail, and keeps the file shareable. 4x fits wallpapers and prints — enough pixels for a full-screen background or an A4 sheet at normal viewing distance. 8x is for small sources only: avatars, icons, tiny crops that need to become usable; the fewer original pixels there are, the more interpretation 8x does, so judge it in the comparison view before downloading. Match the multiple to where the image will be shown, not to the biggest number on the button."
+    },
+    {
+      "id": "anime-detail-checkpoints",
+      "title": "Detail checkpoints before and after: eyes, hair strands and outlines",
+      "body": "Three places show whether an anime enlargement worked. Eyes: the iris highlight and the lash line should stay sharp and symmetric, not melt into the face. Hair strands: individual strands — especially where they cross the background — should separate cleanly instead of fusing into a block. Outlines: the dark line work around the figure should keep an even weight, thicker without turning fuzzy. Run the comparison slider over these three spots before you export; if all three hold, the rest of the frame usually holds too."
+    },
+    {
+      "id": "anime-styles-expectations",
+      "title": "What to expect: line art, cel shading and painterly styles",
+      "body": "Line art and cel-shaded frames — two-tone shadows with hard edges — are the best case: the enlargement rebuilds exactly the geometry they are made of, and a 2x or 4x result can read like a redrawn frame. Semi-realistic styles with soft gradients land in between: the lines stay crisp while the painted areas smooth slightly. Thick, painterly illustration work is the hardest — its brush texture is genuine detail, and heavy sharpening can make it look plastic; prefer 2x there and judge the texture in the comparison view before you commit."
+    },
+    {
+      "id": "anime-batch",
+      "title": "Bulk-upscaling anime images: what works today and where the edge is",
+      "body": "The free tool processes one image at a time — there is no batch queue on the free tier, and this page does not pretend otherwise: enlarging a set of frames means repeating the three steps, and each file downloads the moment it finishes. What you do get is no account, no watermark and no monthly cap, so a stack of episode screenshots is a repetitive job, not an impossible one. If you regularly run whole folders, or files too large for your device's memory, the Pro cloud lane on the pricing page is the batch route, with a priority queue and stronger models."
+    },
+    {
+      "id": "anime-common-problems",
+      "title": "Common problems: noise, JPEG artefacts and transparent PNGs",
+      "body": "Noise: frames taken in dark scenes carry grain that upscaling makes more visible — a cleaner source frame beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement; sharpening reduces them but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel is kept through the resize, so a transparent-background sticker or logo stays transparent — the checkerboard in the preview shows where the edges land, and it is worth checking the outline against both a light and a dark background after exporting."
+    },
+    {
       "id": "keep-going",
       "title": "Ready when you are",
       "body": "You have read the whole flow — the tool takes about as long to use. Upload your image and see the comparison for yourself. If you want to go deeper on getting a sharper result rather than just a bigger one, the increase image resolution guide covers the settings that matter. And if you find yourself needing bigger files or faster finishes regularly, the Pro plans are on the pricing page."

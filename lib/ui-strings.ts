@@ -116,6 +116,7 @@ const primary = {
   proList2: "Face enhancement included",
   proList3: "Priority queue",
   proCta: "Start Pro",
+  proCtaAnnual: "Start Pro annual",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
