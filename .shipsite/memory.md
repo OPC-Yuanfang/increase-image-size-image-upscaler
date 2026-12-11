@@ -28,7 +28,7 @@ _(none yet)_
 - 2026-12-05 · UpscaleTool 的 data-state 与 data-tool-output 是自动化验收的契约：任务开始置 working，结束必须翻到 success/error 并写入真实输出尺寸与文件大小（<1MB 用 KB）；改工具时这两个属性与可见结果必须同步，不能只画结果不翻状态。 — why: run_a8ec1a81-767 QA 因点击主操作后 data-state 停在 idle 11.5s、data-tool-output 不变而阻断（route-1 e2e），尽管访客能看到 ~2s 出结果；本轮 build 已修，后续改 UpscaleTool.tsx 不得回退。 (from run_a8ec1a81-767-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0f7466c8-a29-infra-qa)
 
 ## Lessons
 - 2026-12-11 · 本站首页实测基线：手机 390 下导航链接必须换行且无 nowrap（曾溢出 407px）；页眉用 surface 色阶分隔，禁止 1px 细线；倍数芯片/文件按钮的 hover、pressed、选中态都要在 CSS 画出；文件按钮边框需 2px #8a5348 才达 3:1。 — why: render_draft 实测（t1.7）四项阻断性发现，修法已写入设计契约 variant_defaults，后续构建照此执行。 (from run_56a1758a-5f6-design)

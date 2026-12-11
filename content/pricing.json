@@ -134,7 +134,7 @@
     {
       "id": "trust",
       "title": "Secure checkout",
-      "body": "Payments are taken by Waffo, a hosted payment provider: card details never touch this site's servers. Cancel anytime; the refund terms are in the FAQ below."
+      "body": "Payments are taken by Waffo, a hosted payment provider: card details never touch this site's servers. Cancel anytime from the billing portal (the Manage subscription control below); the refund terms are in the FAQ below."
     }
   ],
   "faq": [
@@ -144,7 +144,7 @@
     },
     {
       "question": "How do I cancel Pro?",
-      "answer": "You can stop the plan whenever you like; it stays active until the end of the period you have paid for. After that nothing renews and nothing is charged again."
+      "answer": "Open the billing portal — the Manage subscription control on this page, just below the plan cards (your account menu has the same control) — and cancel there. The plan stays active until the end of the period you have paid for; after that nothing renews and nothing is charged again."
     },
     {
       "question": "Do unused generations roll over?",
@@ -188,7 +188,7 @@
             "name": "How do I cancel Pro?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel anytime and the plan stays active until the end of the paid period."
+              "text": "Cancel from the billing portal — the Manage subscription control on the pricing page (your account menu has the same control) — and the plan stays active until the end of the paid period."
             }
           }
         ]

@@ -203,10 +203,25 @@ async function handlePay(request, env, url) {
   }
   if (url.pathname === "/api/pay/portal") {
     const user = await userFromRequest(request, env);
-    if (!user) return json({ error: "auth_required" }, 401);
-    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
-    if (!key) return Response.redirect(`${url.origin}/contact/?billing=unavailable`, 302);
-    return Response.redirect(`${url.origin}/contact/?billing=unavailable`, 302);
+    if (!user) {
+      // Answered by how it asks: a browser following the pricing page's
+      // Manage-subscription control is sent to sign in with a return address
+      // of this route; a script (Accept: application/json) gets a 401 code.
+      const navigation =
+        (request.headers.get("sec-fetch-mode") || "") === "navigate" ||
+        (request.headers.get("accept") || "").includes("text/html");
+      if (navigation) {
+        return Response.redirect(
+          `${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`,
+          302
+        );
+      }
+      return json({ error: "auth_required" }, 401);
+    }
+    // The provider keeps no buyer-portal session this Worker can open, so a
+    // signed-in buyer gets the page that says how to find and manage the
+    // purchase — never a raw error behind a visitor click.
+    return Response.redirect(`${url.origin}/pricing/?billing=manage`, 302);
   }
   if (url.pathname === "/api/pay/webhook") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);

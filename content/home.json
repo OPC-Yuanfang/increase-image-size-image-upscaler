@@ -38,19 +38,19 @@
       "steps": [
         {
           "title": "Choose your image",
-          "body": "Pick a photo from your device: a product shot, a profile picture, an old scan or a screenshot that came out too small. Files up to 20MB work in the browser, in JPG, PNG or WebP format."
+          "body": "Pick a photo from your device — a product shot, a profile picture or an old scan. Up to 20MB, in JPG, PNG or WebP."
         },
         {
           "title": "Pick the size",
-          "body": "Choose 2x to double a picture, 4x for print-sized enlargements, or 8x when you need every pixel you can get. The original pixel count times the multiplier is the size you end up with."
+          "body": "Choose 2x, 4x or 8x. The original pixel count times the multiplier is the size you end up with."
         },
         {
           "title": "Compare before and after",
-          "body": "The tool shows the original and the enlarged version side by side, so you can check that faces, text and edges stayed sharp before you commit."
+          "body": "The original and the enlarged version sit side by side, so you can check faces, text and edges before you commit."
         },
         {
           "title": "Download the file",
-          "body": "Save the enlarged image straight to your device. It is a free download, carries no watermark, and no account is asked for at any point."
+          "body": "Save the enlarged image straight to your device: a free download, no watermark, no account."
         }
       ]
     },
@@ -61,15 +61,15 @@
       "items": [
         {
           "title": "Free, on your device",
-          "body": "2x, 4x and 8x enlargement, files up to 20MB, no watermark, a before-and-after comparison and a free download. No sign-in, no monthly count."
+          "body": "2x, 4x and 8x, files up to 20MB, no watermark, before-and-after comparison, free download. No sign-in, no monthly count."
         },
         {
           "title": "Pro, in the cloud",
-          "body": "Face enhancement in the cloud, uploads up to 100MB, input images up to 4000x4000 pixels, 120 generations a month and priority in the queue. [See the plans](/pricing/)."
+          "body": "Face enhancement in the cloud, uploads up to 100MB, inputs up to 4000x4000 pixels, 120 generations a month, priority queue. [See the plans](/pricing/)."
         },
         {
           "title": "The honest boundary",
-          "body": "Very large free jobs are limited by your device memory, and 8x on a big original can take a while on an older phone. If a job outgrows your hardware, Pro is the way through."
+          "body": "Very large free jobs are bounded by your device memory, and 8x on a big original can take a while on an older phone."
         }
       ]
     },

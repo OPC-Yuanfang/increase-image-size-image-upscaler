@@ -82,7 +82,21 @@
     {
       "id": "asking-about-this-policy",
       "title": "Asking About This Policy",
-      "body": "Free use creates no account: there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete. An account exists only on the paid side — buying Pro creates it during the payment provider's checkout, the privacy policy's account-email section says what that account holds, and the terms and refund pages cover cancelling the subscription from it. The only place a free visitor's own words sit on our side is a message sent through the contact page, which holds what you typed and the reply address you chose, for as long as answering it takes. Anything to ask, correct or object to on this page starts on that same contact page."
+      "body": "",
+      "items": [
+        {
+          "title": "No account on the free side",
+          "body": "Free use creates no account: there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete. An account exists only on the paid side — buying Pro creates it during the payment provider's checkout, the privacy policy's account-email section says what that account holds, and the terms and refund pages cover cancelling the subscription from it."
+        },
+        {
+          "title": "Where a free visitor's own words sit",
+          "body": "The only place a free visitor's own words sit on our side is a message sent through the contact page, which holds what you typed and the reply address you chose, for as long as answering it takes."
+        },
+        {
+          "title": "Where to start",
+          "body": "Anything to ask, correct or object to on this page starts on that same contact page."
+        }
+      ]
     },
     {
       "id": "sites-this-page-links-out-to",

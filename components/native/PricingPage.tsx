@@ -69,6 +69,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <section className="section" id={trust.id} aria-labelledby={`h-${trust.id}`}>
             <h2 id={`h-${trust.id}`}>{trust.title}</h2>
             <p className="lede">{trust.body}</p>
+            <p className="lede">
+              Already subscribed?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage or cancel your subscription
+              </a>{" "}
+              in the billing portal — the same place your account menu links to.
+            </p>
           </section>
         ) : null}
 
