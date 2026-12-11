@@ -5,12 +5,14 @@
 // left, four text anchors centre, theme toggle and the cobalt "Start Upscaling"
 // button right. Footer: deep charcoal (bg-neutral-950), white text, a bold
 // two-line brand statement and three link columns (tool anchors / Free & Open
-// Access / legal pages). No social links, no template credit, no sign-in.
+// Access / legal pages). No social links, no template credit. Sign-in: the
+// AccountArea on the right carries the Sign in with Google control.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
@@ -47,9 +49,9 @@ const FOOTER_COLUMNS: FooterGroup[] = [
     title: "Legal",
     links: [
       { label: "Privacy Policy", href: "/privacy/" },
+      { label: "Cookie Policy", href: "/cookies/" },
       { label: "Terms of Service", href: "/terms/" },
       { label: "Refund Policy", href: "/refund-policy/" },
-      { label: "Cookie Policy", href: "/cookies/" },
     ],
   },
 ];
@@ -129,6 +131,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           })}
         </nav>
         <div className="site-header-actions">
+          <AccountArea />
           <ThemeToggle />
           {onHome ? (
             <a className="run-link header-cta" href="#workbench">Start Upscaling <span aria-hidden="true">→</span></a>

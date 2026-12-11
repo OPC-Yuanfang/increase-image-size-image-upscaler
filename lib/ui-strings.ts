@@ -115,7 +115,8 @@ const primary = {
   proList1: "Cloud lane for big files and better faces",
   proList2: "Face enhancement included",
   proList3: "Priority queue",
-  proCtaSoon: "Start Pro — coming soon",
+  proCta: "Start Pro",
+  proCtaAnnual: "Start Pro annual",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

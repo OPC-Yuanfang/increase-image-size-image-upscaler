@@ -819,7 +819,7 @@ button.run:disabled { opacity: 0.55; cursor: default; }
 }
 .wb-drop.over, .wb-drop:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 .wb-drop svg { width: 22px; height: 22px; color: var(--accent); }
-.wb-drop .choose { background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 13.5px; padding: 9px 20px; cursor: pointer; }
+.wb-drop .choose { background: var(--accent); color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 14.5px; padding: 12px 32px; min-height: 44px; min-width: 260px; cursor: pointer; }
 .wb-drop p { margin: 0; font-size: 12px; }
 .wb-trust {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
@@ -843,6 +843,15 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
 .hiw-num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 13px; display: block; margin-bottom: 10px; }
 .hiw-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
 .hiw-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.item-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: 80ch; }
+.item-list li { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px 20px; }
+.item-list li h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.item-list li p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.size-table { border-collapse: collapse; margin-top: 20px; font-size: 14px; max-width: 100%; }
+.size-table th, .size-table td { border: 1px solid var(--line); padding: 8px 14px; text-align: left; }
+.size-table th { background: color-mix(in srgb, var(--muted) 22%, transparent); font-weight: 600; }
+.size-table td { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.size-table caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 6px; }
 .uc-list { display: grid; gap: 40px; margin-top: 24px; }
 .uc-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: center; }
 .uc-row.flip .uc-media { order: 2; }

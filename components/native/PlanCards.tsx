@@ -52,9 +52,29 @@ export default function PlanCards({ language }: { language: string }) {
             <li>{t.proList2}</li>
             <li>{t.proList3}</li>
           </ul>
-          <button className="cta" disabled>
-            {t.proCtaSoon}
-          </button>
+          {/* Both billing periods keep their own checkout link in the page's
+              HTML; the toggle only switches which pair shows, so the annual
+              tier is buyable without a press. */}
+          <a
+            className="cta"
+            data-shipsite-checkout="true"
+            data-product="pro"
+            href="/api/pay/checkout?plan=pro"
+            rel="nofollow"
+            hidden={annual}
+          >
+            {t.proCta}
+          </a>
+          <a
+            className="cta"
+            data-shipsite-checkout="true"
+            data-product="pro-annual"
+            href="/api/pay/checkout?plan=pro-annual"
+            rel="nofollow"
+            hidden={!annual}
+          >
+            {t.proCtaAnnual}
+          </a>
         </article>
       </div>
     </>

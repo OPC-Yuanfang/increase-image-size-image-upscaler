@@ -131,6 +131,20 @@
       "lastModified": "2026-12-05"
     },
     {
+      "path": "/cookies/",
+      "contentKey": "legal-cookies",
+      "title": "Cookie Policy — Increase Image Size / Image Upscaler",
+      "description": "No tracking, analytics or advertising cookies are used: what the free tool keeps in your tab, what the payment provider sets at checkout, and how to clear it.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Terms of Service — Increase Image Size / Image Upscaler",
@@ -183,33 +197,6 @@
       "copyContractRef": "copy:1ed8aff11ac68d7dd4ee5614ca3f9545b1042227c490d7c6c45a61ea109bea55",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "legal-cookies",
-      "title": "Cookie Policy — Increase Image Size Image Upscaler",
-      "description": "Cookie Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8e6247fc310dcb19d3b040ada96125e08443a5bcc5eeea3b57a1bedc4052d51e",
-      "verdict": "not_applicable",
       "lastModified": "2026-12-05"
     },
     {
@@ -1023,9 +1010,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1310,22 +1297,11 @@
         {
           "label": "Terms of Service",
           "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
         }
       ]
     }
   ],
   "footerNote": "Free enlargement runs on your own device; only a Pro cloud upload is stored, and it is deleted within 24 hours of processing. This site is independent and not affiliated with EZGIF, iLoveIMG, Nero AI, Bigjpg or Upscayl.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-RCLMFFSV2R",
     "clarity": "zr3z2ojmiq",

@@ -8,6 +8,7 @@ import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SA
  * opening a file chooser. */
 const SAMPLE_URL = "/images/sample-photo.png";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
 // 2x/4x/8x/16x (PRD s2, parity T3): 16x renders only once a measured image's
@@ -65,6 +66,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // rewrite their choice.
   const pickToken = useRef(0);
   const scaleRef = useRef(2);
+  // Growth funnel (strat-2026-12-11-fbf21bec): visit on mount, use on every
+  // press of the main action (retries counted, hence the press number in the
+  // event's dedupe props), result on success and failure on each error path.
+  const pressCount = useRef(0);
+  useEffect(() => {
+    track("visit", { path: "/" });
+  }, []);
 
   // Clears the job's outcome but keeps the picked file and its measured
   // dimensions, so the readback estimate survives a multiplier change.
@@ -166,6 +174,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setSrcH(0);
         setError(t.errFormat);
         setPhase("error");
+        track("failure", { reason: "decode" });
       }
     },
     [chooseScale, scale],
@@ -236,6 +245,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         });
         setSplit(50);
         setPhase("success");
+        track("result", { scale: jobScale });
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale: jobScale }));
@@ -243,11 +253,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
         setEtaSeconds(null);
         setPhase("error");
+        track("failure", { reason: detail || "error", scale: jobScale });
       }
     } catch {
       setError(t.errGeneric);
       setEtaSeconds(null);
       setPhase("error");
+      track("failure", { reason: "exception", scale: jobScale });
     }
   }
 
@@ -283,6 +295,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       setError(t.errSampleFetch);
       setEtaSeconds(null);
       setPhase("error");
+      track("failure", { reason: "sample_fetch" });
     }
   }
 
@@ -291,6 +304,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // or sitting grey — the click always reaches a result.
   async function run() {
     if (phase === "working") return;
+    pressCount.current += 1;
+    track("use", { press: pressCount.current, scale });
     if (!file) {
       void runSample();
       return;

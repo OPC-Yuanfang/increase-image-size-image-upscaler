@@ -99,6 +99,39 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {content.faq?.length ? (
           <section className="section" id="faq" aria-labelledby="h-faq">
             <h2 id="h-faq">Frequently asked questions</h2>
+            <div className="table-wrap">
+              <table className="size-table">
+                <caption>What 2x, 4x and 8x do to a picture</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Original</th>
+                    <th scope="col">2x</th>
+                    <th scope="col">4x</th>
+                    <th scope="col">8x</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">800 × 600</th>
+                    <td>1600 × 1200</td>
+                    <td>3200 × 2400</td>
+                    <td>6400 × 4800</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">500 × 400</th>
+                    <td>1000 × 800</td>
+                    <td>2000 × 1600</td>
+                    <td>4000 × 3200</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">240 × 160</th>
+                    <td>480 × 320</td>
+                    <td>960 × 640</td>
+                    <td>1920 × 1280</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div className="faq-list">
               {content.faq.map((item, i) => (
                 <details key={i}>
