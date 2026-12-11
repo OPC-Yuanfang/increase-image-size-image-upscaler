@@ -45,6 +45,21 @@
       ]
     },
     {
+      "id": "anime-and-bulk",
+      "title": "Anime images and bulk upscaling",
+      "body": "Two jobs come back with this tool more than any others: enlarging anime screenshots and illustration art, and getting a whole set of images done. The three steps above cover both — here is what to expect before you start.",
+      "items": [
+        {
+          "title": "Anime stills and illustration art",
+          "body": "Anime frames, game art and line art are where Real-ESRGAN does its best work, because the model is built to rebuild the crisp edges and flat colour fields those images are made of. A soft screenshot can come back sharp at 2x or 4x: upload the frame, pick the scale, and judge the result in the before-and-after comparison before you download."
+        },
+        {
+          "title": "Bulk upscaling, one finished file at a time",
+          "body": "The free tool processes one image at a time — there is no batch queue. But with no account, no watermark and no monthly count, enlarging a set just means repeating the three steps: each file downloads the moment it is done. For larger or recurring batches, the Pro cloud lane on the pricing page is the route built for volume."
+        }
+      ]
+    },
+    {
       "id": "before-and-after",
       "title": "Real before-and-after examples",
       "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours.",
@@ -92,6 +107,14 @@
     {
       "question": "Is my image uploaded anywhere?",
       "answer": "No — not on the free tier. The enlargement runs entirely in your browser, so the file stays on your device from upload to download. Only the paid cloud lane sends an image anywhere, and only when you choose it."
+    },
+    {
+      "question": "Does it work as an anime image upscaler?",
+      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit to the download."
+    },
+    {
+      "question": "Can I upscale images in bulk?",
+      "answer": "The free tool takes one image at a time rather than a batch queue, but with no account, no watermark and no monthly count there is nothing stopping you from working through a set: enlarge, download, next. Each finished file downloads as soon as it is ready. For larger or recurring batches, the Pro cloud lane on the pricing page is built for volume."
     }
   ]
 }
