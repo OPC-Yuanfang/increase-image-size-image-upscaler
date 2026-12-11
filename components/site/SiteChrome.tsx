@@ -167,6 +167,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <p className="footer-credit">
           © {new Date().getFullYear()} {config.brandName}. Free to use, no account needed.
+          {config.contactEmail ? (
+            <>
+              {" "}
+              Reach us at <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+            </>
+          ) : null}
         </p>
       </div>
     </footer>

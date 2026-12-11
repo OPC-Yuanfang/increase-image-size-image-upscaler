@@ -52,6 +52,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           <p className="signin-note">Google sign-in is not set up on this site yet; this form reaches the operator directly.</p>
           <Prose text={content.heroText ?? ""} />
+          {config.contactEmail ? (
+            <p className="contact-email">
+              Prefer email? Write to <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a> — the form below reaches the same mailbox.
+            </p>
+          ) : null}
           <form className="contact-form" data-shipsite-contact onSubmit={send} noValidate>
             <label htmlFor="contact-name">Name</label>
             <input id="contact-name" name="name" type="text" autoComplete="name" />

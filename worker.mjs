@@ -117,6 +117,22 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
+    // Production answers its workers.dev address with a 301 to the same path
+    // and query on the site's own domain (NEXT_PUBLIC_SITE_URL); the preview
+    // never redirects, and a request already on the domain passes through.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      try {
+        const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
+        if (requestUrl.hostname !== siteUrl.hostname) {
+          return new Response(null, {
+            status: 301,
+            headers: { Location: `https://${siteUrl.hostname}${requestUrl.pathname}${requestUrl.search}`, "Cache-Control": "public, max-age=3600" },
+          });
+        }
+      } catch {
+        // A malformed NEXT_PUBLIC_SITE_URL never takes the site down.
+      }
+    }
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
       return handleApi(request, env, requestUrl);
     }

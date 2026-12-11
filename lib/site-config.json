@@ -3,6 +3,7 @@
   "description": "Free image upscaler that runs in your browser: enlarge 2x–8x with no sign-up, no queue and no watermark, compare before and after, and download the full-size result free.",
   "brandName": "Increase Image Size Image Upscaler",
   "domain": "increase-image-size-image-upscaler.shipsite-preview.dev",
+  "contactEmail": "hello@imageupscaler.dev",
   "language": "en",
   "locales": [],
   "routes": [

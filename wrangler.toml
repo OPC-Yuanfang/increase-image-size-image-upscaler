@@ -68,7 +68,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-40242229-2b6-increase-image.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://imageupscaler.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]
