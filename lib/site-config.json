@@ -245,11 +245,11 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#10202a",
-    "surface": "#17313d",
-    "text": "#eaf2f4",
-    "accent": "#ffc258",
-    "font": "system-ui, sans-serif"
+    "background": "#fafbfd",
+    "surface": "#ffffff",
+    "text": "#0f141b",
+    "accent": "#005fd0",
+    "font": "'Inter', 'Segoe UI', sans-serif"
   },
   "visual": {
     "layoutArchetype": "One content edge for header, sections and footer; the first",
@@ -283,18 +283,13 @@
     "contentMeasure": 72,
     "maxWidth": 1200,
     "colors": {
-      "background": "#10202a",
-      "surface": "#17313d",
-      "text": "#eaf2f4",
-      "accent": "#ffc258",
-      "secondary": "#8fc7bf",
-      "gradient": {
-        "angle": 150,
-        "from": "#2d3330",
-        "to": "#585138"
-      },
+      "background": "#fafbfd",
+      "surface": "#ffffff",
+      "text": "#0f141b",
+      "accent": "#005fd0",
+      "secondary": "#4d555f",
       "font": "'Inter', 'Segoe UI', sans-serif",
-      "headingFont": "'Hanken Grotesk', 'Segoe UI', sans-serif"
+      "headingFont": "'Inter', 'Segoe UI', sans-serif"
     },
     "variantDefaults": {
       "hero": "Display headline on the committed charcoal-teal field, one l",
@@ -1274,8 +1269,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
   ],
   "ogImage": "/images/hero-lighttable.png",
   "brandLogo": "/brand/logo.svg",
