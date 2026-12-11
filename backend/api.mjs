@@ -190,13 +190,51 @@ async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/checkout") {
     const tier = url.searchParams.get("plan") || "";
     if (!["pro", "pro-annual"].includes(tier)) return json({ error: "unknown_plan" }, 400);
-    const key = env.PAYMENT_SECRET_KEY || env.STRIPE_SECRET_KEY;
-    if (!key) {
+    // Waffo checkout: a signed request opens the provider's hosted page. Which
+    // key pair applies follows the environment the Worker runs in (preview
+    // takes the test pair, production the live one), never a key prefix.
+    const live = env.SHIPSITE_ENVIRONMENT === "production";
+    const merchant = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+    const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+    const productId = tier === "pro" ? env.WAFFO_PRICE_PRO : env.WAFFO_PRICE_PRO_ANNUAL;
+    if (!(env.WAFFO_STORE_ID && merchant && privateKey && productId)) {
       // Not connected yet: send the click to the pricing page, where a plain
       // notice explains it — never a raw JSON error behind a visitor click.
       return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
     }
-    return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+    const client = new PancakeClient({ merchantId: merchant, privateKey, storeId: env.WAFFO_STORE_ID });
+    const session = await client.checkout.anonymous.create({
+      productId,
+      currency: "USD",
+      successUrl: `${url.origin}/api/pay/return`,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+        shipsite_tier_id: tier,
+        shipsite_plan: tier,
+      },
+      // The first-month offer is a coupon for one billing period (Once), shown
+      // locked on the hosted page; the annual tier carries no intro offer.
+      ...(tier === "pro" && env.WAFFO_INTRO_COUPON ? { couponId: env.WAFFO_INTRO_COUPON } : {}),
+    });
+    return Response.redirect(session.checkoutUrl, 303);
+  }
+  if (url.pathname === "/api/stats/week") {
+    // Real results of the last 7 days, counted from the site's own records:
+    // cloud jobs that finished plus files visitors took away (export events).
+    // No estimate, no fill-in: the number is whatever the site really did.
+    if (!env.DB) return json({ results: 0 });
+    const since = new Date(Date.now() - 7 * 86_400_000).toISOString().replace("T", " ").slice(0, 19);
+    const events = await env.DB
+      .prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('tool_result','upscale_result','export','download') AND probe = 0 AND created_at > ?"
+      )
+      .bind(since)
+      .first();
+    const cloud = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM cloud_jobs WHERE status = 'done' AND updated_at > ?")
+      .bind(since)
+      .first();
+    return json({ results: (events?.n || 0) + (cloud?.n || 0) });
   }
   if (url.pathname === "/api/pay/return") {
     return Response.redirect(`${url.origin}/pricing/`, 302);
@@ -350,6 +388,36 @@ async function handleUpscale(request, env, url) {
   return null;
 }
 
+// Browser-reported measurement events: the visits, tool uses and results the
+// kit tracks (lib/shipsite-events.ts) are recorded here so conversion steps
+// and /api/stats/week count real traffic, never invented numbers.
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return json({ ok: true });
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_]{0,39}$/.test(name)) return json({ error: "bad_name" }, 400);
+  const pathStr = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
+  const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : null;
+  const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
+  const probe = body?.props && Number(body.props.probe) === 1 ? 1 : 0;
+  if (env.DB) {
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
+      ).bind(`evt_${crypto.randomUUID()}`, name, pathStr, props, sid, probe, new Date().toISOString()).run();
+    } catch (err) {
+      console.error("event insert failed", err);
+      return json({ error: "store_failed" }, 500);
+    }
+  }
+  return json({ ok: true });
+}
+
 // ---- entry --------------------------------------------------------------
 
 export async function handleApi(request, env, url) {
@@ -357,9 +425,9 @@ export async function handleApi(request, env, url) {
   try {
     if (path === "/api/_site/contact") return await handleContact(request, env);
     if (path.startsWith("/api/auth/")) return (await handleAuth(request, env, url)) || json({ error: "not_found" }, 404);
-    if (path.startsWith("/api/pay/")) return (await handlePay(request, env, url)) || json({ error: "not_found" }, 404);
+    if (path.startsWith("/api/pay/") || path === "/api/stats/week") return (await handlePay(request, env, url)) || json({ error: "not_found" }, 404);
     if (path.startsWith("/api/upscale/")) return (await handleUpscale(request, env, url)) || json({ error: "not_found" }, 404);
-    if (path === "/api/_site/events") return json({ ok: true });
+    if (path === "/api/_site/events") return await handleEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error("api error", path, err);

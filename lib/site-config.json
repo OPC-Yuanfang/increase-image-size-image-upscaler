@@ -209,6 +209,17 @@
       "navLabel": "Free Upscaler",
       "lastModified": "2026-12-06",
       "canonical": "/free-image-upscaler/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How Image Upscaling Works — AI vs. Simple Stretching",
+      "description": "Learn how AI image upscaling works, why it beats simple stretching, and try it yourself in your browser — Real-ESRGAN runs on your device, no upload.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
@@ -1264,15 +1275,19 @@
     {
       "title": "Product",
       "links": [
-        {
-          "label": "Image Upscaler",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
+      {
+        "label": "Image Upscaler",
+        "href": "/"
+      },
+      {
+        "label": "How It Works",
+        "href": "/how-it-works/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
     },
     {
       "title": "Support",

@@ -5,7 +5,7 @@
   "heroText": "The free path finishes most jobs on your own device, and Pro exists for the ones that need a bigger file, a stronger model or more speed. New customers get a first-month offer, shown on the Pro card below. Not sure you need a plan? Enlarging an image costs nothing on the free browser path — see the [free image upscaler](/free-image-upscaler/) guide.",
   "ctas": [
     {
-      "label": "Start Pro",
+      "label": "Get Pro — $7 first month, then $15/month",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -13,7 +13,7 @@
       "provider": "waffo"
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro annual — $13.25/month, billed $159 yearly",
       "href": "/pricing/",
       "primary": false,
       "action": "checkout",

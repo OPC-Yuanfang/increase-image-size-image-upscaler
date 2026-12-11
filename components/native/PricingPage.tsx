@@ -10,6 +10,7 @@ import type { NativeRouteProps } from "./registry";
 import { WithLinks, Prose } from "./Sections";
 import { CheckoutNotice } from "./CheckoutNotice";
 import PlanCards from "./PlanCards";
+import WeekResults from "./WeekResults";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   void route;
@@ -28,6 +29,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <CheckoutNotice />
 
           <PlanCards language={config.language ?? "en"} />
+          <WeekResults />
         </section>
 
         {comparison?.table ? (
