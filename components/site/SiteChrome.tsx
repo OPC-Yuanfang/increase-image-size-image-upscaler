@@ -19,9 +19,9 @@ export type FooterGroup = { title: string; links: NavLink[] };
 // pricing page. Set here rather than read from config so the bar keeps the
 // brief's four items on every page.
 const NAV_ANCHORS: NavLink[] = [
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Use Cases", href: "/#use-cases" },
-  { label: "Why Choose", href: "/#why-choose" },
+  { label: "How It Works", href: "/#how-to-use" },
+  { label: "Use Cases", href: "/#workbench" },
+  { label: "Why Choose", href: "/#why-here" },
   { label: "Pricing", href: "/pricing/" },
 ];
 
@@ -30,8 +30,8 @@ const FOOTER_COLUMNS: FooterGroup[] = [
     title: "Tool",
     links: [
       { label: "Upscale an image", href: "/#workbench" },
-      { label: "How it works", href: "/#how-it-works" },
-      { label: "Use cases", href: "/#use-cases" },
+      { label: "How it works", href: "/#how-to-use" },
+      { label: "Use cases", href: "/#workbench" },
       { label: "FAQ", href: "/#faq" },
     ],
   },

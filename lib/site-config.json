@@ -226,15 +226,15 @@
   "nav": [
     {
       "label": "How It Works",
-      "href": "/#how-it-works"
+      "href": "/#how-to-use"
     },
     {
       "label": "Use Cases",
-      "href": "/#use-cases"
+      "href": "/#workbench"
     },
     {
       "label": "Why Choose",
-      "href": "/#why-choose"
+      "href": "/#why-here"
     },
     {
       "label": "Pricing",
@@ -1332,6 +1332,8 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-RCLMFFSV2R",
+    "clarity": "zr3z2ojmiq",
     "cloudflare": "b0f0f3ade4064c2e80be9603d80a7ea5",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

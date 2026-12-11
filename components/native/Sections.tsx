@@ -40,7 +40,7 @@ export function WithLinks({ text }: { text: string }) {
   );
 }
 
-export function SectionBody({ sections, single, midFigure }: SectionsProps & { single: PageSection; midFigure?: React.ReactNode }) {
+export function SectionBody({ sections, single, midFigure, iconCards }: SectionsProps & { single: PageSection; midFigure?: React.ReactNode; iconCards?: React.ComponentType<{ className?: string }>[] }) {
   void sections;
   const s = single;
   return (
@@ -88,14 +88,31 @@ export function SectionBody({ sections, single, midFigure }: SectionsProps & { s
       {s.items?.length || s.steps?.length ? (
         <div className="list-grid">
           {s.items?.length ? (
-            <ul className="item-list">
-              {s.items.map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <WithLinks text={item.body} />
-                </li>
-              ))}
-            </ul>
+            iconCards ? (
+              <div className="why-grid">
+                {s.items.map((item, i) => {
+                  const Icon = iconCards[i % iconCards.length];
+                  return (
+                    <div className="why-card" key={item.title}>
+                      <span className="why-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                      <h3>{item.title}</h3>
+                      <WithLinks text={item.body} />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <ul className="item-list">
+                {s.items.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <WithLinks text={item.body} />
+                  </li>
+                ))}
+              </ul>
+            )
           ) : null}
         </div>
       ) : null}

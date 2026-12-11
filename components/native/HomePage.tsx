@@ -1,7 +1,12 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { SectionBody, Prose, WithLinks, type SectionsProps } from "./Sections";
 import UpscaleTool from "./UpscaleTool";
+import { Infinity as InfinityIcon, Zap, Wand2, Stamp, ShieldCheck, Unlock } from "lucide-react";
 import type { NativeRouteProps } from "./registry";
+
+// Why Choose (orq_r14ix4wx1l): one linear cobalt icon per advantage card,
+// same icon-card style as the rest of the site.
+const WHY_ICONS = [InfinityIcon, Zap, Wand2, Stamp, ShieldCheck, Unlock];
 
 // Home: the tool is the first screen — headline, one lead sentence, then the
 // working tool per the approved comp. Sections below answer the questions in
@@ -33,11 +38,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
         {content.sections?.length ? (
           sections.map((section) => (
-            <section key={section.id} className="section" id={section.id} aria-labelledby={`h-${section.id}`}>
+            <section
+              key={section.id}
+              className={section.id === "why-here" ? "section tinted" : "section"}
+              id={section.id}
+              aria-labelledby={`h-${section.id}`}
+            >
               <h2 id={`h-${section.id}`}>{section.title}</h2>
               <SectionBody
                 {...sectionsProps}
                 single={section}
+                iconCards={section.id === "why-here" ? WHY_ICONS : undefined}
                 midFigure={
                   section.id === "how-to-use" ? (
                     <figure className="scale-figure">

@@ -950,6 +950,10 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
 
 /* ---- Why Choose (orq_r14ix4wx1l): icon cards on a light band ------------- */
 
+.section.tinted {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
 .why-icon {
   display: grid;
   place-items: center;
@@ -965,3 +969,6 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
   width: 20px;
   height: 20px;
 }
+
+/* Footer statement (orq_r17m98l51p): the brief asks for a bold two-line brand statement. */
+.footer-statement { font-weight: 700; }

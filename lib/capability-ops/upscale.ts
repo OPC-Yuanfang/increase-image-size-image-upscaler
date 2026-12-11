@@ -347,6 +347,19 @@ async function runTiledPass(
       });
       const out = feeds.output;
       const raw = out.data as Uint16Array;
+      /** What the runtime hands back for a float16 tensor varies: bit
+       * patterns in a Uint16Array, or — where the engine has a native
+       * Float16Array or widens to float32 — elements that are already
+       * numbers. Reading a plain 0.07 through f16ToF32 treats it as a bit
+       * pattern and returns a denormal, i.e. an all-black image, so pick
+       * the decode per array. */
+      const bitsNeedDecoding = raw instanceof Uint16Array;
+      const channel = (index: number): number => {
+        const value = bitsNeedDecoding
+          ? f16ToF32(raw[index])
+          : (raw as unknown as ArrayLike<number>)[index];
+        return Number.isFinite(value) ? value : 0;
+      };
       const outWidth = out.dims[3];
       const plane = outWidth * out.dims[2];
       const slice = scratchCtx.createImageData(w * MODEL_SCALE, h * MODEL_SCALE);
@@ -358,9 +371,9 @@ async function runTiledPass(
         for (let col = 0; col < w * MODEL_SCALE; col += 1) {
           const s = sourceRow + col;
           const d = (targetRow + col) * 4;
-          slice.data[d] = clampByte(f16ToF32(raw[s]) * 255);
-          slice.data[d + 1] = clampByte(f16ToF32(raw[plane + s]) * 255);
-          slice.data[d + 2] = clampByte(f16ToF32(raw[2 * plane + s]) * 255);
+          slice.data[d] = clampByte(channel(s) * 255);
+            slice.data[d + 1] = clampByte(channel(plane + s) * 255);
+            slice.data[d + 2] = clampByte(channel(2 * plane + s) * 255);
           slice.data[d + 3] = 255;
         }
       }

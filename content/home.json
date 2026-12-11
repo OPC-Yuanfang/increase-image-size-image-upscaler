@@ -94,6 +94,18 @@
         {
           "title": "Real enhancement, not just stretching",
           "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds face enhancement in the cloud."
+        },
+        {
+          "title": "No watermark on what you download",
+          "body": "The finished file is yours alone: no watermark and no logo burned into the corner. You get the full-size result in PNG, JPG or WebP at the quality you choose — the tool's real output, not a preview."
+        },
+        {
+          "title": "Your photo never leaves your device",
+          "body": "Free-path images are never uploaded: the enlargement runs on your own hardware, so the picture stays on your machine from start to finish. Only the Pro cloud lane receives a file, and only when you send one there."
+        },
+        {
+          "title": "No account needed to try it",
+          "body": "There is no sign-up between you and the result: open the page, choose a photo, pick a scale and download. The plans wait on the pricing page for when a job truly needs the cloud lane."
         }
       ]
     },
