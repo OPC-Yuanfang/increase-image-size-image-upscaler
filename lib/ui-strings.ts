@@ -59,6 +59,12 @@ const primary = {
   compareHandle: "Compare",
   resultMeta: "Output {w} × {h} px · {size} PNG · no watermark",
   downloadFree: "Download free",
+  // Download and batch are Pro benefits (owner request orq_r1n47kczk7): the
+  // free tool shows the result; the download control leads with the entry
+  // price the pricing page sells, never a bare price.
+  downloadPro: "Download result",
+  downloadProCta: "Get Pro to download — $7 first month, then $15/month",
+  batchProNote: "Batch upscaling is a Pro benefit — the free tool enlarges one image at a time.",
   seePro: "Need 100MB uploads and face enhancement? See Pro",
 
   // Tool: result-moment Pro card (free-first launch: it links to /pricing/,

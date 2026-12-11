@@ -56,6 +56,15 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const [error, setError] = useState("");
   const [errorDetail, setErrorDetail] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  // The funnel's last step, "used it after paying": fired once, on the first
+  // result a signed-in Pro visitor completes.
+  const paidUseFired = useRef(false);
+  // Pro batch queue (orq_r1n47kczk7): files picked beyond the first wait in
+  // `queue` and run one after another; each finished output joins `batch`,
+  // the strip every result of the session is taken away from.
+  const [queue, setQueue] = useState<File[]>([]);
+  const [batch, setBatch] = useState<Done[]>([]);
+  const [batchNote, setBatchNote] = useState(false);
   const [split, setSplit] = useState(50);
   const [previewBroken, setPreviewBroken] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -74,6 +83,24 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     track("visit", { path: "/" });
   }, []);
 
+  // Paid entitlement (owner request orq_r1n47kczk7): batch upscaling and
+  // taking the result away (download) are Pro benefits. The tool reads the
+  // signed-in plan once from the Worker — /api/auth/me answers the same
+  // shape the pricing page uses ({ signedIn, plan }).
+  const [pro, setPro] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((me: { signedIn?: boolean; plan?: unknown } | null) => {
+        if (alive && me) setPro(Boolean(me.signedIn && me.plan));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   // Clears the job's outcome but keeps the picked file and its measured
   // dimensions, so the readback estimate survives a multiplier change.
   const resetJob = useCallback(() => {
@@ -90,6 +117,9 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     setSrcW(0);
     setSrcH(0);
     setChipNote("");
+    setQueue([]);
+    setBatch([]);
+    setBatchNote(false);
   }, [resetJob]);
 
   // Owner request orq_r1rqno875h (P31): Remove truly removes — the preview's
@@ -181,9 +211,17 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   );
 
   const pick = useCallback(
-    (chosen: File | null | undefined) => {
+    (chosen: File | null | undefined, rest?: File[]) => {
       reset();
       if (!chosen) return;
+      // Batch is a Pro benefit (orq_r1n47kczk7): a Pro visitor queues every
+      // picked file beyond the first to run after it; the free tool keeps
+      // its single image and says so where the pick happened.
+      if (rest && rest.length > 0 && pro) {
+        setQueue(rest);
+      } else if (rest && rest.length > 0) {
+        setBatchNote(true);
+      }
       if (chosen.size > MAX_BYTES) {
         setError(t.errTooLarge);
         setPhase("error");
@@ -203,7 +241,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       pickToken.current += 1;
       void measure(chosen);
     },
-    [reset, measure, t],
+    [reset, measure, t, pro],
   );
 
   async function runJob(jobFile: File, jobScale: number) {
@@ -237,14 +275,22 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       if (result.status === "success" && result.file) {
         setFraction(1);
         setEtaSeconds(null);
-        setDone({
+        const item: Done = {
           url: result.file.url,
           name: result.file.name,
           bytes: result.file.bytes,
           ...dimsFromDiagnostics(result.diagnostics),
-        });
+        };
+        setDone(item);
+        // Every finished output of the session joins the batch strip, so a
+        // Pro visitor takes each result away from one place.
+        setBatch((prev) => (prev.some((b) => b.url === item.url) ? prev : [...prev, item]));
         setSplit(50);
         setPhase("success");
+        if (pro && !paidUseFired.current) {
+          paidUseFired.current = true;
+          track("first_paid_use", { scale: jobScale });
+        }
         track("result", { scale: jobScale });
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
@@ -310,7 +356,18 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       void runSample();
       return;
     }
-    void runJob(file, scale);
+    // Pro batch (orq_r1n47kczk7): the queued files run one after the first,
+    // each through the same pipeline; a fresh pick (pickToken moved) stops
+    // the queue so a stale job never overwrites the visitor's new choice.
+    const token = pickToken.current;
+    void (async () => {
+      await runJob(file, scale);
+      for (const next of queue) {
+        if (pickToken.current !== token) return;
+        await runJob(next, scale);
+      }
+      setQueue([]);
+    })();
   }
 
   // Draggable before/after divider (pointer + keyboard).
@@ -361,7 +418,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         data-tool-input="image"
         onChange={(event) => {
           setPreviewBroken(false);
-          pick(event.target.files?.[0]);
+          const files = Array.from(event.target.files ?? []);
+          pick(files[0], files.slice(1));
         }}
       />
       {/* Left card: the picture — drop zone, live preview, then the
@@ -414,15 +472,57 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               })}
             </p>
             <div className="wb-actions">
-              <a className="download" href={done.url} download={done.name}>
-                {t.downloadFree}
-              </a>
+              {pro ? (
+                <a
+                  className="download"
+                  href={done.url}
+                  download={done.name}
+                  onClick={() => track("export", { scale, batch: batch.length })}
+                >
+                  {t.downloadPro}
+                </a>
+              ) : (
+                // Download is a paid benefit (orq_r1n47kczk7): the free tool
+                // shows the result and leads the control with the entry
+                // price, the same first-month offer the pricing page sells.
+                <a
+                  className="download"
+                  href="/api/pay/checkout?plan=pro"
+                  data-shipsite-cta
+                  data-shipsite-moment="result"
+                  data-product="pro"
+                  data-shipsite-paywall
+                >
+                  {t.downloadProCta}
+                </a>
+              )}
               <button type="button" className="wb-quiet" onClick={resetJob}>
                 {t.startOver}
               </button>
             </div>
             {offerShowable ? (
               <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} />
+            ) : null}
+            {batch.length > 1 ? (
+              // The Pro batch strip: every finished output of the session,
+              // each with its own way to take the file away.
+              <ul className="batch-list">
+                {batch.map((b) => (
+                  <li key={b.url}>
+                    <span className="batch-name">{b.name}</span>
+                    <span className="batch-size">{fileSize(b.bytes)}</span>
+                    {pro ? (
+                      <a className="batch-dl" href={b.url} download={b.name} onClick={() => track("export", { batch: batch.length })}>
+                        {t.downloadPro}
+                      </a>
+                    ) : (
+                      <a className="batch-dl" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="result" data-product="pro">
+                        {t.downloadProCta}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </>
         ) : file && sourceUrl && !previewBroken ? (
@@ -436,6 +536,17 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 {t.removeImage}
               </button>
             </p>
+            {batchNote ? (
+              // The free allowance met where it happens: the extra picked
+              // files stay unpicked and the note beside the preview says the
+              // free tool handles one image and what Pro adds (orq_r1n47kczk7).
+              <div className="wb-batch-note" data-shipsite-paywall data-shipsite-moment="limit">
+                <p>{t.batchProNote}</p>
+                <a className="choose" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="limit" data-product="pro">
+                  {t.proCta}
+                </a>
+              </div>
+            ) : null}
           </>
         ) : (
           <div
@@ -452,7 +563,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               event.preventDefault();
               event.currentTarget.classList.remove("over");
               setPreviewBroken(false);
-              pick(event.dataTransfer.files?.[0]);
+              const files = Array.from(event.dataTransfer.files ?? []);
+              pick(files[0], files.slice(1));
             }}
           >
             <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
