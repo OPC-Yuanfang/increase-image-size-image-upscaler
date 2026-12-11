@@ -39,6 +39,14 @@ export default function FreeImageUpscalerPage({ content, config }: NativeRoutePr
             <SectionBody {...sectionsProps} single={section} />
           </section>
         ))}
+        <section className="section" aria-labelledby="h-related-guide">
+          <h2 id="h-related-guide">Related guide</h2>
+          <p>
+            For the method behind these steps — what the AI actually changes when it
+            enlarges a picture, and why it beats plain stretching — read{" "}
+            <a href="/how-it-works/">How AI image upscaling works</a>.
+          </p>
+        </section>
         {content.faq?.length ? (
           <section className="section" aria-labelledby="h-faq">
             <h2 id="h-faq">Questions about the free upscaler</h2>

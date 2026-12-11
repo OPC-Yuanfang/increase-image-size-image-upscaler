@@ -1,0 +1,136 @@
+{
+  "title": "How Image Upscaling Works — AI vs. Simple Stretching",
+  "description": "Learn how AI image upscaling works, why it beats simple stretching, and try it yourself in your browser — Real-ESRGAN runs on your device, no upload.",
+  "h1": "How AI Image Upscaling Works — and Why It Beats Stretching",
+  "heroText": "AI upscaling predicts the detail a small image is missing — edges, textures, fine lines — instead of just spreading the existing pixels thinner. That is the whole difference: plain stretching blurs because it invents nothing, while a trained model reconstructs what the scene probably looked like, so the larger image stays sharp. Below you'll see exactly how that works, and you can try it yourself in the browser before you finish reading.",
+  "ctas": [
+    {
+      "label": "Try the upscaler now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the free upscaler guide",
+      "href": "/free-image-upscaler/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "stretching-vs-ai",
+      "title": "Stretching vs. AI upscaling: what actually happens to your pixels",
+      "body": "When you drag the corner of an image in any editor, the software interpolates. It looks at the pixels it has, averages them, and fills the new space with in-between colours. That smoothing is why stretched images go soft: text fringes, edges smear, faces blur — the file gets bigger but carries no new information. AI upscaling does something categorically different. A model trained on millions of image pairs has learned what edges, skin, hair, text and fabric look like at high resolution, and it rebuilds those structures rather than averaging them away. The enlarged image is an interpretation, not a stretch — which is why it can look sharp where stretching never can.",
+      "items": [
+        {
+          "title": "What interpolation does",
+          "body": "It estimates every new pixel as an average of its neighbours. The math is fast and predictable, and for small enlargements it looks acceptable — but at larger scales the averaged pixels merge into blur, because averaging can only ever lose detail, never add it."
+        },
+        {
+          "title": "What a trained model does",
+          "body": "It predicts the detail that should sit between the existing pixels: a crisp edge where interpolation gives a gradient, a clean line where it gives a smear. Two upscaled images can have identical dimensions and look completely different — the difference is what the model rebuilt."
+        }
+      ]
+    },
+    {
+      "id": "how-the-model-rebuilds",
+      "title": "How the model rebuilds detail",
+      "body": "This technique is called AI image super resolution, and the plain-language version is simple. The model was trained on pairs: the same picture once at high resolution, once artificially shrunk. From enough pairs it learns the mapping between them — what a low-resolution edge, eyelash or brick texture corresponds to in high resolution. When you give it your image, it runs that mapping in reverse and predicts the missing detail, layer by layer, until the full-size image is assembled. This site runs Real-ESRGAN, an open model that is particularly good at the structures enlargement usually breaks: hard edges, flat colour fields and fine repeating textures.",
+      "items": [
+        {
+          "title": "Trained, not programmed",
+          "body": "Nobody wrote rules for how skin or text should look. The network developed its own sense of high-resolution structure from the training pairs, which is why it handles unfamiliar photos as confidently as the material it was trained on."
+        },
+        {
+          "title": "Prediction, not recovery",
+          "body": "The model predicts plausible detail — it does not reach back into the original scene. That is a strength for edges and textures, and a limit you should know about: what was never captured cannot be conjured back. We cover that honestly further down."
+        }
+      ]
+    },
+    {
+      "id": "runs-in-your-browser",
+      "title": "Why this can run in your browser",
+      "body": "The same Real-ESRGAN model is packaged for the web and executed through ONNX with WebGPU, so the computation happens on your own device — your image never leaves your machine, and there is no server doing the work. Most explainers about AI upscaling assume a cloud upload, because that is how most services are built. This one doesn't have to assume anything: the page you're reading is the tool, so every claim here is verifiable the moment you try it. And unlike Upscayl, the well-known desktop app, there is nothing to install and no GPU requirement — a modern browser is the whole setup.",
+      "items": [
+        {
+          "title": "The trade you're making",
+          "body": "Running on your device means the free tier makes no promises about speed: the model uses your processor, so a large image or a high factor means a friendly wait with visible progress. What you get in exchange is privacy, no queue, and no limits set by anyone else."
+        }
+      ]
+    },
+    {
+      "id": "which-factor",
+      "title": "2x, 4x or 8x: which factor fits which job",
+      "body": "The factor is how many times wider and taller the output becomes — and each factor has a job it suits. Pick the smallest one that does the task: the less enlargement you ask for, the faster the run and the less interpretation the model makes.",
+      "items": [
+        {
+          "title": "2x — text, screenshots and interface captures",
+          "body": "Doubled size is usually all a screenshot needs to become legible again, and it stays close to what the source actually shows. Reach for 2x when the goal is sharpness, not sheer dimensions."
+        },
+        {
+          "title": "4x — the general default",
+          "body": "Four times handles most photos well: enough pixels for printing, product listings or full-screen display, while leaving the model plenty of real detail to build on. If you're unsure, start here."
+        },
+        {
+          "title": "8x — a much larger canvas",
+          "body": "Eight times is for small sources that need to become big — a tiny crop turned into a usable image. Expect a longer inference time at this factor, and judge the result in the comparison view before you commit to it."
+        }
+      ]
+    },
+    {
+      "id": "try-it-now",
+      "title": "Try it now: the four steps in the tool",
+      "body": "The tool lives at the top of the homepage, and the steps below are the controls you'll actually see. No sign-up, nothing to queue for — you can be looking at your first before-and-after in a minute. If you'd rather read a fuller walkthrough first, the free image upscaler guide covers the same steps with examples.",
+      "items": [
+        {
+          "title": "1. Bring your image in",
+          "body": "Drag the file onto the upload area or pick it from your device. The preview and its current dimensions appear straight away."
+        },
+        {
+          "title": "2. Pick 2x–8x",
+          "body": "Choose the factor that fits the job above. The estimated output size shows beside the choice, so you know what you'll get before you start."
+        },
+        {
+          "title": "3. Compare before and after",
+          "body": "When processing finishes, slide between the original and the enlargement. Judge it at the edges, text and faces — the places enlargement shows first."
+        },
+        {
+          "title": "4. Download the full file",
+          "body": "Happy with it? Download the complete result — the full-size file, not a preview and not a watermarked copy."
+        }
+      ]
+    },
+    {
+      "id": "when-cloud-is-better",
+      "title": "When the cloud lane is the better choice",
+      "body": "Everything above runs on your device, and for a single image that is usually the right lane. The paid option on this site is a cloud upscaling channel built for the jobs a personal device can't comfortably do: larger files than your memory can hold, stronger models than a browser can carry, and faster runs than your own hardware can give you — plus batch work, when it's a whole set of images rather than one. It's the same site and the same task, just with the heavy lifting moved to dedicated machines. The plans are laid out on the pricing page."
+    },
+    {
+      "id": "myths-and-limits",
+      "title": "Myths and real limits: what upscaling can't do",
+      "body": "Enlargement is a prediction tool, and knowing its limits makes you better at using it. Three things it genuinely cannot do:",
+      "items": [
+        {
+          "title": "It cannot invent detail that was never captured",
+          "body": "A photo taken at low resolution contains only so much information. The model predicts plausible detail — a sharp edge rather than a blur — but it cannot recover a face that was out of focus or text too small to have survived compression."
+        },
+        {
+          "title": "Results depend on input quality",
+          "body": "The same image and the same factor can produce a crisp result on one source and a muddy one on another, because the model builds on what it's given. A badly compressed, heavily artifacted input gives the model less to work with — and the result shows it."
+        },
+        {
+          "title": "It is not photo restoration",
+          "body": "Upscaling makes an image larger and sharper. It does not repair scratches, remove damage, colourise, or reconstruct missing areas — those are different tools with different models. Use an upscaler for size; use restoration software for damage."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is image upscaling?",
+      "answer": "It's enlarging an image beyond its original pixel dimensions while keeping it usable — ideally sharp rather than blurry. Simple tools stretch and soften; AI upscalers rebuild edges and textures as they enlarge. This site's guide above walks through both, and the tool itself is on the homepage."
+    },
+    {
+      "question": "How does AI upscaling work?",
+      "answer": "A neural network is trained on pairs of low- and high-resolution images until it learns what detail should sit between existing pixels. When you run your image through it, the network predicts that missing detail — edges, lines, textures — and assembles the larger version from those predictions. The section on rebuilding detail above explains it step by step."
+    }
+  ]
+}
