@@ -120,6 +120,40 @@
       }
     },
     {
+      "id": "three-ways",
+      "title": "Three ways to increase image resolution: desktop software, cloud upload, or right in your browser",
+      "body": "When a picture needs more pixels, three routes exist. Desktop software such as GIMP or Photoshop resizes locally with fine manual control, but it means installing something and hand-tuning each image. Cloud services take the upload and do the work on their servers — convenient, except your file leaves the machine and free tiers usually add a queue and a monthly count. The third route is [this free image upscaler](/free-image-upscaler/), which runs entirely in your browser: nothing to install, nothing uploaded, no sign-up. All three increase image resolution; what differs is what you install, what you send away and what you wait for."
+    },
+    {
+      "id": "why-browser",
+      "title": "Why the browser route needs no install and no graphics card",
+      "body": "The enlargement here is the open-source Real-ESRGAN neural model compiled to run inside the page itself. It uses your GPU through WebGPU where the browser offers it and falls back to the CPU automatically where it does not, so a machine with no discrete graphics card still finishes the job. Because the model runs on your own hardware, there is nothing to download or install, no account to create and no upload step — the picture stays in the browser's memory from start to finish. That is also why it starts the moment you click rather than after a queue: your machine does the work, not a busy server. If you want the mechanics, [how image upscaling works](/how-it-works/) explains the method step by step."
+    },
+    {
+      "id": "scale-guide",
+      "title": "What 2x, 4x and 8x each fit",
+      "body": "Whatever route you take, the choice ends the same way: how far to push the pixels. Match the multiplier to where the image will be shown, not to the biggest number on the button — the higher the multiple, the more the result interprets rather than preserves.",
+      "table": {
+        "caption": "Which multiple suits which job",
+        "columns": ["Scale", "Fits", "Why"],
+        "rows": [
+          { "cells": ["2x", "Web use, social posts, older photos", "Doubles each side and restores what compression softened, without inventing much detail."] },
+          { "cells": ["4x", "Wallpapers, presentations, small prints", "Enough pixels for a full-screen background or an A4 print at normal viewing distance."] },
+          { "cells": ["8x", "Small sources only: avatars, icons, crops", "The fewer original pixels there are, the more the enlargement interprets — judge it in the comparison before you commit."] }
+        ]
+      }
+    },
+    {
+      "id": "compare-checks",
+      "title": "How to compare before and after: faces, text and edges",
+      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. Run the handle across those three spots — checking them is how you enlarge an image without losing quality in the places people actually look, and if all three hold, the rest of the picture usually holds too."
+    },
+    {
+      "id": "blur-troubleshooting",
+      "title": "Common question: the enlarged image comes out blurry — what now?",
+      "body": "Blur after upscaling almost always traces back to the source, not the tool. When you upscale an image, it can only rebuild from the pixels it is given: a heavily compressed JPEG or a screenshot a chat app re-encoded has already lost the fine detail, and no multiplier restores it. Three fixes work in practice. Start from the least-compressed copy you have — the original file, not one forwarded through a messenger. Try a smaller multiplier: 2x often reads sharper than 8x on a modest source because it interprets less. Clean noise first where you can, because grain becomes more visible as pixels multiply. If the result is still soft, the source never contained the detail, and honest upscaling will not invent it."
+    },
+    {
       "id": "closing",
       "title": "Ready when you are",
       "body": "One sentence more would be one too many."

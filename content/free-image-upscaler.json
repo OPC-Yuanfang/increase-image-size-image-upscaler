@@ -31,16 +31,16 @@
       "body": "The guide below mirrors the live tool exactly — every step you read is a control you will see.",
       "items": [
         {
-          "title": "1. Upload your low-resolution image",
-          "body": "Drag the file onto the upload area or pick it from your device. The preview appears straight away, and the tool reads its current dimensions so you know your starting point."
+          "title": "1. Drop your file in — no account, no sign-up",
+          "body": "Drag the image onto the upload area or pick it from your device. The preview appears at once with its current dimensions, and nothing is sent anywhere."
         },
         {
-          "title": "2. Pick a scale from 2x to 8x",
-          "body": "Choose how much larger you want the image: 2x for a gentle enlargement, up to 8x for the full range the tool offers. The estimated output size is shown beside the choice, so you can judge before you commit."
+          "title": "2. Slide from 2x to 8x",
+          "body": "Choose how far to push the pixels, 2x for a gentle enlargement up to 8x for the full range. The estimated output size shows beside the choice, so you can weigh the trade before you commit."
         },
         {
-          "title": "3. Compare before and after",
-          "body": "When processing finishes, slide between the original and the enlarged version to check the detail for yourself. Happy with it? Pro saves the full-size file to your device — the complete result, not a preview or a watermarked copy."
+          "title": "3. Judge the result before anything saves",
+          "body": "When the job finishes, the before-and-after slider is right there on the page — the file never left your device, and nothing is watermarked. How to read the comparison is the next section down."
         }
       ]
     },
@@ -62,7 +62,7 @@
     {
       "id": "before-and-after",
       "title": "Real before-and-after examples",
-      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours.",
+      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours. The detailed version — how to check faces, text and edges in the comparison — lives in the homepage guide at [how to compare before and after](/#compare-checks).",
       "image": {
         "src": "/images/phone-photo-gallery.png",
         "alt": "A hand holds a smartphone against a white brick wall; the screen shows a grid gallery of travel photos.",
@@ -127,8 +127,8 @@
     },
     {
       "id": "keep-going",
-      "title": "Ready when you are",
-      "body": "You have read the whole flow — the tool takes about as long to use. Upload your image and see the comparison for yourself. If you want to go deeper on getting a sharper result rather than just a bigger one, the increase image resolution guide covers the settings that matter. And if you want the method behind it — what the AI actually changes and why it beats plain stretching — [How AI image upscaling works](/how-it-works/) explains it step by step. And if you find yourself needing bigger files or faster finishes regularly, the Pro plans are on the pricing page."
+      "title": "Where to go next",
+      "body": "That is the whole free flow — a file, a scale, a comparison — and the tool waits at the top of this page. If you want the method behind the result rather than just the steps, [how image upscaling works](/how-it-works/) explains it one layer at a time."
     }
   ],
   "faq": [
@@ -151,10 +151,6 @@
     {
       "question": "Does it work as an anime image upscaler?",
       "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit."
-    },
-    {
-      "question": "Can I upscale images in bulk?",
-      "answer": "The free tool takes one image at a time rather than a batch queue, but with no account, no watermark and no monthly count there is nothing stopping you from working through a set: enlarge, compare, next — each finished result is on the page as soon as it is ready. Saving the files to your device is a Pro benefit; for larger or recurring batches, the Pro cloud lane on the pricing page is built for volume."
     }
   ]
 }
