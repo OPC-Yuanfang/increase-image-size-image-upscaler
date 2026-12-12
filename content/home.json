@@ -170,7 +170,7 @@
     },
     {
       "question": "The enlarged image comes out blurry — what now?",
-      "answer": "Blur almost always traces to the source file, not the scale you picked. The quick checks, and what to try at each multiple, are in the guide's section on [blurry results](/free-image-upscaler/#blur-troubleshooting)."
+      "answer": "Blur almost always traces to the source file, not the scale you picked. The quick checks, and what to try at each multiple, are in the guide's section on [blurry results](/how-it-works/#common-problems)."
     }
   ],
   "schema": {
