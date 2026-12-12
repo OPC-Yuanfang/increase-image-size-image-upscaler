@@ -146,12 +146,12 @@
     {
       "id": "compare-checks",
       "title": "How to compare before and after: faces, text and edges",
-      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. Run the handle across those three spots — checking them is how you enlarge an image without losing quality in the places people actually look, and if all three hold, the rest of the picture usually holds too."
+      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. Run the handle across those three spots — checking them is how to enlarge image without losing quality in the places people actually look, and if all three hold, the rest of the picture usually holds too."
     },
     {
       "id": "blur-troubleshooting",
       "title": "Common question: the enlarged image comes out blurry — what now?",
-      "body": "Blur after upscaling almost always traces back to the source, not the tool. When you upscale an image, it can only rebuild from the pixels it is given: a heavily compressed JPEG or a screenshot a chat app re-encoded has already lost the fine detail, and no multiplier restores it. Three fixes work in practice. Start from the least-compressed copy you have — the original file, not one forwarded through a messenger. Try a smaller multiplier: 2x often reads sharper than 8x on a modest source because it interprets less. Clean noise first where you can, because grain becomes more visible as pixels multiply. If the result is still soft, the source never contained the detail, and honest upscaling will not invent it."
+      "body": "Blur after upscaling almost always traces back to the source, not the tool. When you upscale image files, the tool can only rebuild from the pixels it is given: a heavily compressed JPEG or a screenshot a chat app re-encoded has already lost the fine detail, and no multiplier restores it. Three fixes work in practice. Start from the least-compressed copy you have — the original file, not one forwarded through a messenger. Try a smaller multiplier: 2x often reads sharper than 8x on a modest source because it interprets less. Clean noise first where you can, because grain becomes more visible as pixels multiply. If the result is still soft, the source never contained the detail, and honest upscaling will not invent it."
     },
     {
       "id": "closing",
