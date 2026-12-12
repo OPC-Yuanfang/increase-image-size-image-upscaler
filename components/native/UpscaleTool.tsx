@@ -618,7 +618,10 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           </p>
         ) : null}
 
-        <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
+        {/* One solid primary per screen (P5): while nothing is loaded the run
+            button is the sample shortcut, so it reads as tonal until a file
+            makes it the job's real start button. */}
+        <button type="button" className={ready || phase === "working" ? "run" : "run tonal"} data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
           {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
         </button>
 
