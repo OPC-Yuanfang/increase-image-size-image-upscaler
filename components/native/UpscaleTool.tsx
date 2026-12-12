@@ -404,7 +404,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   const offerShowable = offerIsShowable(offer);
 
   return (
-    <div className="tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
+    <div className="tool ss-tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
       {/* The hidden input sits outside the drop zone: once a file is picked
           the preview below replaces the drop zone, and the input must still
           exist for the next pick. Its value is left alone on purpose — the
@@ -490,6 +490,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                   href="/api/pay/checkout?plan=pro"
                   data-shipsite-cta
                   data-shipsite-moment="result"
+                  data-shipsite-offer="pro"
                   data-product="pro"
                   data-shipsite-paywall
                 >
@@ -500,8 +501,18 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 {t.startOver}
               </button>
             </div>
+            {!pro ? (
+              // Trust beside the offer (conv-2026-12-12-trust-marks): the
+              // methods the hosted checkout takes and the honest terms — no
+              // counts, no reviews, no timers. Never covers the button.
+              <p className="wb-trust">
+                <span>{t.payMarks}</span>
+                <span>{t.payTerms}</span>
+                <span>{t.payRefund}</span>
+              </p>
+            ) : null}
             {offerShowable ? (
-              <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} />
+              <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`} />
             ) : null}
             {batch.length > 1 ? (
               // The Pro batch strip: every finished output of the session,
@@ -516,7 +527,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                         {t.downloadPro}
                       </a>
                     ) : (
-                      <a className="batch-dl" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="result" data-product="pro">
+                      <a className="batch-dl" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-product="pro">
                         {t.downloadProCta}
                       </a>
                     )}
@@ -540,11 +551,16 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               // The free allowance met where it happens: the extra picked
               // files stay unpicked and the note beside the preview says the
               // free tool handles one image and what Pro adds (orq_r1n47kczk7).
-              <div className="wb-batch-note" data-shipsite-paywall data-shipsite-moment="limit">
+              <div className="wb-batch-note" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
                 <p>{t.batchProNote}</p>
-                <a className="choose" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="limit" data-product="pro">
+                <a className="choose" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-product="pro">
                   {t.proCta}
                 </a>
+                <p className="wb-trust">
+                  <span>{t.payMarks}</span>
+                  <span>{t.payTerms}</span>
+                  <span>{t.payRefund}</span>
+                </p>
               </div>
             ) : null}
           </>
