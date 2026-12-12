@@ -87,7 +87,7 @@ const primary = {
   errRetry: "Try again",
 
   // Paywall offers (offer copy comes from the pricing contract; these are the frames)
-  offerResultTitle: "Your result is ready — keep the free one, or let Pro do more",
+  offerResultTitle: "Your result is ready — compare it here, or let Pro save it",
   offerWaitTitle: "Big enlargement? Pro's cloud finishes this in about a minute",
   offerLimitTitle: "This file is past the free upload limit",
   freeSecondsLabel: "On your device",
@@ -109,7 +109,7 @@ const primary = {
   freeCta: "Open the upscaler",
   freeList1: "2x, 4x and 8x enlargement in your browser",
   freeList2: "No watermark",
-  freeList3: "Before-and-after comparison, free download",
+  freeList3: "Before-and-after comparison on the page",
   freeList4: "No sign-up, no monthly count",
   planProName: "Pro",
   proPriceMonthly: "$7",
@@ -121,8 +121,14 @@ const primary = {
   proList1: "Cloud lane for big files and better faces",
   proList2: "Face enhancement included",
   proList3: "Priority queue",
+  // Downloads and batch are Pro benefits (owner request orq_r1n47kczk7).
+  proList4: "Download your results",
+  proList5: "Batch upscaling included",
   proCta: "Get Pro — $7 first month, then $15/month",
   proCtaAnnual: "Get Pro annual — $13.25/month, billed $159 yearly",
+  // The refund/cancel line sits beside the offer itself (owner request
+  // orq_r10fsph05y), with the same terms the refund policy page states.
+  planProGuarantee: "Cancel anytime. Refund within 14 days if the allowance is unused.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

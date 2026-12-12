@@ -51,6 +51,8 @@ export default function PlanCards({ language }: { language: string }) {
             <li>{t.proList1}</li>
             <li>{t.proList2}</li>
             <li>{t.proList3}</li>
+            <li>{t.proList4}</li>
+            <li>{t.proList5}</li>
           </ul>
           {/* Both billing periods keep their own checkout link in the page's
               HTML; the toggle only switches which pair shows, so the annual
@@ -75,6 +77,7 @@ export default function PlanCards({ language }: { language: string }) {
           >
             {t.proCtaAnnual}
           </a>
+          <p className="plan-terms">{t.planProGuarantee}</p>
         </article>
       </div>
     </>

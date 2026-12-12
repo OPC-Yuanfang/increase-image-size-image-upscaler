@@ -1,8 +1,8 @@
 {
   "title": "Increase Image Size / Image Upscaler — AI Image Upscaler Online Free, up to 8x",
-  "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded, and the enlarged file is yours to download.",
+  "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded — compare the result on the page, and Pro saves it.",
   "h1": "AI Image Upscaler Online Free",
-  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and the enlarged file downloads free with no watermark. You choose the size, compare before and after, and if you ever need a larger file or face enhancement, the paid Pro plan handles that in the cloud.",
+  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and you compare the result before and after right here. You choose the size — and when you want to take the file away, or need a bigger file or face enhancement, the paid Pro plan saves it and handles that in the cloud.",
   "ctas": [
     {
       "label": "Upscale an image now",
@@ -34,7 +34,7 @@
     {
       "id": "how-to-use",
       "title": "How to enlarge an image",
-      "body": "Three decisions stand between you and a bigger picture: the file, the multiplier, and the download. Everything else the tool decides for you.",
+      "body": "Three decisions stand between you and a bigger picture: the file, the multiplier, and taking the result away. Everything else the tool decides for you.",
       "steps": [
         {
           "title": "Choose your image",
@@ -49,8 +49,8 @@
           "body": "The original and the enlarged version sit side by side, so you can check faces, text and edges before you commit."
         },
         {
-          "title": "Download the file",
-          "body": "Save the enlarged image straight to your device: a free download, no watermark, no account."
+          "title": "Save it with Pro",
+          "body": "The before-and-after comparison stays free on the page. Saving the enlarged image to your device is part of Pro: no watermark, no account — $7 for your first month, then $15/month."
         }
       ]
     },
@@ -61,11 +61,11 @@
       "items": [
         {
           "title": "Free, on your device",
-          "body": "2x, 4x and 8x, files up to 20MB, no watermark, before-and-after comparison, free download. No sign-in, no monthly count."
+          "body": "2x, 4x and 8x, files up to 20MB, no watermark, before-and-after comparison on the page. No sign-in, no monthly count."
         },
         {
           "title": "Pro, in the cloud",
-          "body": "Face enhancement in the cloud, uploads up to 100MB, inputs up to 4000x4000 pixels, 120 generations a month, priority queue. [See the plans](/pricing/)."
+          "body": "Saving your results, batch upscaling, face enhancement in the cloud, uploads up to 100MB, inputs up to 4000x4000 pixels, 120 generations a month, priority queue. [See the plans](/pricing/)."
         },
         {
           "title": "The honest boundary",
@@ -96,8 +96,8 @@
           "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds face enhancement in the cloud."
         },
         {
-          "title": "No watermark on what you download",
-          "body": "The finished file is yours alone: no watermark and no logo burned into the corner. You get the full-size result in PNG, JPG or WebP at the quality you choose — the tool's real output, not a preview."
+          "title": "No watermark, on the page or in the file",
+          "body": "Nothing this tool produces carries a watermark or a logo burned into the corner — the free on-page result and Pro's saved files alike, full-size in PNG, JPG or WebP: the tool's real output, not a preview."
         },
         {
           "title": "Your photo never leaves your device",
@@ -105,7 +105,7 @@
         },
         {
           "title": "No account needed to try it",
-          "body": "There is no sign-up between you and the result: open the page, choose a photo, pick a scale and download. The plans wait on the pricing page for when a job truly needs the cloud lane."
+          "body": "There is no sign-up between you and the result: open the page, choose a photo, pick a scale and compare it here. Saving the file takes Pro, whose plans wait on the pricing page for when a job truly needs more."
         }
       ]
     },
@@ -128,7 +128,7 @@
   "faq": [
     {
       "question": "Is this image upscaler really free?",
-      "answer": "Yes — Increase Image Size / Image Upscaler charges nothing for enlarging 2x to 8x, the before-and-after comparison and the download, and it needs no account, because the work runs on your own device. The only paid part is Pro, for files up to 100MB, face enhancement and 120 generations a month."
+      "answer": "Yes — Increase Image Size / Image Upscaler charges nothing for enlarging 2x to 8x and the before-and-after comparison, and it needs no account, because the work runs on your own device. The paid part is Pro: saving the result to your device, batch upscaling, files up to 100MB, face enhancement and 120 generations a month."
     },
     {
       "question": "Do my photos get uploaded anywhere?",
@@ -180,7 +180,7 @@
             "name": "Is this image upscaler really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enlarging 2x to 8x, the before-and-after comparison and the download cost nothing and need no account, because the work runs on your own device. The only paid part is Pro."
+              "text": "Yes. Enlarging 2x to 8x and the before-and-after comparison cost nothing and need no account, because the work runs on your own device. Saving the result to your device and the bigger jobs are Pro."
             }
           },
           {

@@ -33,7 +33,7 @@
     {
       "id": "what-the-free-tier-stores-in-your-browser",
       "title": "What The Free Tier Stores In Your Browser",
-      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and handed back as a download. No part of the site writes to your browser on a normal visit: no localStorage entry, no sessionStorage entry and no indexedDB database is created, and no service worker keeps an offline copy of the page — the only storage-related code here is a reserved split-test helper that stays unused while no page experiment is running. The one file the page holds is the image you chose, kept in the tab's memory only until you replace it or close the tab."
+      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and shown back in the on-page comparison. No part of the site writes to your browser on a normal visit: no localStorage entry, no sessionStorage entry and no indexedDB database is created, and no service worker keeps an offline copy of the page — the only storage-related code here is a reserved split-test helper that stays unused while no page experiment is running. The one file the page holds is the image you chose, kept in the tab's memory only until you replace it or close the tab."
     },
     {
       "id": "blocking-or-clearing-cookies-here",

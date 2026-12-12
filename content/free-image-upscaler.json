@@ -2,7 +2,7 @@
   "title": "Free Image Upscaler — No Sign-Up, No Queue, In Your Browser",
   "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
   "h1": "Free Image Upscaler: Enlarge Your Image Right Now, In Your Browser",
-  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale, compare the result and download, starting this second. Nothing you upload leaves your device.",
+  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale and compare the result, starting this second. Nothing you upload leaves your device, and saving the enlarged file is one Pro step away.",
   "ctas": [
     {
       "label": "Open the free upscaler",
@@ -39,8 +39,8 @@
           "body": "Choose how much larger you want the image: 2x for a gentle enlargement, up to 8x for the full range the tool offers. The estimated output size is shown beside the choice, so you can judge before you commit."
         },
         {
-          "title": "3. Compare before and after, then download",
-          "body": "When processing finishes, slide between the original and the enlarged version to check the detail for yourself. Happy with it? Download the full-size file — the complete result, not a preview or a watermarked copy."
+          "title": "3. Compare before and after",
+          "body": "When processing finishes, slide between the original and the enlarged version to check the detail for yourself. Happy with it? Pro saves the full-size file to your device — the complete result, not a preview or a watermarked copy."
         }
       ]
     },
@@ -51,11 +51,11 @@
       "items": [
         {
           "title": "Anime stills and illustration art",
-          "body": "Anime frames, game art and line art are where Real-ESRGAN does its best work, because the model is built to rebuild the crisp edges and flat colour fields those images are made of. A soft screenshot can come back sharp at 2x or 4x: upload the frame, pick the scale, and judge the result in the before-and-after comparison before you download."
+          "body": "Anime frames, game art and line art are where Real-ESRGAN does its best work, because the model is built to rebuild the crisp edges and flat colour fields those images are made of. A soft screenshot can come back sharp at 2x or 4x: upload the frame, pick the scale, and judge the result in the before-and-after comparison before you commit."
         },
         {
           "title": "Bulk upscaling, one finished file at a time",
-          "body": "The free tool processes one image at a time — there is no batch queue. But with no account, no watermark and no monthly count, enlarging a set just means repeating the three steps: each file downloads the moment it is done. For larger or recurring batches, the Pro cloud lane on the pricing page is the route built for volume."
+          "body": "The free tool processes one image at a time — there is no batch queue. But with no account, no watermark and no monthly count, enlarging a set just means repeating the three steps: each result is on the page the moment it is done. Saving files to your device, and running larger or recurring batches, is what the Pro cloud lane on the pricing page is for."
         }
       ]
     },
@@ -98,17 +98,17 @@
     {
       "id": "anime-three-steps",
       "title": "Upscale an anime image in three steps",
-      "body": "The steps are the same workbench steps the free tool already uses, at the top of this page. 1. Upload the frame: drag it onto the upload area; the preview appears at once, with its current dimensions beside it. 2. Pick a scale: 2x for a soft screenshot, 4x for a wallpaper, 8x for a small crop — the estimated output size shows beside the choice. 3. Compare and export: slide between the original and the enlargement, run the detail checks below, then download the full-size file. Nothing leaves your device, and the download carries no watermark."
+      "body": "The steps are the same workbench steps the free tool already uses, at the top of this page. 1. Upload the frame: drag it onto the upload area; the preview appears at once, with its current dimensions beside it. 2. Pick a scale: 2x for a soft screenshot, 4x for a wallpaper, 8x for a small crop — the estimated output size shows beside the choice. 3. Compare: slide between the original and the enlargement, run the detail checks below — the result stays on the page. Nothing leaves your device on the free lane, and saving the full-size file, watermark-free, is Pro's step."
     },
     {
       "id": "anime-scale-choice",
       "title": "2x, 4x or 8x: which multiple suits a wallpaper, a print or an avatar",
-      "body": "2x is the safe choice for a screenshot or a social post: it restores what compression lost without inventing detail, and keeps the file shareable. 4x fits wallpapers and prints — enough pixels for a full-screen background or an A4 sheet at normal viewing distance. 8x is for small sources only: avatars, icons, tiny crops that need to become usable; the fewer original pixels there are, the more interpretation 8x does, so judge it in the comparison view before downloading. Match the multiple to where the image will be shown, not to the biggest number on the button."
+      "body": "2x is the safe choice for a screenshot or a social post: it restores what compression lost without inventing detail, and keeps the file shareable. 4x fits wallpapers and prints — enough pixels for a full-screen background or an A4 sheet at normal viewing distance. 8x is for small sources only: avatars, icons, tiny crops that need to become usable; the fewer original pixels there are, the more interpretation 8x does, so judge it in the comparison view before you commit. Match the multiple to where the image will be shown, not to the biggest number on the button."
     },
     {
       "id": "anime-detail-checkpoints",
       "title": "Detail checkpoints before and after: eyes, hair strands and outlines",
-      "body": "Three places show whether an anime enlargement worked. Eyes: the iris highlight and the lash line should stay sharp and symmetric, not melt into the face. Hair strands: individual strands — especially where they cross the background — should separate cleanly instead of fusing into a block. Outlines: the dark line work around the figure should keep an even weight, thicker without turning fuzzy. Run the comparison slider over these three spots before you export; if all three hold, the rest of the frame usually holds too."
+      "body": "Three places show whether an anime enlargement worked. Eyes: the iris highlight and the lash line should stay sharp and symmetric, not melt into the face. Hair strands: individual strands — especially where they cross the background — should separate cleanly instead of fusing into a block. Outlines: the dark line work around the figure should keep an even weight, thicker without turning fuzzy. Run the comparison slider over these three spots before you commit; if all three hold, the rest of the frame usually holds too."
     },
     {
       "id": "anime-styles-expectations",
@@ -118,12 +118,12 @@
     {
       "id": "anime-batch",
       "title": "Bulk-upscaling anime images: what works today and where the edge is",
-      "body": "The free tool processes one image at a time — there is no batch queue on the free tier, and this page does not pretend otherwise: enlarging a set of frames means repeating the three steps, and each file downloads the moment it finishes. What you do get is no account, no watermark and no monthly cap, so a stack of episode screenshots is a repetitive job, not an impossible one. If you regularly run whole folders, or files too large for your device's memory, the Pro cloud lane on the pricing page is the batch route, with a priority queue and stronger models."
+      "body": "The free tool processes one image at a time — there is no batch queue on the free tier, and this page does not pretend otherwise: enlarging a set of frames means repeating the three steps, and each result is ready the moment it finishes. What you do get is no account, no watermark and no monthly cap, so a stack of episode screenshots is a repetitive job, not an impossible one. If you regularly run whole folders, or files too large for your device's memory, the Pro cloud lane on the pricing page is the route for saving the files to your device and running the batches, with a priority queue and stronger models."
     },
     {
       "id": "anime-common-problems",
       "title": "Common problems: noise, JPEG artefacts and transparent PNGs",
-      "body": "Noise: frames taken in dark scenes carry grain that upscaling makes more visible — a cleaner source frame beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement; sharpening reduces them but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel is kept through the resize, so a transparent-background sticker or logo stays transparent — the checkerboard in the preview shows where the edges land, and it is worth checking the outline against both a light and a dark background after exporting."
+      "body": "Noise: frames taken in dark scenes carry grain that upscaling makes more visible — a cleaner source frame beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement; sharpening reduces them but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel is kept through the resize, so a transparent-background sticker or logo stays transparent — the checkerboard in the preview shows where the edges land, and it is worth checking the outline against both a light and a dark background in the comparison view."
     },
     {
       "id": "keep-going",
@@ -134,11 +134,11 @@
   "faq": [
     {
       "question": "Is it really free?",
-      "answer": "Yes. The browser upscaler costs nothing and carries no watermark on the download. The only paid thing on this site is the optional Pro cloud lane, which exists for larger files, stronger models and faster finishes."
+      "answer": "Yes. The browser upscaler costs nothing, and nothing it shows carries a watermark. The paid things on this site are the Pro benefits: saving results to your device, batch upscaling, and the optional cloud lane for larger files, stronger models and faster finishes."
     },
     {
       "question": "Do I need an account?",
-      "answer": "Not for the free tool. You can upload, enlarge and download without ever creating an account — sign-in only comes into play if you choose to buy Pro, and checkout handles it then."
+      "answer": "Not for the free tool. You can upload, enlarge and compare without ever creating an account — sign-in only comes into play if you choose to buy Pro, and checkout handles it then."
     },
     {
       "question": "What file sizes and scales work?",
@@ -146,15 +146,15 @@
     },
     {
       "question": "Is my image uploaded anywhere?",
-      "answer": "No — not on the free tier. The enlargement runs entirely in your browser, so the file stays on your device from upload to download. Only the paid cloud lane sends an image anywhere, and only when you choose it."
+      "answer": "No — not on the free tier. The enlargement runs entirely in your browser, so the file never leaves your device at all. Only the paid cloud lane sends an image anywhere, and only when you choose it."
     },
     {
       "question": "Does it work as an anime image upscaler?",
-      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit to the download."
+      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit."
     },
     {
       "question": "Can I upscale images in bulk?",
-      "answer": "The free tool takes one image at a time rather than a batch queue, but with no account, no watermark and no monthly count there is nothing stopping you from working through a set: enlarge, download, next. Each finished file downloads as soon as it is ready. For larger or recurring batches, the Pro cloud lane on the pricing page is built for volume."
+      "answer": "The free tool takes one image at a time rather than a batch queue, but with no account, no watermark and no monthly count there is nothing stopping you from working through a set: enlarge, compare, next — each finished result is on the page as soon as it is ready. Saving the files to your device is a Pro benefit; for larger or recurring batches, the Pro cloud lane on the pricing page is built for volume."
     }
   ]
 }
