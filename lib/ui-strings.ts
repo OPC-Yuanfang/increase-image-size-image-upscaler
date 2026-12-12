@@ -130,6 +130,14 @@ const primary = {
   // orq_r10fsph05y), with the same terms the refund policy page states.
   planProGuarantee: "Cancel anytime. Refund within 14 days if the allowance is unused.",
 
+  // Trust beside the offer (conv-2026-12-12-trust-marks): the checkout
+  // methods the hosted payment page actually takes, the plan's honest terms
+  // and the refund/question line the refund policy states. No counts, no
+  // reviews, no timers.
+  payMarks: "Card · Apple Pay · Google Pay · Link",
+  payTerms: "Then $15 a month · cancel anytime",
+  payRefund: "Refund within 14 days if the allowance is unused — questions through the contact form",
+
   // Pricing page: guest-purchase recovery. A guest checkout grants the plan
   // to the checkout's customer email; signing in with that email claims it.
   recoverTitle: "Bought without an account?",

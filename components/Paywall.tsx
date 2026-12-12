@@ -167,6 +167,7 @@ const look = {
   list: { margin: 0, paddingInlineStart: "1.25em", listStylePosition: "outside", textAlign: "start", display: "grid", gap: "4px" },
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
+  trust: { margin: 0, fontSize: "0.8125rem", lineHeight: 1.5, color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
   facts: { margin: 0, display: "grid", gap: "8px" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
@@ -194,11 +195,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, trust }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; trust?: string }) {
   return (
     <>
       <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      {trust?.trim() ? <p style={look.trust}>{trust}</p> : null}
     </>
   );
 }
@@ -215,10 +217,12 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
+  /** One trust line under the button: the checkout's payment methods, the honest terms and the refund/question line (lib/ui-strings.ts). */
+  trust?: string;
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, trust, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -227,7 +231,7 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
+      <Checkout moment={moment} offer={offer} marks={marks} trust={trust} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
@@ -263,12 +267,14 @@ export type WaitCompareProps = Marks & {
   /** The two rows' names: "Free, on your device" and "Studio, on our server". */
   freeLabel: string;
   paidLabel: string;
+  /** One trust line under the button: the checkout's payment methods, the honest terms and the refund/question line (lib/ui-strings.ts). */
+  trust?: string;
   lang?: string;
   formatSeconds?: (seconds: number) => string;
   headingLevel?: HeadingLevel;
 };
 
-export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel, paidLabel, trust, lang, formatSeconds, headingLevel = 3, ...marks }: WaitCompareProps) {
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
@@ -290,7 +296,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
           <span aria-hidden="true" style={look.track}><span style={fill(paid / free)} /></span>
         </div>
       </dl>
-      <Checkout moment="wait" offer={offer} marks={marks} />
+      <Checkout moment="wait" offer={offer} marks={marks} trust={trust} />
     </section>
   );
 }
@@ -327,13 +333,15 @@ export type LimitCardProps = Marks & {
   unlimitedLabel?: string;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
   workaround?: string | null;
+  /** One trust line under the button: the checkout's payment methods, the honest terms and the refund/question line (lib/ui-strings.ts). */
+  trust?: string;
   lang?: string;
   formatValue?: (value: number) => string;
   /** The card's id, for the control's aria-describedby. */
   id?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, trust, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
@@ -352,7 +360,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} />
+      <Checkout moment="limit" offer={offer} marks={marks} trust={trust} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );
