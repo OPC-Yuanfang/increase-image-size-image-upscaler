@@ -62,7 +62,7 @@
     {
       "id": "before-and-after",
       "title": "Real before-and-after examples",
-      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours. The detailed version — how to check faces, text and edges in the comparison — lives in the homepage guide at [how to compare before and after](/#compare-checks).",
+      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. These examples are different: every pair below was produced by this site's own tool, on images we hold licenses to publish. What you see is what the tool actually does — judge the result the same way you would judge yours. How to check faces, text and edges in the comparison is the section just below: [how to compare before and after](#compare-checks).",
       "image": {
         "src": "/images/phone-photo-gallery.png",
         "alt": "A hand holds a smartphone against a white brick wall; the screen shows a grid gallery of travel photos.",
@@ -76,6 +76,11 @@
       ]
     },
     {
+      "id": "compare-checks",
+      "title": "How to compare before and after: faces, text and edges",
+      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. Run the handle across those three spots — checking them is how to enlarge image without losing quality in the places people actually look, and if all three hold, the rest of the picture usually holds too."
+    },
+    {
       "id": "free-or-cloud",
       "title": "When free is enough — and when the cloud lane helps",
       "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page.",
@@ -84,6 +89,11 @@
         "alt": "A person holds a small stack of printed photographs over a light table with more prints scattered on it.",
         "caption": "When a job outgrows the browser, the Pro cloud lane takes it the rest of the way."
       }
+    },
+    {
+      "id": "three-ways",
+      "title": "Three ways to increase image resolution: desktop software, cloud upload, or right in your browser",
+      "body": "When a picture needs more pixels, three routes exist. Desktop software such as GIMP or Photoshop resizes locally with fine manual control, but it means installing something and hand-tuning each image. Cloud services take the upload and do the work on their servers — convenient, except your file leaves the machine and free tiers usually add a queue and a monthly count. The third route — the one this guide follows — runs entirely in your browser: nothing to install, nothing uploaded, no sign-up. All three increase image resolution; what differs is what you install, what you send away and what you wait for."
     },
     {
       "id": "anime-why-resolution-loss",
@@ -124,6 +134,11 @@
       "id": "anime-common-problems",
       "title": "Common problems: noise, JPEG artefacts and transparent PNGs",
       "body": "Noise: frames taken in dark scenes carry grain that upscaling makes more visible — a cleaner source frame beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement; sharpening reduces them but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel is kept through the resize, so a transparent-background sticker or logo stays transparent — the checkerboard in the preview shows where the edges land, and it is worth checking the outline against both a light and a dark background in the comparison view."
+    },
+    {
+      "id": "blur-troubleshooting",
+      "title": "Common question: the enlarged image comes out blurry — what now?",
+      "body": "Blur after upscaling almost always traces back to the source, not the tool. When you upscale image files, the tool can only rebuild from the pixels it is given: a heavily compressed JPEG or a screenshot a chat app re-encoded has already lost the fine detail, and no multiplier restores it. Three fixes work in practice. Start from the least-compressed copy you have — the original file, not one forwarded through a messenger. Try a smaller multiplier: 2x often reads sharper than 8x on a modest source because it interprets less. Clean noise first where you can, because grain becomes more visible as pixels multiply. If the result is still soft, the source never contained the detail, and honest upscaling will not invent it."
     },
     {
       "id": "keep-going",
