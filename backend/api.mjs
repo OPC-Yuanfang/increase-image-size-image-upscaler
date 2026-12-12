@@ -19,14 +19,22 @@ function json(body, status = 200, extraHeaders = {}) {
 // A Worker-recorded funnel event (checkout_started, checkout_completed,
 // purchase, refund): the money steps the browser never reports itself, so the
 // conversion funnel cannot be faked from the page.
-async function recordEvent(env, name, props) {
-  if (!env.DB) return;
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(8)))
+function hexId(bytes = 8) {
+  return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+// A Worker-recorded funnel event (checkout_started, checkout_completed,
+// purchase, refund): the money steps the browser never reports itself, so the
+// conversion funnel cannot be faked from the page. Same row shape the browser
+// events use: id evt_ + 16 hex, path, occurred_at.
+async function recordEvent(env, name, props, path = "") {
+  if (!env.DB) return;
+  const now = new Date().toISOString();
   await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, props, probe, created_at) VALUES (?, ?, ?, 0, ?)"
-  ).bind(`evs_${id}`, name, props ? JSON.stringify(props).slice(0, 2000) : null, new Date().toISOString()).run();
+    "INSERT INTO shipsite_events (id, name, path, props, probe, created_at, occurred_at) VALUES (?, ?, ?, ?, 0, ?, ?)"
+  ).bind(`evt_${hexId()}`, name, path, props ? JSON.stringify(props).slice(0, 2000) : null, now, now).run();
 }
 
 function getCookie(request, name) {
@@ -104,20 +112,85 @@ async function handleAuth(request, env, url) {
     }
     // (Reached only once the owner's Google client is saved.)
     const redirectUri = `${url.origin}/api/auth/google/callback`;
-    const state = crypto.randomUUID();
+    const state = hexId(16);
+    const returnTo = url.searchParams.get("returnTo") || "/pricing/";
+    const safeReturnTo = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/pricing/";
     const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
     authUrl.searchParams.set("redirect_uri", redirectUri);
     authUrl.searchParams.set("response_type", "code");
     authUrl.searchParams.set("scope", "openid email profile");
     authUrl.searchParams.set("state", state);
-    return Response.redirect(authUrl.toString(), 302);
+    // The state is verified against a short-lived cookie; where to land after
+    // the round trip rides in its own cookie (Google round-trips only state).
+    const headers = new Headers({ Location: authUrl.toString() });
+    headers.append("Set-Cookie", `gstate=${state}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
+    headers.append(
+      "Set-Cookie",
+      `greturn=${encodeURIComponent(safeReturnTo)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
+    );
+    return new Response(null, { status: 302, headers });
   }
   if (url.pathname === "/api/auth/google/callback") {
     if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
       return json({ error: "google_auth_not_configured" }, 409);
     }
-    return json({ error: "google_auth_failed" }, 502);
+    const failed = Response.redirect(`${url.origin}/pricing/?signin=failed`, 302);
+    const code = url.searchParams.get("code");
+    const state = url.searchParams.get("state") || "";
+    const cookieState = getCookie(request, "gstate") || "";
+    if (!code || !state || state !== cookieState) return failed;
+    const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    }).catch(() => null);
+    const tokens = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
+    if (!tokens?.access_token) return failed;
+    const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { Authorization: `Bearer ${tokens.access_token}` },
+    }).catch(() => null);
+    const info = infoRes && infoRes.ok ? await infoRes.json().catch(() => null) : null;
+    if (!info?.sub || !info?.email) return failed;
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    const email = String(info.email).trim().toLowerCase();
+    const now = new Date().toISOString();
+    // The guest-purchase claim: the webhook already made a users row for the
+    // checkout's email, so signing in with that email attaches the Google id
+    // to the same row and the purchase moves to this account.
+    let user = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?").bind(info.sub).first();
+    if (!user) user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+    if (user) {
+      await env.DB
+        .prepare(
+          "UPDATE users SET google_sub = COALESCE(google_sub, ?), email = COALESCE(email, ?), display_name = COALESCE(display_name, ?), picture_url = COALESCE(picture_url, ?), last_seen_at = ? WHERE id = ?"
+        )
+        .bind(info.sub, email, info.name || null, info.picture || null, now, user.id)
+        .run();
+    } else {
+      await env.DB
+        .prepare("INSERT INTO users (id, google_sub, email, display_name, picture_url, last_seen_at) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), info.sub, email, info.name || null, info.picture || null, now)
+        .run();
+    }
+    const sid = `s_${hexId(24)}`;
+    await env.DB
+      .prepare("INSERT INTO sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
+      .bind(sid, user.id, now, new Date(Date.now() + 30 * 86_400_000).toISOString())
+      .run();
+    const returnCookie = getCookie(request, "greturn") || "";
+    const returnTo = returnCookie.startsWith("/") && !returnCookie.startsWith("//") ? returnCookie : "/pricing/";
+    const headers = new Headers({ Location: `${url.origin}${returnTo}` });
+    headers.append("Set-Cookie", `${SESSION_COOKIE}=${sid}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
+    headers.append("Set-Cookie", "gstate=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+    headers.append("Set-Cookie", "greturn=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+    return new Response(null, { status: 302, headers });
   }
   if (url.pathname === "/api/auth/logout") {
     const sid = getCookie(request, SESSION_COOKIE);
@@ -132,7 +205,7 @@ async function handleAuth(request, env, url) {
 // Contact form (worker-owned D1 table), lightly rate-limited per IP.
 const contactHits = new Map();
 
-async function handleContact(request, env) {
+async function handleContact(request, env, url) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -148,9 +221,36 @@ async function handleContact(request, env) {
   const email = String(form?.get("email") || "").trim();
   if (!message) return json({ error: "message_required" }, 400);
   if (message.length > 10_000) return json({ error: "message_too_long" }, 413);
+  const name = String(form?.get("name") || "").trim();
+  // The page the visitor wrote from: the form sends it, the Referer backs it
+  // up, and this endpoint's own path is the last resort.
+  const pageField = String(form?.get("page") || "").trim();
+  const refererPath = (() => {
+    try {
+      return new URL(request.headers.get("Referer") || "").pathname;
+    } catch {
+      return "";
+    }
+  })();
+  const pagePath = [pageField, refererPath].find((p) => p.startsWith("/") && !p.startsWith("/api/")) || url.pathname;
+  // The row is written in the record's contract shape: id msg_ + 16 hex, the
+  // page it came from, the payload as JSON beside the plain columns.
+  const at = new Date().toISOString();
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (email, message, ip, user_agent) VALUES (?, ?, ?, ?)")
-    .bind(email || null, message, ip, request.headers.get("User-Agent") || null)
+    .prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, name, email, message, ip, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    )
+    .bind(
+      `msg_${hexId()}`,
+      pagePath,
+      JSON.stringify({ name, email, message }),
+      name || null,
+      email || null,
+      message,
+      ip,
+      request.headers.get("User-Agent") || null,
+      at
+    )
     .run();
   return json({ ok: true });
 }
@@ -241,7 +341,7 @@ async function handlePay(request, env, url) {
     });
     // The funnel's "opened the payment page" step, recorded by the Worker the
     // moment the hosted checkout session exists.
-    await recordEvent(env, "checkout_started", { tier, plan: tier });
+    await recordEvent(env, "checkout_started", { tier, plan: tier }, url.pathname);
     return Response.redirect(session.checkoutUrl, 303);
   }
   if (url.pathname === "/api/stats/week") {
@@ -265,7 +365,7 @@ async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/return") {
     // The buyer is back from the hosted page. The purchase itself is granted
     // by the webhook; this only records the completed-checkout step.
-    await recordEvent(env, "checkout_completed", {});
+    await recordEvent(env, "checkout_completed", {}, url.pathname);
     return Response.redirect(`${url.origin}/pricing/?checkout=done`, 302);
   }
   if (url.pathname === "/api/pay/portal") {
@@ -289,6 +389,23 @@ async function handlePay(request, env, url) {
     // signed-in buyer gets the page that says how to find and manage the
     // purchase — never a raw error behind a visitor click.
     return Response.redirect(`${url.origin}/pricing/?billing=manage`, 302);
+  }
+  if (url.pathname === "/api/pay/recover" && request.method === "POST") {
+    // Guest-purchase recovery: the webhook keeps the plan on the checkout's
+    // customer email; this answers where that email's purchase stands and how
+    // to claim it (sign in with the same email).
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    const body = await request.json().catch(() => null);
+    const email = String(body?.email || "").trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "bad_email" }, 400);
+    const user = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(email).first();
+    const sub = user ? await activeSubscription(env, user.id) : null;
+    if (!sub) return json({ found: false });
+    return json({
+      found: true,
+      plan: { tierId: sub.tier_id, periodEnd: sub.period_end },
+      signInUrl: `/api/auth/google/start?returnTo=${encodeURIComponent("/pricing/?recovered=1")}`,
+    });
   }
   if (url.pathname === "/api/pay/webhook") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -358,11 +475,16 @@ async function handlePay(request, env, url) {
             .run();
           // The funnel's "paid" step, recorded by the Worker only, with the
           // tier and the amount actually paid.
-          await recordEvent(env, "purchase", {
-            tier: tierId,
-            plan: tierId,
-            amount_usd: Number(data.amount || 0) || null,
-          });
+          await recordEvent(
+            env,
+            "purchase",
+            {
+              tier: tierId,
+              plan: tierId,
+              amount_usd: Number(data.amount || 0) || null,
+            },
+            url.pathname
+          );
         } catch (err) {
           console.error("webhook grant failed", err);
           // A stable code with the failure, not a throw: the provider retries
@@ -384,9 +506,7 @@ async function handlePay(request, env, url) {
           return json({ error: "grant_failed", status: 500 }, 500);
         }
         if (type !== "subscription.canceled") {
-          await recordEvent(env, "refund", {
-            amount_usd: Number(data.amount || 0) || null,
-          });
+          await recordEvent(env, "refund", { amount_usd: Number(data.amount || 0) || null }, url.pathname);
         }
       }
       return json({ received: true, event: type });
@@ -469,9 +589,10 @@ async function handleEvents(request, env) {
   const probe = body?.props && Number(body.props.probe) === 1 ? 1 : 0;
   if (env.DB) {
     try {
+      const now = new Date().toISOString();
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
-      ).bind(`evt_${crypto.randomUUID()}`, name, pathStr, props, sid, probe, new Date().toISOString()).run();
+        "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(`evt_${hexId()}`, name, pathStr, props, sid, probe, now, now).run();
     } catch (err) {
       // Measurement must never break the visitor's action: a failed event
       // write is logged and swallowed, the answer stays ok.
@@ -486,7 +607,7 @@ async function handleEvents(request, env) {
 export async function handleApi(request, env, url) {
   const path = url.pathname;
   try {
-    if (path === "/api/_site/contact") return await handleContact(request, env);
+    if (path === "/api/_site/contact") return await handleContact(request, env, url);
     if (path.startsWith("/api/auth/")) return (await handleAuth(request, env, url)) || json({ error: "not_found" }, 404);
     if (path.startsWith("/api/pay/") || path === "/api/stats/week") return (await handlePay(request, env, url)) || json({ error: "not_found" }, 404);
     if (path.startsWith("/api/upscale/")) return (await handleUpscale(request, env, url)) || json({ error: "not_found" }, 404);

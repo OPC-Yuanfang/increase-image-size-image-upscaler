@@ -782,6 +782,40 @@ button.run, .wb-primary, .header-cta {
 }
 button.run:hover, .wb-primary:hover, .header-cta:hover { background: var(--accent-hover); }
 button.run:disabled { opacity: 0.55; cursor: default; }
+/* Guest-purchase recovery on the pricing page: the plan a guest checkout buys
+   sits on the checkout's customer email until that email signs in. */
+.plan-recover {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.plan-recover h2 { margin: 0; font-size: 15px; color: var(--text); }
+.plan-recover > p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.plan-recover form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.plan-recover input {
+  flex: 1 1 220px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+}
+.plan-recover input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.plan-recover [role="status"], .plan-recover [role="alert"] { margin: 0; font-size: 13.5px; }
+.plan-recover a { color: var(--accent); }
+
+/* Tonal face of the run button's not-ready state: one solid primary per
+   screen — the Choose image control owns the accent until a file is loaded. */
+button.run.tonal {
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: none;
+}
+button.run.tonal:hover { background: color-mix(in srgb, var(--accent) 16%, var(--accent-soft)); color: var(--accent); }
 .wb-quiet {
   background: transparent; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
   color: var(--text); font-size: 13px; font-weight: 600; padding: 8px 14px;

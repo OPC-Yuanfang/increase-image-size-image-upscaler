@@ -129,6 +129,18 @@ const primary = {
   // The refund/cancel line sits beside the offer itself (owner request
   // orq_r10fsph05y), with the same terms the refund policy page states.
   planProGuarantee: "Cancel anytime. Refund within 14 days if the allowance is unused.",
+
+  // Pricing page: guest-purchase recovery. A guest checkout grants the plan
+  // to the checkout's customer email; signing in with that email claims it.
+  recoverTitle: "Bought without an account?",
+  recoverHint: "Your plan lives on the email you paid with. Enter it here to find it — signing in with that same email moves it onto your account.",
+  recoverPlaceholder: "The email you paid with",
+  recoverCta: "Find my plan",
+  recoverChecking: "Checking…",
+  recoverFound: "Found it: your {tier} plan runs until {date}.",
+  recoverSignIn: "Sign in with Google to claim it",
+  recoverNotFound: "No purchase is recorded for this email yet. If you have just paid, wait a minute and try again.",
+  recoverFail: "The lookup could not run just now. Try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

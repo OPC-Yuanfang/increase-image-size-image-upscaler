@@ -22,6 +22,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     setStatus("");
     try {
       const data = new FormData(form);
+      // The page the visitor wrote from, so the stored row names /contact/
+      // and not this endpoint.
+      data.set("page", window.location.pathname);
       const answer = await fetch("/api/_site/contact", {
         method: "POST",
         body: data,
