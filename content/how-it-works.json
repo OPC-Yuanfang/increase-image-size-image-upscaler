@@ -121,6 +121,21 @@
           "body": "Upscaling makes an image larger and sharper. It does not repair scratches, remove damage, colourise, or reconstruct missing areas — those are different tools with different models. Use an upscaler for size; use restoration software for damage."
         }
       ]
+    },
+    {
+      "id": "three-routes",
+      "title": "Three ways to increase image resolution: desktop software, cloud upload, or right in your browser",
+      "body": "When a picture needs more pixels, three routes exist. Desktop software such as GIMP or Photoshop resizes locally with fine manual control — but it means installing something and hand-tuning each image. Cloud services do the work on their servers — convenient, except your file leaves the machine, and free tiers usually add a queue and a monthly count. The third route, the one this guide follows, runs entirely in your browser: nothing to install, nothing uploaded, no sign-up. All three increase image resolution; what differs is what you install, what you send away and what you wait for."
+    },
+    {
+      "id": "anime-frames",
+      "title": "Anime and illustration frames: why they soften, and how to enlarge them cleanly",
+      "body": "Anime frames rarely start from a master file. The video codec has already compressed the screenshot, a crop keeps only a slice of the original pixels, and chat apps and social feeds re-compress every image on the way to you. Upscaling cannot recover detail that was never saved — but anime enlarges well anyway, because every line sits against a flat colour field, and that is exactly the geometry Real-ESRGAN is built to rebuild: crisp edges without stair-steps, flat fills without banding. Line art and cel-shaded frames are the best case; styles with soft gradients land in between; thick, painterly illustration is hardest, because its brush texture is genuine detail — prefer 2x there and judge the texture in the comparison view."
+    },
+    {
+      "id": "common-problems",
+      "title": "Common problems: noise, artefacts, transparency and a blurry result",
+      "body": "Noise: dark-scene grain becomes more visible as pixels multiply — a cleaner source beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement, and sharpening reduces but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel survives the resize, so stickers and logos stay transparent — check the outline against a light and a dark background. And a blurry result almost always traces to the source, not the tool: start from the original file rather than one forwarded through a messenger, and try a smaller multiplier — 2x often reads sharper than 8x on a modest source, because it has less to interpret."
     }
   ],
   "faq": [
