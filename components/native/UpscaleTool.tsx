@@ -634,10 +634,14 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           </p>
         ) : null}
 
-        {/* One solid primary per screen (P5): while nothing is loaded the run
-            button is the sample shortcut, so it reads as tonal until a file
-            makes it the job's real start button. */}
-        <button type="button" className={ready || phase === "working" ? "run" : "run tonal"} data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
+        {/* The accent fill belongs to the tool's one primary action (the
+            platform re-check of the live version: at 390px "Choose image"
+            held it while the primary read as a pale chip). The run button is
+            solid in every state — with no file it really does enlarge the
+            bundled sample, so it is never a grey pseudo-disabled control;
+            aria-disabled marks only the working state, when the click is
+            genuinely held. */}
+        <button type="button" className="run" data-jtbd-action="file-transform:browser-upscale:tool_primary_action" aria-disabled={phase === "working"} onClick={run}>
           {phase === "working" ? t.runWorking : ready ? t.runReady : t.runNotReady}
         </button>
 
