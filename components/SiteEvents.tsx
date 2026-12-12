@@ -23,7 +23,7 @@ function watch(): void {
   // is the current change's new value, even when working and success were committed in the same tick.
   new MutationObserver((changes) => {
     const next = new Map<Element, string | null>();
-    const transitions = [];
+    const transitions: { root: Element; before: ReturnType<typeof toolState>; after: ReturnType<typeof toolState> }[] = [];
     for (const change of changes.reverse()) {
       const root = change.target as Element;
       if (!root.matches(TOOL_FRAME)) continue;
