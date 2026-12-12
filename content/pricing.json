@@ -44,11 +44,11 @@
       "items": [
         {
           "title": "Free",
-          "body": "For most single photos: the whole enlargement range runs in your browser, with a before-and-after comparison and a free download. Nothing to install, no account, no monthly count."
+          "body": "For most single photos: the whole enlargement range runs in your browser, with a before-and-after comparison on the page. Nothing to install, no account, no monthly count."
         },
         {
           "title": "Pro monthly",
-          "body": "For bigger files and better faces: the cloud lane with face enhancement and the priority queue, billed month to month. New customers start at the first-month price shown on the Pro card above."
+          "body": "For bigger files and better faces: the cloud lane with face enhancement and the priority queue, plus saving results to your device and batch upscaling — both Pro benefits — billed month to month. New customers start at the first-month price shown on the Pro card above. Cancel anytime; the refund terms sit beside the Pro card."
         },
         {
           "title": "Pro annual",
@@ -126,6 +126,26 @@
             "status": "working",
             "recordKey": "cmp-queue",
             "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "Save the result to your device",
+              "No — that is a Pro benefit",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-download",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Batch upscaling",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-batch",
+            "observedAt": "2026-12-11"
           }
         ],
         "lastCheckedAt": "2026-12-05"

@@ -93,15 +93,15 @@
           "body": "When processing finishes, slide between the original and the enlargement. Judge it at the edges, text and faces — the places enlargement shows first."
         },
         {
-          "title": "4. Download the full file",
-          "body": "Happy with it? Download the complete result — the full-size file, not a preview and not a watermarked copy."
+          "title": "4. Save the file with Pro",
+          "body": "Happy with it? Pro saves the complete result to your device — the full-size file, not a preview and not a watermarked copy. On the free lane, the comparison stays on the page."
         }
       ]
     },
     {
       "id": "when-cloud-is-better",
       "title": "When the cloud lane is the better choice",
-      "body": "Everything above runs on your device, and for a single image that is usually the right lane. The paid option on this site is a cloud upscaling channel built for the jobs a personal device can't comfortably do: larger files than your memory can hold, stronger models than a browser can carry, and faster runs than your own hardware can give you — plus batch work, when it's a whole set of images rather than one. It's the same site and the same task, just with the heavy lifting moved to dedicated machines. The plans are laid out on the pricing page."
+      "body": "Everything above runs on your device, and for a single image that is usually the right lane. The paid option on this site is a cloud upscaling channel built for the jobs a personal device can't comfortably do: larger files than your memory can hold, stronger models than a browser can carry, and faster runs than your own hardware can give you — plus the two things the free lane does not hand you: saving every result to your device, and batch work, when it's a whole set of images rather than one. It's the same site and the same task, just with the heavy lifting moved to dedicated machines. The plans are laid out on the pricing page."
     },
     {
       "id": "myths-and-limits",
