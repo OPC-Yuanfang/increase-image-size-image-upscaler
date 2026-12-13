@@ -684,7 +684,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
             <p className="pro-kicker">{t.proCardKicker}</p>
             <p className="pro-line">{t.proCardLine}</p>
             <p className="pro-cta">
-              <a className="uc-link" href="/pricing/">{t.proCardCta}</a>
+              <a className="uc-link" href="/api/pay/checkout?plan=pro">{t.proCardCta}</a>
             </p>
             <p className="pro-terms">{t.proCardTerms}</p>
           </div>
