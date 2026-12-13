@@ -28,7 +28,21 @@
     {
       "id": "cookies-set-at-checkout-by-payment-provider",
       "title": "Cookies Set At Checkout By The Payment Provider",
-      "body": "A purchase never happens on this domain. Checkout opens on the payment provider's own hosted page, where the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require, and where the provider's own privacy notice applies. Those identifiers belong to the provider and this site cannot read them. The provider's page is also the only place a card number is ever typed for a purchase here, because this site has no payment fields of its own. Because there is no cart or marketing system here at all, an unfinished checkout leaves nothing on our side to remind you about."
+      "body": "A purchase never happens on this domain. Checkout opens on the payment provider's own hosted page, where the provider's own privacy notice applies.",
+      "items": [
+        {
+          "title": "Cookies set by the provider",
+          "body": "On its hosted page the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require. Those identifiers belong to the provider, and this site cannot read them."
+        },
+        {
+          "title": "No payment fields of our own",
+          "body": "The provider's page is also the only place a card number is ever typed for a purchase here, because this site has no payment fields of its own."
+        },
+        {
+          "title": "Nothing left behind",
+          "body": "Because there is no cart or marketing system here at all, an unfinished checkout leaves nothing on our side to remind you about."
+        }
+      ]
     },
     {
       "id": "what-the-free-tier-stores-in-your-browser",
