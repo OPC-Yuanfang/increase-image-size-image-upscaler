@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Get Pro — $7 first month, then $15/month",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro",
@@ -14,7 +14,7 @@
     },
     {
       "label": "Get Pro annual — $13.25/month, billed $159 yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
       "product": "pro-annual",
