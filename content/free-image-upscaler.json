@@ -16,6 +16,117 @@
   ],
   "sections": [
     {
+      "id": "anime-upscaler-tool",
+      "title": "Anime image upscaler: the tool, first",
+      "body": "Everything this page promises you can test right now, in the browser tool on the [home page](/). It runs an open-source upscaling model built for exactly the material anime is made of: pick 2x, 4x or 8x, and the enlargement happens on your own device — your file never leaves it, and there is no upload, no account and no watermark on the result. The before-and-after renders in the same view, so you judge an anime frame while the original sits beside it. Drop a frame in and read the rest of this page while it works: each section below says what to expect from one kind of anime image."
+    },
+    {
+      "id": "anime-best-images",
+      "title": "Which anime images suit this upscaler best",
+      "body": "The upscaler was built around crisp ink lines, flat colour fields and simple gradients — the properties most anime images are made of — so those are the images that come back sharpest. The harder half is photograph-like material: detailed scenery, textures and film grain enlarge smoothly but without the crisp-line effect, which is exactly why the comparison view exists — it shows you, on your own file, where the result holds and where it merely gets bigger.",
+      "items": [
+        {
+          "title": "Cel-style frames and clean line art",
+          "body": "The strongest case. The model rebuilds the ink stroke and the flat fill beside it, so a soft screenshot can come back sharp at 2x or 4x. [Why anime frames soften, and what each style tolerates](/how-it-works/#anime-frames) is in the method guide."
+        },
+        {
+          "title": "Game art and character art",
+          "body": "Illustrations and character sheets enlarge cleanly; the places to check are small faces and dense detail, which the comparison slider puts one handle-move away."
+        },
+        {
+          "title": "Detailed scenery and photo backgrounds",
+          "body": "They gain size without falling apart, but do not expect the crisp-line effect there — judge them at the slider before you keep a result."
+        }
+      ]
+    },
+    {
+      "id": "anime-three-steps",
+      "title": "Enlarge an anime image in three steps",
+      "body": "The same flow as any image, with the choices that matter for anime frames called out. Every control below is one you will see in the live tool.",
+      "steps": [
+        {
+          "title": "Drop the frame in",
+          "body": "Drag the image onto the upload area or pick it from your device. The preview shows at once with its dimensions, and the file never leaves your device."
+        },
+        {
+          "title": "Pick 2x, 4x or 8x",
+          "body": "2x for a frame that is only slightly soft, 4x where most screenshots land, 8x for small sprites you want at poster size. The estimated output size shows beside the choice, so you can weigh the jump before you commit."
+        },
+        {
+          "title": "Compare before you keep it",
+          "body": "The before-and-after slider renders in place from your own file — nothing is watermarked and nothing saves until you decide. The checkpoints to slide across are the next section down."
+        }
+      ]
+    },
+    {
+      "id": "anime-before-after",
+      "title": "Before and after, compared in place",
+      "body": "The comparison is not a posed stock pair — the tool renders it from your file, original and enlargement shown at the same on-screen size. That part matters more for anime than for photos: at the same size you are judging line crispness rather than dimensions, and a softened lash line or a doubled outline is visible the instant the handle crosses it. Three spots carry the verdict on anime art: the iris highlight and lash line, where hair strands cross, and the even weight of the dark outline. The [full comparison checklist](#compare-checks) — faces, text and edges — is one section down."
+    },
+    {
+      "id": "anime-by-type",
+      "title": "What line art, screenshots and low-res character art each do",
+      "body": "One row per kind of anime image, so you can pick a scale with the right expectation before you start.",
+      "table": {
+        "caption": "How each anime image type enlarges",
+        "columns": ["Image type", "What the enlargement does", "Scale that suits it"],
+        "rows": [
+          { "cells": ["Clean line art", "The strongest case: edges rebuild as lines and flat fills stay flat, so 4x usually still reads hand-drawn", "2x–4x; 8x for poster size"] },
+          { "cells": ["Anime screenshots", "Compression mush around the lines is rebuilt; subtitles and small logos sharpen most at the lower scales", "2x–4x"] },
+          { "cells": ["Low-res character art and sprites", "Small sources take the largest jumps cleanly; detail the pixels never recorded cannot be recovered, so judge it at the slider", "4x–8x"] },
+          { "cells": ["Scenery and photo backgrounds", "Enlarges smoothly but without the crisp-line effect — compare before committing", "2x"] }
+        ]
+      }
+    },
+    {
+      "id": "anime-free-pro",
+      "title": "What free does — and what Pro adds",
+      "body": "The browser lane this page uses finishes a single anime image free: no account, no watermark, no monthly count, and enlarging a set just means repeating the three steps, one finished file at a time. Pro is the same site's cloud lane, built for what the browser cannot do — saving the enlarged file to your device, batching a whole set, larger inputs and a stronger model with face enhancement. The prices below are the plans as sold; the full terms are on the [pricing page](/pricing/).",
+      "table": {
+        "caption": "Free and Pro for anime work",
+        "columns": ["What changes", "Free (browser)", "Pro (cloud)"],
+        "rows": [
+          { "cells": ["Enlarging one image", "Yes — 2x to 8x, in your browser", "Yes — stronger model, face enhancement, priority queue"] },
+          { "cells": ["Saving the result to your device", "No — that is a Pro benefit", "Yes"] },
+          { "cells": ["Batch upscaling a set", "One at a time, no batch queue", "Yes"] },
+          { "cells": ["Input size", "Up to 20MB, limited by your device's memory", "Up to 100MB, up to 4000 × 4000"] },
+          { "cells": ["Monthly count", "None on your device", "120 cloud generations a month"] },
+          { "cells": ["Price", "Nothing", "$15 a month, or $159 a year (about $13.25 a month); the first month is $7 for new customers"] }
+        ]
+      }
+    },
+    {
+      "id": "anime-faq",
+      "title": "Anime upscaler questions",
+      "items": [
+        {
+          "title": "Which scale suits a 720p screenshot?",
+          "body": "2x if the frame is only slightly soft; 4x is where most screenshots land. The estimate beside the scale shows the output size before you commit, and the slider then shows whether the lines held."
+        },
+        {
+          "title": "Do the lines stay clean at 8x?",
+          "body": "8x suits small sprites and icons you want at poster size, but it cannot recover detail the pixels never recorded. For a soft frame, 2x to 4x usually reads sharper — comparing both at the slider takes seconds."
+        },
+        {
+          "title": "Is there a watermark on the result?",
+          "body": "No. Nothing the browser lane shows or makes carries a watermark. Saving the enlarged file to your device is the one step Pro adds."
+        },
+        {
+          "title": "Can I enlarge a whole set of art at once?",
+          "body": "The free tool processes one image at a time — there is no batch queue — so a set means repeating the three steps per image. Batch upscaling is one of the Pro cloud benefits."
+        },
+        {
+          "title": "Does it work on manga panels?",
+          "body": "Yes — black-and-white line art is the material the upscaler rebuilds best. With heavy screentone at very small sizes, check the slider before you settle on a scale."
+        }
+      ]
+    },
+    {
+      "id": "anime-try-now",
+      "title": "Try it now",
+      "body": "Nothing is needed but the image itself: [open the free upscaler](/), drop an anime frame in, pick a scale and slide the comparison. If the result convinces you, this page has done its job — and if a frame comes out softer than you hoped, [what to do when a result comes out blurry](/how-it-works/#common-problems) is in the method guide."
+    },
+    {
       "id": "what-free-means",
       "title": "What \"free\" actually means here",
       "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works."
@@ -36,21 +147,6 @@
         {
           "title": "3. Judge the result before anything saves",
           "body": "The before-and-after slider is right there on the page — nothing is watermarked. How to read the comparison is the next section down."
-        }
-      ]
-    },
-    {
-      "id": "anime-and-bulk",
-      "title": "Anime images and bulk upscaling",
-      "body": "Two jobs come back with this tool more than any others: enlarging anime screenshots and illustration art, and getting a whole set of images done. The three steps above cover both — here is what to expect before you start.",
-      "items": [
-        {
-          "title": "Anime stills and illustration art",
-          "body": "Anime frames, game art and line art are where Real-ESRGAN does its best work, because the model is built to rebuild the crisp edges and flat colour fields those images are made of. A soft screenshot can come back sharp at 2x or 4x — [why anime frames soften, and what each style tolerates](/how-it-works/#anime-frames) is in the guide."
-        },
-        {
-          "title": "Bulk upscaling, one finished file at a time",
-          "body": "The free tool processes one image at a time — there is no batch queue. But with no account, no watermark and no monthly count, enlarging a set just means repeating the three steps. Saving files to your device, and running larger or recurring batches, is what the Pro cloud lane on the pricing page is for."
         }
       ]
     },
@@ -114,7 +210,7 @@
     },
     {
       "question": "Does it work as an anime image upscaler?",
-      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit."
+      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit — [the anime guide above](#anime-best-images) covers what each image type does."
     }
   ]
 }
