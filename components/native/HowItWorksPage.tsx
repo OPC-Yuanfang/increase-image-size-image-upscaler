@@ -51,6 +51,14 @@ export default function HowItWorksPage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+        {content.dateModified ? (
+          <p className="updated-note">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
