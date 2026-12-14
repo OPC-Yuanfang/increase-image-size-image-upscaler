@@ -40,7 +40,7 @@
       ]
     },
     {
-      "id": "anime-three-steps",
+      "id": "how-to-upscale",
       "title": "Enlarge an anime image in three steps",
       "body": "The same flow as any image, with the choices that matter for anime frames called out. Every control below is one you will see in the live tool.",
       "steps": [
@@ -109,7 +109,7 @@
         },
         {
           "title": "Is there a watermark on the result?",
-          "body": "No. Nothing the browser lane shows or makes carries a watermark. Saving the enlarged file to your device is the one step Pro adds."
+          "body": "No. Saving the enlarged file to your device is the one step Pro adds."
         },
         {
           "title": "Can I enlarge a whole set of art at once?",
@@ -145,7 +145,7 @@
     {
       "id": "compare-checks",
       "title": "How to compare before and after: faces, text and edges",
-      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. On anime frames, the same three spots translate to the iris highlight and lash line, crossing hair strands, and the even weight of the dark outline. Run the handle across those spots — checking them is how to enlarge image without losing quality in the places people actually look.",
+      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Faces: eyes and teeth should stay defined, with at most a little smoothing in the skin. Text: small letters keep straight stems and closed counters instead of melting together. Edges: a clean diagonal or a product's outline stays a line, not a stair-step with a halo. Run the handle across those spots — checking them is how to enlarge image without losing quality in the places people actually look.",
       "items": [
         {
           "title": "Faces",

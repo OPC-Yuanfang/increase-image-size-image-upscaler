@@ -264,23 +264,34 @@ function isLiveKey(secret) {
 async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/plan") {
     const user = await userFromRequest(request, env);
-    if (!user) {
-      return json({
-        signedIn: false,
-        plans: [
-          { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
-          { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
-          { tierId: "pro-annual", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
-        ],
-      });
-    }
-    const sub = await activeSubscription(env, user.id);
+    const sub = user ? await activeSubscription(env, user.id) : null;
+    const tier = sub ? sub.tier_id : "free";
+    const used = sub ? await monthUsed(env, user.id) : 0;
     return json({
-      signedIn: true,
-      requiresBilling: true,
-      publicSalesAllowed: true,
+      signedIn: Boolean(user),
+      ...(user ? { requiresBilling: true, publicSalesAllowed: true } : {}),
+      plans: [
+        { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
+        { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
+        { tierId: "pro-annual", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
+      ],
       plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : null,
-      cloudCredits: { limit: sub ? 120 : 0, used: sub ? await monthUsed(env, user.id) : 0 },
+      // Every caller gets the limits of their own tier — the free tier's for a
+      // free or signed-out visitor — from the same numbers the Worker and the
+      // browser lane enforce (cloudGenerationsPerMonth with the 429 below;
+      // the file limits enforced by the browser lane's own guards), so the
+      // page can show allowances only from this answer, never from copy.
+      limits: {
+        tier,
+        uploadMaxMb: sub ? 100 : 20,
+        outputMaxSide: sub ? 4000 : null,
+        scales: [2, 4, 8],
+        batchUpscaling: Boolean(sub),
+        downloadResult: Boolean(sub),
+        cloudGenerationsPerMonth: sub ? 120 : 0,
+      },
+      used: { cloudGenerations: used },
+      cloudCredits: { limit: sub ? 120 : 0, used },
     });
   }
   if (url.pathname === "/api/pay/status") {
