@@ -723,6 +723,16 @@ anchors on every screen via item headings. */
 
   .data-table th:first-child {
     min-width: 0;
+    white-space: nowrap;
+  }
+
+  /* The workbench: one card with a visible edge when the two wb-cards
+     stack, so the tool does not sit loose on the page. */
+  .tool {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
   }
 }
 
