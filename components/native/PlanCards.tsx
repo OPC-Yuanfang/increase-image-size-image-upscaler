@@ -140,7 +140,7 @@ function RecoverEntry({ t }: { t: UiStrings }) {
           placeholder={t.recoverPlaceholder}
           aria-label={t.recoverPlaceholder}
         />
-        <button type="submit" className="wb-quiet">
+        <button type="submit" className="wb-quiet" data-shipsite-restore-purchase="true">
           {stage === "checking" ? t.recoverChecking : t.recoverCta}
         </button>
       </form>
