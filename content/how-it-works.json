@@ -2,6 +2,7 @@
   "title": "How Image Upscaling Works — AI vs. Simple Stretching",
   "description": "Learn how AI image upscaling works, why it beats simple stretching, and try it yourself in your browser — Real-ESRGAN runs on your device, no upload.",
   "h1": "How AI Image Upscaling Works — and Why It Beats Stretching",
+  "dateModified": "2026-12-11",
   "heroText": "AI upscaling predicts the detail a small image is missing — edges, textures, fine lines — instead of just spreading the existing pixels thinner. That is the whole difference: plain stretching blurs because it invents nothing, while a trained model reconstructs what the scene probably looked like, so the larger image stays sharp. Below you'll see exactly how that works, and you can try it yourself in the browser before you finish reading.",
   "ctas": [
     {
