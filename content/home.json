@@ -1,5 +1,6 @@
 {
   "title": "Increase Image Size / Image Upscaler — AI Image Upscaler Online Free, up to 8x",
+  "dateModified": "2026-12-12",
   "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded — compare the result on the page, and Pro saves it.",
   "h1": "AI Image Upscaler Online Free",
   "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and you compare the result before and after right here. You choose the size — and when you want to take the file away, or need a bigger file or face enhancement, the paid Pro plan saves it and handles that in the cloud.",
@@ -144,6 +145,11 @@
           }
         ]
       }
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your photos stay yours",
+      "body": "On the free path the enlargement runs inside your browser and no copy of your image reaches any server. Only the Pro cloud lane uploads a file, and the [privacy policy](/privacy/) explains exactly what happens to it."
     },
     {
       "id": "closing",

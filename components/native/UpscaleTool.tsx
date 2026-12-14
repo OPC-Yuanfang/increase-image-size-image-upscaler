@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE, warmupEngine } from "@/lib/capability-ops/upscale";
+import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE } from "@/lib/capability-ops/upscale";
 
 /** A small photo bundled with the site that the empty state's main action
  * enlarges end to end, so the tool reaches a real result without ever
@@ -389,15 +389,6 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       window.removeEventListener("pointermove", move);
     };
   }, [moveSplit]);
-
-  // Warm the engine one second after mount: the runtime and the model bytes
-  // start fetching while the visitor is still choosing, so the first job —
-  // above all the sample path — never starts on a cold load. A failure here
-  // surfaces only when a real job needs the engine (warmupEngine swallows it).
-  useEffect(() => {
-    const id = setTimeout(() => warmupEngine(), 1000);
-    return () => clearTimeout(id);
-  }, []);
 
   const ready = file !== null && phase !== "working";
   const aspect = done ? `${done.outW} / ${done.outH}` : "4 / 3";

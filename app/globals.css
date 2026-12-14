@@ -631,6 +631,13 @@ anchors on every screen via item headings. */
   border-bottom: none;
 }
 
+/* The page's own last-updated stamp (content dateModified). */
+.updated-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* ---- Skip link --------------------------------------------------------- */
 
 .skip-link {
@@ -702,13 +709,20 @@ anchors on every screen via item headings. */
     padding: 40px 16px 32px;
   }
 
+  /* Tables: see the small-screen block at the end of the file (it must come
+     after the base .size-table rules to win the cascade). */
   .data-table {
     display: block;
     overflow-x: auto;
   }
 
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+  }
+
   .data-table th:first-child {
-    min-width: 180px;
+    min-width: 0;
   }
 }
 
@@ -1040,4 +1054,24 @@ article.doc {
   max-width: 80ch;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Small screens: keep the tables inside the viewport (tighter cells, the
+   size-table's dimension cells free to wrap). This block sits at the end of
+   the file on purpose, after the base .size-table rules, so it wins the
+   cascade there — a media query adds no specificity. */
+@media (max-width: 640px) {
+  .size-table {
+    width: 100%;
+  }
+
+  .size-table th,
+  .size-table td {
+    padding: 5px 7px;
+    font-size: 12.5px;
+  }
+
+  .size-table td {
+    white-space: normal;
+  }
 }
