@@ -82,6 +82,14 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               <SectionBody sections={content.sections ?? []} single={section} />
             </section>
           ))}
+          {content.dateModified ? (
+            <p className="updated-note">
+              Last updated{" "}
+              <time dateTime={content.dateModified}>
+                {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
+              </time>
+            </p>
+          ) : null}
         </article>
       </main>
       <SiteFooter config={config} />
