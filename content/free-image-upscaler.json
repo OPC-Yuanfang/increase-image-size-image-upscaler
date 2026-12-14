@@ -132,25 +132,6 @@
       "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works."
     },
     {
-      "id": "how-to-upscale",
-      "title": "How to upscale an image in three steps",
-      "body": "The guide below mirrors the live tool exactly — every step you read is a control you will see.",
-      "items": [
-        {
-          "title": "1. Drop your file in — no account, no sign-up",
-          "body": "Drag the image onto the upload area or pick it from your device. The preview appears at once with its dimensions, and nothing is sent anywhere."
-        },
-        {
-          "title": "2. Slide from 2x to 8x",
-          "body": "2x for a gentle enlargement up to 8x for the full range. The estimated output size shows beside the choice, so you can weigh the trade before you commit."
-        },
-        {
-          "title": "3. Judge the result before anything saves",
-          "body": "The before-and-after slider is right there on the page — nothing is watermarked. How to read the comparison is the next section down."
-        }
-      ]
-    },
-    {
       "id": "before-and-after",
       "title": "Before and after, on your own image",
       "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. This page does the opposite: instead of posing example pairs, it sends you to the tool itself, which renders the before-and-after from your own file — original and enlargement shown at the same on-screen size, so you judge sharpness at the edges, text and faces on an image you chose. [How to read that comparison](#compare-checks) is the section just below; [the tool itself](/) waits on the home page.",
