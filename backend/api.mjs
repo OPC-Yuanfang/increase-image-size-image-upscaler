@@ -29,12 +29,22 @@ function hexId(bytes = 8) {
 // purchase, refund): the money steps the browser never reports itself, so the
 // conversion funnel cannot be faked from the page. Same row shape the browser
 // events use: id evt_ + 16 hex, path, occurred_at.
+// This deployment's fixed Shipsite project id, from the Worker var
+// (wrangler.toml). Never read from a request, a prop or a body: the event's
+// origin is the server that wrote it, not what the sender claims.
+function shipsiteProjectId(env) {
+  const id = env.SHIPSITE_PROJECT_ID;
+  return typeof id === "string" && id ? id.slice(0, 64) : null;
+}
+
 async function recordEvent(env, name, props, path = "") {
   if (!env.DB) return;
   const now = new Date().toISOString();
+  // The Worker's own commerce events carry evs_ (16 hex), never evt_: the
+  // measurement layer counts these four names only from evs_ rows.
   await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, probe, created_at, occurred_at) VALUES (?, ?, ?, ?, 0, ?, ?)"
-  ).bind(`evt_${hexId()}`, name, path, props ? JSON.stringify(props).slice(0, 2000) : null, now, now).run();
+    "INSERT INTO shipsite_events (id, name, path, props, probe, created_at, occurred_at, shipsite_project_id) VALUES (?, ?, ?, ?, 0, ?, ?, ?)"
+  ).bind(`evs_${hexId()}`, name, path, props ? JSON.stringify(props).slice(0, 2000) : null, now, now, shipsiteProjectId(env)).run();
 }
 
 function getCookie(request, name) {
@@ -602,8 +612,8 @@ async function handleEvents(request, env) {
     try {
       const now = new Date().toISOString();
       await env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(`evt_${hexId()}`, name, pathStr, props, sid, probe, now, now).run();
+        "INSERT INTO shipsite_events (id, name, path, props, sid, probe, created_at, occurred_at, shipsite_project_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(`evt_${hexId()}`, name, pathStr, props, sid, probe, now, now, shipsiteProjectId(env)).run();
     } catch (err) {
       // Measurement must never break the visitor's action: a failed event
       // write is logged and swallowed, the answer stays ok.
