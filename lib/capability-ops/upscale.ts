@@ -242,6 +242,8 @@ function loadOrt(): Promise<OrtNamespace> {
  * then a WebGPU session if the device offers one, else the CPU backend. The
  * session is cached for the lifetime of the page. */
 let modelPromise: Promise<ModelSession> | null = null;
+let modelBytes: ArrayBuffer | null = null;
+let cpuSessionPromise: Promise<ModelSession> | null = null;
 
 function loadModel(onProgress?: ProgressFn): Promise<ModelSession> {
   if (!modelPromise) {
@@ -252,6 +254,7 @@ function loadModel(onProgress?: ProgressFn): Promise<ModelSession> {
       const response = await fetch(MODEL_URL);
       if (!response.ok) throw new Error("model_fetch");
       const model = await response.arrayBuffer();
+      modelBytes = model;
       try {
         const session = await ort.InferenceSession.create(model, {
           executionProviders: ["webgpu"],
@@ -271,6 +274,60 @@ function loadModel(onProgress?: ProgressFn): Promise<ModelSession> {
     });
   }
   return modelPromise;
+}
+
+/** A CPU-side re-open of the session: used when a WebGPU device dies mid-run
+ * ("[Device] is lost", a failed mapAsync). The model bytes are already in
+ * memory, so this costs no second download. */
+function openCpuSession(onProgress?: ProgressFn): Promise<ModelSession> {
+  if (!cpuSessionPromise) {
+    cpuSessionPromise = (async () => {
+      if (!modelBytes) throw new Error("model_runtime");
+      const ort = await loadOrt();
+      const session = await ort.InferenceSession.create(modelBytes, {
+        executionProviders: ["wasm"],
+      });
+      onProgress?.(0.12, "wasm");
+      return { ort, session, provider: "wasm" as const };
+    })();
+    cpuSessionPromise.catch(() => {
+      cpuSessionPromise = null;
+    });
+  }
+  return cpuSessionPromise;
+}
+
+/** loadModel with one honest retry: a failed WASM init ("no available backend
+ * found", initWasm) usually clears once the runtime's cached promises are
+ * dropped, so reset them, wait a beat and try again before giving up. */
+async function loadModelResilient(onProgress?: ProgressFn): Promise<ModelSession> {
+  try {
+    return await loadModel(onProgress);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    if (!/initWasm|no available backend|wasm/i.test(reason)) throw error;
+    ortPromise = null;
+    modelPromise = null;
+    cpuSessionPromise = null;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return loadModel(onProgress);
+  }
+}
+
+function isGpuMidRunFailure(error: unknown): boolean {
+  const reason = error instanceof Error ? error.message : String(error);
+  return /webgpu|\bgpu\b|device.*lost|mapasync|gpubuffer|createbuffer/i.test(reason);
+}
+
+/** A failure a lower multiplier can still answer: real memory exhaustion,
+ * not a canvas the page simply failed to hand out. */
+function isMemoryFailure(error: unknown): boolean {
+  const reason = error instanceof Error ? error.message : String(error);
+  return (
+    reason === "memory" ||
+    error instanceof RangeError ||
+    /out of memory|allocation|abort|array buffer allocate/i.test(reason)
+  );
 }
 
 /** Warm the engine in the background (mount-time idle work): fetch the
@@ -427,13 +484,13 @@ function applyAlpha(source: HTMLCanvasElement, output: HTMLCanvasElement): void 
   outputCtx.globalCompositeOperation = "source-over";
 }
 
-function fileToBitmap(file: File): Promise<ImageBitmap> {
+function decodeToBitmap(source: Blob): Promise<ImageBitmap> {
   return new Promise((resolve, reject) => {
-    createImageBitmap(file)
+    createImageBitmap(source)
       .then(resolve)
       .catch(() => {
         // Safari's decode path: fall back through an object URL + <img>.
-        const url = URL.createObjectURL(file);
+        const url = URL.createObjectURL(source);
         const image = new Image();
         image.onload = () => {
           URL.revokeObjectURL(url);
@@ -447,6 +504,35 @@ function fileToBitmap(file: File): Promise<ImageBitmap> {
         };
         image.src = url;
       });
+  });
+}
+
+/** An iPhone photo arrives as HEIC, which neither decode path reads; its
+ * container's magic bytes say so plainly. */
+async function looksLikeHeic(file: File): Promise<boolean> {
+  try {
+    const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    if (head.length < 12) return false;
+    const tag = String.fromCharCode(...head.slice(4, 8));
+    if (tag !== "ftyp") return false;
+    const brand = String.fromCharCode(...head.slice(8, 12)).toLowerCase();
+    return /^(heic|heix|hevc|hevx|heim|heis|hevm|hevs|mif1|msf1)/.test(brand);
+  } catch {
+    return false;
+  }
+}
+
+function fileToBitmap(file: File): Promise<ImageBitmap> {
+  return decodeToBitmap(file).catch(async (error) => {
+    if (await looksLikeHeic(file)) {
+      // Decode HEIC through heic2any, loaded on demand so the main bundle
+      // never carries the encoder.
+      const { default: heic2any } = await import("heic2any");
+      const converted = await heic2any({ blob: file, toType: "image/png" });
+      const png = Array.isArray(converted) ? converted[0] : converted;
+      return decodeToBitmap(png);
+    }
+    throw error;
   });
 }
 
@@ -478,19 +564,29 @@ export async function run(
     const bitmap = await fileToBitmap(image);
     const inWidth = bitmap.width;
     const inHeight = bitmap.height;
+    let chosen = scale;
+    let note: string | null = null;
     if (!outputFits(scale, inWidth, inHeight)) {
-      bitmap.close();
-      return {
-        status: "error",
-        message: `A ${scale}× enlargement would be ${inWidth * scale} × ${
-          inHeight * scale
-        } px, past what this device can honestly hold.`,
-        detail: "memory",
-        diagnostics: [
-          { label: "Input", value: `${inWidth} × ${inHeight} px` },
-          { label: "Output", value: `${inWidth * scale} × ${inHeight * scale} px` },
-        ],
-      };
+      // The honest refusal is the last resort, not the first answer
+      // (conversion step 2: a run that ends with no result earns nothing):
+      // deliver the largest multiplier the device can hold, and say so.
+      const best = bestScale(inWidth, inHeight);
+      if (best < 2) {
+        bitmap.close();
+        return {
+          status: "error",
+          message: `A ${scale}× enlargement would be ${inWidth * scale} × ${
+            inHeight * scale
+          } px, past what this device can honestly hold.`,
+          detail: "memory",
+          diagnostics: [
+            { label: "Input", value: `${inWidth} × ${inHeight} px` },
+            { label: "Output", value: `${inWidth * scale} × ${inHeight * scale} px` },
+          ],
+        };
+      }
+      chosen = best;
+      note = `Enlarged at ${best}× instead of ${scale}× — this device cannot hold the ${inWidth * scale} × ${inHeight * scale} px result.`;
     }
     const source = document.createElement("canvas");
     source.width = inWidth;
@@ -503,41 +599,79 @@ export async function run(
     sourceCtx.drawImage(bitmap, 0, 0);
     const hasAlpha = sourceHasAlpha(sourceCtx, inWidth, inHeight);
     bitmap.close();
-    const model = await loadModel(onProgress);
-    const output = document.createElement("canvas");
-    output.width = inWidth * scale;
-    output.height = inHeight * scale;
-    if (scale === 16) {
-      const mid = document.createElement("canvas");
-      mid.width = inWidth * MODEL_SCALE;
-      mid.height = inHeight * MODEL_SCALE;
-      await runTiledPass(model, source, mid, MODEL_SCALE, (fraction) =>
-        onProgress?.(0.12 + fraction * 0.38, "upscaling"),
-      );
-      await runTiledPass(model, mid, output, MODEL_SCALE, (fraction) =>
-        onProgress?.(0.5 + fraction * 0.38, "upscaling"),
-      );
-    } else if (scale === 8) {
-      const mid = document.createElement("canvas");
-      mid.width = inWidth * MODEL_SCALE;
-      mid.height = inHeight * MODEL_SCALE;
-      await runTiledPass(model, source, mid, MODEL_SCALE, (fraction) =>
-        onProgress?.(0.12 + fraction * 0.76, "upscaling"),
-      );
-      const outputCtx = output.getContext("2d");
-      if (!outputCtx) throw new Error("canvas_unavailable");
-      outputCtx.imageSmoothingEnabled = true;
-      outputCtx.imageSmoothingQuality = "high";
-      outputCtx.drawImage(mid, 0, 0, output.width, output.height);
-      onProgress?.(0.9, "upscaling");
-    } else {
-      await runTiledPass(
-        model,
-        source,
-        output,
-        scale === 2 ? 2 : MODEL_SCALE,
-        (fraction) => onProgress?.(0.12 + fraction * 0.76, "upscaling"),
-      );
+    let model = await loadModelResilient(onProgress);
+    let noteOut = note;
+    const attemptOnce = async (
+      attemptModel: ModelSession,
+      attemptScale: number,
+    ): Promise<HTMLCanvasElement> => {
+      const output = document.createElement("canvas");
+      output.width = inWidth * attemptScale;
+      output.height = inHeight * attemptScale;
+      if (attemptScale === 16) {
+        const mid = document.createElement("canvas");
+        mid.width = inWidth * MODEL_SCALE;
+        mid.height = inHeight * MODEL_SCALE;
+        await runTiledPass(attemptModel, source, mid, MODEL_SCALE, (fraction) =>
+          onProgress?.(0.12 + fraction * 0.38, "upscaling"),
+        );
+        await runTiledPass(attemptModel, mid, output, MODEL_SCALE, (fraction) =>
+          onProgress?.(0.5 + fraction * 0.38, "upscaling"),
+        );
+      } else if (attemptScale === 8) {
+        const mid = document.createElement("canvas");
+        mid.width = inWidth * MODEL_SCALE;
+        mid.height = inHeight * MODEL_SCALE;
+        await runTiledPass(attemptModel, source, mid, MODEL_SCALE, (fraction) =>
+          onProgress?.(0.12 + fraction * 0.76, "upscaling"),
+        );
+        const smoothCtx = output.getContext("2d");
+        if (!smoothCtx) throw new Error("canvas_unavailable");
+        smoothCtx.imageSmoothingEnabled = true;
+        smoothCtx.imageSmoothingQuality = "high";
+        smoothCtx.drawImage(mid, 0, 0, output.width, output.height);
+        onProgress?.(0.9, "upscaling");
+      } else {
+        await runTiledPass(
+          attemptModel,
+          source,
+          output,
+          attemptScale === 2 ? 2 : MODEL_SCALE,
+          (fraction) => onProgress?.(0.12 + fraction * 0.76, "upscaling"),
+        );
+      }
+      return output;
+    };
+
+    let output: HTMLCanvasElement | null = null;
+    let lastError: unknown = null;
+    for (let attemptsLeft = 2; attemptsLeft > 0 && output === null; attemptsLeft -= 1) {
+      try {
+        if (lastError && model.provider === "webgpu" && isGpuMidRunFailure(lastError)) {
+          // A WebGPU device that died mid-run gets one retry on the CPU
+          // session, built from the model bytes already in memory.
+          model = await openCpuSession(onProgress);
+        }
+        output = await attemptOnce(model, chosen);
+      } catch (error) {
+        lastError = error;
+        if (isMemoryFailure(error)) {
+          // Out of memory mid-run: step down to the largest multiplier the
+          // device can hold instead of ending with no result.
+          const best = bestScale(inWidth, inHeight);
+          if (best >= 2 && best < chosen) {
+            chosen = best;
+            noteOut = `This device ran short of memory, so the enlargement was delivered at ${best}× instead of ${scale}×.`;
+          } else {
+            break;
+          }
+        } else if (!(model.provider === "webgpu" && isGpuMidRunFailure(error))) {
+          break;
+        }
+      }
+    }
+    if (output === null) {
+      throw lastError instanceof Error ? lastError : new Error("model_runtime");
     }
     if (hasAlpha) applyAlpha(source, output);
     onProgress?.(0.92, "encoding");
@@ -551,6 +685,10 @@ export async function run(
     return {
       status: "success",
       message: "Enlarged.",
+      // When the job delivered a smaller multiplier than the one asked for
+      // (memory ceiling), the reason travels with the result and the tool
+      // shows it beside the output.
+      ...(noteOut ? { note: noteOut } : {}),
       diagnostics: [
         { label: "Input", value: `${inWidth} × ${inHeight} px` },
         { label: "Output", value: `${output.width} × ${output.height} px` },
@@ -558,7 +696,7 @@ export async function run(
       ],
       file: {
         url: URL.createObjectURL(blob),
-        name: image.name.replace(/\.[^.]+$/, "") + `-${scale}x.png`,
+        name: image.name.replace(/\.[^.]+$/, "") + `-${chosen}x.png`,
         bytes: blob.size,
         mimeType: "image/png",
       },
@@ -595,7 +733,9 @@ export async function run(
     return {
       status: "error",
       message: "The enlargement failed before a result existed. Nothing was changed — try again.",
-      detail: reason,
+      // The raw runtime string can run to hundreds of characters; the event
+      // row and the tool only need the class of failure.
+      detail: reason.length > 24 ? "runtime" : reason,
     };
   }
 }

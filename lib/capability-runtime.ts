@@ -65,6 +65,7 @@ export type CapabilityResult = {
   message?: string;
   detail?: string;
   diagnostics?: { label: string; value: string }[];
+  note?: string;
   file?: { url: string; name: string; bytes: number; mimeType: string };
   text?: string;
   value?: { label: string; value: string; status?: string };
