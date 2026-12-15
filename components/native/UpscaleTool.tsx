@@ -18,7 +18,7 @@ const MAX_BYTES = 20 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 
 type Phase = "idle" | "working" | "success" | "error";
-type Done = { url: string; name: string; bytes: number; inW: number; inH: number; outW: number; outH: number };
+type Done = { url: string; name: string; bytes: number; inW: number; inH: number; outW: number; outH: number; note?: string };
 
 /** The op reports dimensions in its diagnostics' display values
  *  ("3264 × 2448 px · 2.1 MB", "26112 × 19584 px · 8× · PNG"); read the
@@ -279,6 +279,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           url: result.file.url,
           name: result.file.name,
           bytes: result.file.bytes,
+          ...(result.note ? { note: result.note } : {}),
           ...dimsFromDiagnostics(result.diagnostics),
         };
         setDone(item);
@@ -291,7 +292,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           paidUseFired.current = true;
           track("first_paid_use", { scale: jobScale });
         }
-        track("result", { scale: jobScale });
+        track("result", { scale: jobScale, reduced: Boolean(result.note) });
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale: jobScale }));
@@ -368,6 +369,20 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       }
       setQueue([]);
     })();
+  }
+
+  // The error state's own Try again (conversion step 2): rerun the same job
+  // at the same scale from right where the error was shown, tracked as a
+  // retry press so the funnel can see errors coming back to results.
+  function retryJob() {
+    if (phase === "working") return;
+    pressCount.current += 1;
+    track("use", { press: pressCount.current, scale, retry: true });
+    if (!file) {
+      void runSample();
+      return;
+    }
+    void runJob(file, scale);
   }
 
   // Draggable before/after divider (pointer + keyboard).
@@ -462,6 +477,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 size: fileSize(done.bytes),
               })}
             </p>
+            {done?.note ? (
+              <p className="wb-notice" role="status">
+                {done.note}
+              </p>
+            ) : null}
             <div className="wb-actions">
               {pro ? (
                 <a
@@ -589,9 +609,12 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       </div>
       <div className="wb-card wb-panel">
         {phase === "error" && error ? (
-          <p className="wb-notice" role="alert">
-            {error}
-          </p>
+          <div className="wb-notice" role="alert">
+            <p>{error}</p>
+            <button type="button" className="wb-retry" onClick={retryJob}>
+              {t.errRetry}
+            </button>
+          </div>
         ) : null}
 
         {/* The multiplier is a native radio group styled as the tool's chips
