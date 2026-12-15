@@ -38,6 +38,19 @@ export default function HowItWorksPage({ content, config }: NativeRouteProps) {
             <SectionBody {...sectionsProps} single={section} />
           </section>
         ))}
+        <section className="section" aria-labelledby="h-related-guide">
+          <h2 id="h-related-guide">Related guide</h2>
+          <p>
+            To put the method to work on your own files — choosing the right
+            factor, checking what you actually gain and saving the result — the{" "}
+            <a href="/increase-image-resolution/">
+              how to increase image resolution
+            </a>{" "}
+            guide takes you through each step, and the{" "}
+            <a href="/free-image-upscaler/">free image upscaler</a> is the tool
+            itself.
+          </p>
+        </section>
         {content.faq?.length ? (
           <section className="section" aria-labelledby="h-faq">
             <h2 id="h-faq">Questions about how upscaling works</h2>

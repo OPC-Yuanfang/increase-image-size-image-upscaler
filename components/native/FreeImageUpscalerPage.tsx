@@ -44,7 +44,13 @@ export default function FreeImageUpscalerPage({ content, config }: NativeRoutePr
           <p>
             For the method behind these steps — what the AI actually changes when it
             enlarges a picture, and why it beats plain stretching — read{" "}
-            <a href="/how-it-works/">how image upscaling works</a>.
+            <a href="/how-it-works/">how image upscaling works</a>. For the
+            wider how-to — picking files, choosing a factor and what resolution
+            you can honestly gain — the{" "}
+            <a href="/increase-image-resolution/">
+              how to increase image resolution
+            </a>{" "}
+            guide walks through it step by step.
           </p>
         </section>
         {content.faq?.length ? (

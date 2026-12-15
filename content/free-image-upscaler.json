@@ -170,7 +170,7 @@
     {
       "id": "keep-going",
       "title": "Where to go next",
-      "body": "That is the whole free flow — a file, a scale, a comparison — and the tool waits at the top of this page. For the method behind the result rather than just the steps, [how image upscaling works](/how-it-works/) explains it one layer at a time: [the three routes to a larger image](/how-it-works/#three-routes), [why anime frames soften and what each style tolerates](/how-it-works/#anime-frames), [what to do when a result comes out blurry](/how-it-works/#common-problems), and [the real limits of upscaling](/how-it-works/#myths-and-limits)."
+      "body": "That is the whole free flow — a file, a scale, a comparison — and the tool waits at the top of this page. For the method behind the result rather than just the steps, [how image upscaling works](/how-it-works/) explains it one layer at a time: [the three routes to a larger image](/how-it-works/#three-routes), [why anime frames soften and what each style tolerates](/how-it-works/#anime-frames), [what to do when a result comes out blurry](/how-it-works/#common-problems), and [the real limits of upscaling](/how-it-works/#myths-and-limits). And if your question is the practical how-to — the steps that take an image from small to sharp — [how to increase image resolution](/increase-image-resolution/) walks through it right in your browser, with a real worked example."
     }
   ],
   "faq": [

@@ -41,6 +41,7 @@ const FOOTER_COLUMNS: FooterGroup[] = [
     title: "Free & Open Access",
     links: [
       { label: "Free image upscaler", href: "/free-image-upscaler/" },
+      { label: "Increase image resolution", href: "/increase-image-resolution/" },
       { label: "Pricing", href: "/pricing/" },
       { label: "Contact", href: "/contact/" },
     ],

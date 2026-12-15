@@ -638,6 +638,50 @@ anchors on every screen via item headings. */
   color: var(--muted);
 }
 
+/* ---- Worked-example figure (before/after demo pair) -------------------- */
+
+.demo-pair-figure {
+  margin: 24px 0 0;
+  max-width: 48rem;
+}
+
+.demo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.demo-pair figure {
+  margin: 0;
+}
+
+.demo-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.demo-pair figcaption {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.demo-pair-figure > figcaption {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .demo-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---- Skip link --------------------------------------------------------- */
 
 .skip-link {

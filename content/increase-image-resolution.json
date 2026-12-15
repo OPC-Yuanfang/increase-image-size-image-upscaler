@@ -1,0 +1,96 @@
+{
+  "title": "How to Increase Image Resolution (No Uploads)",
+  "description": "Increase image resolution in your browser — no install, no upload. Pixels explained, three methods compared, and a real 2x example from our free tool.",
+  "h1": "How to Increase Image Resolution — Right in Your Browser",
+  "heroText": "The fastest way to make an image higher resolution today is to run a browser-based upscaler on it — no software to install, no file sent to an unknown server. Our tool does exactly that: it runs on your own device, offers 2x, 4x and 8x, and shows you the before and after side by side before you keep anything. This page explains what resolution actually is, compares your three options, and walks through a real 2x enlargement made by the tool.",
+  "ctas": [
+    {
+      "label": "Increase the resolution now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the free tier in detail",
+      "href": "/free-image-upscaler/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "increase-resolution-now",
+      "title": "Increase the resolution right now",
+      "body": "Open the [upscaler on the home page](/), drop your image in, pick a scale and watch the enlargement happen — the whole thing runs on your device, so your file never leaves it and there is no account, no queue and no upload. If you want the short version of how the free tier works before you start, the [free upscaler page](/free-image-upscaler/) covers it. The rest of this page is for the reader who wants to understand what they are doing first: what resolution means, which of the three routes to a higher-resolution image suits your file, and an honest worked example."
+    },
+    {
+      "id": "what-resolution-means",
+      "title": "What \"resolution\" actually means",
+      "body": "An image's resolution is its count of pixels — the width and height in picture elements, like 800 × 600. Inches and centimetres only appear when a pixel count meets a print size; on a screen, resolution is just how many pixels the file has to work with. Increasing resolution means adding pixels, and that raises the only question that matters: where do the new pixels come from? Simple stretching copies existing ones and produces blur. An upscaling model invents new pixels that fit the surrounding detail, which is why a 2x enlargement can look sharper than the same image stretched. Neither method recovers detail the original pixels never recorded — a 100-pixel-wide face cannot gain a new eyelash at any scale — so the honest goal is an enlargement that reads clean and sharp, not one that conjures information out of nothing. How our model differs from plain stretching is laid out in the [method guide](/how-it-works/)."
+    },
+    {
+      "id": "three-ways",
+      "title": "Three ways to increase a photo's resolution",
+      "body": "There are only three realistic routes from a low-resolution file to a higher-resolution one, and each has a plain trade-off.",
+      "items": [
+        {
+          "title": "Re-shoot or re-export the source",
+          "body": "The gold standard, when it exists. Going back to the original photo, screenshot or export and saving it at a higher setting produces real detail, not invented detail. The trade-off: it only works if the source still exists, and it does nothing for the compressed social image or the old scan you already have."
+        },
+        {
+          "title": "Install a desktop upscaler",
+          "body": "Desktop apps can be powerful, and they keep files local too. The trade-offs: you install software, learn an interface for a one-off job, and — as the section further down explains — large files can push an installed app past what your machine's GPU and memory can handle."
+        },
+        {
+          "title": "Use a browser tool",
+          "body": "Nothing to install and nothing to upload when the tool runs on-device. The trade-off: your device's memory sets the ceiling on file size, and the free browser lane finishes the job with a friendly wait rather than promising speed — that patience is exactly what the paid cloud lane sells when you need a larger or faster run."
+        }
+      ]
+    },
+    {
+      "id": "try-it-now",
+      "title": "Try it while you read",
+      "body": "The tool is on the [home page](/) and it works in three moves: drop the image in, pick a scale from 2x to 8x, and compare. It runs entirely in your browser, so nothing is uploaded — the enlargement happens on your own device, and the before-and-after slider renders right there from your file so you can judge the result before deciding to keep it. For larger files than your device's memory can comfortably handle, the site offers a cloud saving lane; that is what the tool itself offers, and its terms live on the [free upscaler page](/free-image-upscaler/) rather than here. Drop your image in now and keep reading — the rest of this page takes a few minutes, about the same as the run."
+    },
+    {
+      "id": "two-x-example",
+      "title": "A worked example: one small photo at 2x",
+      "body": "The before-and-after below is a real run produced by the live tool on the current build — not a posed or synthetic pair. The source is a small photo, enlarged at 2x, and the pair is shown at the same on-screen size so you are judging sharpness rather than dimensions.",
+      "items": [
+        {
+          "title": "Before",
+          "body": "The original as it came: a soft small image where fine edges blur into their surroundings at viewing size."
+        },
+        {
+          "title": "After, at 2x",
+          "body": "The model's output at double the pixel count, compared at the same display size. Edges hold their shape, and the places to check are the ones worth checking on any enlargement: fine text, faces, and straight lines, where doubling artifacts would show first."
+        }
+      ]
+    },
+    {
+      "id": "desktop-limits",
+      "title": "Why installed upscalers choke on big files",
+      "body": "The honest contrast case for desktop software is hardware. A desktop upscaler runs its model on your machine's GPU and holds the working image in its memory, and both are finite: a large input multiplied several times over can exceed what the graphics card or RAM can carry, and the app stalls or refuses the file. This is general arithmetic, not a knock on any particular app — the same constraint is why our browser lane's file ceiling is your device's memory too. The difference is what happens at the limit: in a browser tool you hit the wall in seconds with nothing installed and nothing wasted, and the cloud lane exists for exactly those files. If you regularly enlarge very large sources, that is the honest reason to look past a desktop install — not speed, and not quality."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about increasing image resolution",
+      "body": "",
+      "items": [
+        {
+          "title": "Is resolution the same as image size and quality?",
+          "body": "No. Resolution is the pixel count (width × height). File size is how many bytes the file occupies, which also depends on format and compression. Quality is how clean the image looks at its size — a high-resolution image can look bad if it is blurry, and a small one can look crisp. Upscaling changes resolution; whether quality improves is what the comparison slider lets you judge on your own file."
+        },
+        {
+          "title": "How far can I upscale an image?",
+          "body": "The tool offers up to 8x. How far is useful is a different question: small sources take large jumps cleanly, but no method recovers detail the original pixels never recorded, so the practical ceiling is where the result stops looking sharp — which the slider shows you in seconds, before you commit to a download."
+        },
+        {
+          "title": "Does this work on a phone?",
+          "body": "Yes — the tool runs in the mobile browser, since everything happens on your device rather than on a server queue. The ceiling on file size is your phone's memory, so very large inputs may do better on a desktop browser or in the cloud lane."
+        },
+        {
+          "title": "Is anything uploaded?",
+          "body": "No. The browser lane runs entirely on your own device — the file never leaves it. The only exception is the optional cloud saving lane for larger files, which is a separate, explicit choice the tool offers."
+        }
+      ]
+    }
+  ]
+}
