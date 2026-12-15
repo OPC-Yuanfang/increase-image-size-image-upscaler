@@ -16,9 +16,6 @@ function json(body, status = 200, extraHeaders = {}) {
   });
 }
 
-// A Worker-recorded funnel event (checkout_started, checkout_completed,
-// purchase, refund): the money steps the browser never reports itself, so the
-// conversion funnel cannot be faked from the page.
 function hexId(bytes = 8) {
   return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -26,9 +23,9 @@ function hexId(bytes = 8) {
 }
 
 // A Worker-recorded funnel event (checkout_started, checkout_completed,
-// purchase, refund): the money steps the browser never reports itself, so the
-// conversion funnel cannot be faked from the page. Same row shape the browser
-// events use: id evt_ + 16 hex, path, occurred_at.
+// purchase, refund, sign_in): the money and account steps the browser never
+// reports itself, so the conversion funnel cannot be faked from the page.
+// Same row shape the browser events use: id evt_ + 16 hex, path, occurred_at.
 async function recordEvent(env, name, props, path = "") {
   if (!env.DB) return;
   const now = new Date().toISOString();
@@ -186,6 +183,9 @@ async function handleAuth(request, env, url) {
       .run();
     const returnCookie = getCookie(request, "greturn") || "";
     const returnTo = returnCookie.startsWith("/") && !returnCookie.startsWith("//") ? returnCookie : "/pricing/";
+    // The visit's sign-in moment, recorded by the Worker itself (no email,
+    // no Google id: an anonymous count like every page event).
+    await recordEvent(env, "sign_in", { provider: "google" }, returnTo);
     const headers = new Headers({ Location: `${url.origin}${returnTo}` });
     headers.append("Set-Cookie", `${SESSION_COOKIE}=${sid}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
     headers.append("Set-Cookie", "gstate=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
