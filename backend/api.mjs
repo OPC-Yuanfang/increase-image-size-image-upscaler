@@ -336,20 +336,34 @@ async function handlePay(request, env, url) {
     // to their account (a guest purchase is recovered by its email).
     const user = await userFromRequest(request, env);
     const client = new PancakeClient({ merchantId: merchant, privateKey, storeId: env.WAFFO_STORE_ID });
-    const session = await client.checkout.anonymous.create({
-      productId,
-      currency: "USD",
-      successUrl: `${url.origin}/api/pay/return`,
-      metadata: {
-        shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-        shipsite_tier_id: tier,
-        shipsite_plan: tier,
-        ...(user ? { userId: user.id, userEmail: user.email } : {}),
-      },
-      // The first-month offer is a coupon for one billing period (Once), shown
-      // locked on the hosted page; the annual tier carries no intro offer.
-      ...(tier === "pro" && env.WAFFO_INTRO_COUPON ? { couponId: env.WAFFO_INTRO_COUPON } : {}),
-    });
+    let session;
+    try {
+      session = await client.checkout.anonymous.create({
+        productId,
+        currency: "USD",
+        successUrl: `${url.origin}/api/pay/return`,
+        metadata: {
+          shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+          shipsite_tier_id: tier,
+          shipsite_plan: tier,
+          ...(user ? { userId: user.id, userEmail: user.email } : {}),
+        },
+        // The first-month offer is a coupon for one billing period (Once), shown
+        // locked on the hosted page; the annual tier carries no intro offer.
+        ...(tier === "pro" && env.WAFFO_INTRO_COUPON ? { couponId: env.WAFFO_INTRO_COUPON } : {}),
+      });
+    } catch (err) {
+      // The provider refused the session (store not enabled for live payments,
+      // coupon refused, bad request). The visitor gets the pricing page with
+      // its plain notice — never a 500 or any provider detail. Only the error
+      // code is logged server-side: no keys, no request bodies.
+      console.error(
+        "checkout_session_refused",
+        (err && (err.code || err.name)) || "unknown",
+        (err && typeof err.status === "number" && err.status) || ""
+      );
+      return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+    }
     // The funnel's "opened the payment page" step, recorded by the Worker the
     // moment the hosted checkout session exists.
     await recordEvent(env, "checkout_started", { tier, plan: tier }, url.pathname);
@@ -446,6 +460,17 @@ async function handlePay(request, env, url) {
       // order metadata the checkout set (this site's tier ids per contract).
       const meta = data.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : {};
       const tierId = String(meta.shipsite_tier_id ?? meta.shipsite_plan ?? meta.tierId ?? meta.tier_id ?? "");
+      // Only this site's own orders are granted: an event whose checkout
+      // metadata names another project, or a tier this store does not sell,
+      // is acknowledged but never written — a signed event is still only
+      // trusted for the project that created the session.
+      const eventProject = String(meta.shipsite_project_id ?? "");
+      if (eventProject && env.SHIPSITE_PROJECT_ID && eventProject !== env.SHIPSITE_PROJECT_ID) {
+        return json({ received: true, event: type, granted: false, reason: "project_mismatch" });
+      }
+      if (tierId !== "pro" && tierId !== "pro-annual") {
+        return json({ received: true, event: type, granted: false, reason: "unknown_tier" });
+      }
       let userId = meta.userId || meta.user_id || "";
       const email = String(meta.userEmail || meta.user_email || data.buyerEmail || data.email || "")
         .trim()
