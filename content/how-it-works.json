@@ -1,9 +1,9 @@
 {
   "title": "How Image Upscaling Works — AI vs. Simple Stretching",
-  "description": "Learn how AI image upscaling works, why it beats simple stretching, and try it yourself in your browser — Real-ESRGAN runs on your device, no upload.",
+  "description": "How AI image upscaling works: what interpolation can and cannot do, how a trained model reconstructs missing detail, and the real limits of the method — with a browser tool to try it on your own file, no upload.",
   "h1": "How AI Image Upscaling Works — and Why It Beats Stretching",
-  "dateModified": "2026-12-11",
-  "heroText": "AI upscaling predicts the detail a small image is missing — edges, textures, fine lines — instead of just spreading the existing pixels thinner. That is the whole difference: plain stretching blurs because it invents nothing, while a trained model reconstructs what the scene probably looked like, so the larger image stays sharp. Below you'll see exactly how that works, and you can try it yourself in the browser before you finish reading.",
+  "dateModified": "2026-12-15",
+  "heroText": "how image upscaling works, in one sentence: AI upscaling predicts the detail a small image is missing — edges, textures, fine lines — instead of just spreading the existing pixels thinner. That is the whole difference: plain stretching blurs because it invents nothing, while a trained model reconstructs what the scene probably looked like, so the larger image stays sharp. Below you'll see exactly how that works, and you can try it yourself in the browser before you finish reading.",
   "ctas": [
     {
       "label": "Try the upscaler now",
@@ -19,134 +19,200 @@
     {
       "id": "stretching-vs-ai",
       "title": "Stretching vs. AI upscaling: what actually happens to your pixels",
-      "body": "When you drag the corner of an image in any editor, the software interpolates. It looks at the pixels it has, averages them, and fills the new space with in-between colours. That smoothing is why stretched images go soft: text fringes, edges smear, faces blur — the file gets bigger but carries no new information. AI upscaling does something categorically different. A model trained on millions of image pairs has learned what edges, skin, hair, text and fabric look like at high resolution, and it rebuilds those structures rather than averaging them away. The enlarged image is an interpretation, not a stretch — which is why it can look sharp where stretching never can.",
+      "body": "Put the same file through both methods and the difference is easy to see once you know how image upscaling works at the pixel level.",
+      "table": {
+        "caption": "The same enlargement, two methods",
+        "columns": ["", "Interpolation (classic resize)", "Trained model (AI upscaling)"],
+        "rows": [
+          { "cells": ["What fills each new pixel", "An average of the neighbouring pixels", "A prediction of what the scene likely contains"] },
+          { "cells": ["Information in the file", "Unchanged — spread thinner", "Added — new detail is written"] },
+          { "cells": ["Typical result at 4x", "Soft, blurred edges", "Edges that stay sharp and continue plausibly"] },
+          { "cells": ["Where it runs", "Any editor, instantly", "A neural network — here, in your browser"] }
+        ]
+      },
       "items": [
         {
           "title": "What interpolation does",
-          "body": "It estimates every new pixel as an average of its neighbours. The math is fast and predictable, and for small enlargements it looks acceptable — but at larger scales the averaged pixels merge into blur, because averaging can only ever lose detail, never add it."
+          "body": "Interpolation treats enlargement as a geometry problem. Every new pixel is computed from its neighbours — nearest-neighbour copies the closest one, bilinear and bicubic average several — so the grid grows while the information in it does not. That is why a classic resize tool returns something soft at 4x: the algorithm can reposition existing pixels, but the gaps between them get nothing but averages."
         },
         {
           "title": "What a trained model does",
-          "body": "It predicts the detail that should sit between the existing pixels: a crisp edge where interpolation gives a gradient, a clean line where it gives a smear. Two upscaled images can have identical dimensions and look completely different — the difference is what the model rebuilt."
+          "body": "A super-resolution network approaches the same grid as a recognition problem. In training it saw millions of image pairs — a small version and the true, detailed original — and learned what tends to occupy the gaps: a roofline continues parallel two pixels over, a strand of hair runs to the end of its arc, the stroke of a letter keeps a constant width. At run time it applies those learned regularities to your file, writing new pixels that are consistent with the scene rather than merely adjacent to it."
         }
       ]
     },
     {
       "id": "how-the-model-rebuilds",
       "title": "How the model rebuilds detail",
-      "body": "This technique is called AI image super resolution, and the plain-language version is simple. The model was trained on pairs: the same picture once at high resolution, once artificially shrunk. From enough pairs it learns the mapping between them — what a low-resolution edge, eyelash or brick texture corresponds to in high resolution. When you give it your image, it runs that mapping in reverse and predicts the missing detail, layer by layer, until the full-size image is assembled. This site runs Real-ESRGAN, an open model that is particularly good at the structures enlargement usually breaks: hard edges, flat colour fields and fine repeating textures.",
+      "body": "This site runs [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), an open-source super-resolution network, as the model behind the browser tool. Here is what happens between dropping a file in and the larger version appearing.",
       "items": [
         {
           "title": "Trained, not programmed",
-          "body": "Nobody wrote rules for how skin or text should look. The network developed its own sense of high-resolution structure from the training pairs, which is why it handles unfamiliar photos as confidently as the material it was trained on."
+          "body": "Nobody wrote rules for where a cat's whisker goes. The network's behaviour is the residue of training: it repeatedly guessed the missing detail of downscaled training images, compared each guess against the true original and adjusted its internal weights — tens of thousands of rounds of it — until the guesses became reliable. What it carries is a statistical prior for how edges, textures and small structures continue through space."
         },
         {
           "title": "Prediction, not recovery",
-          "body": "The model predicts plausible detail — it does not reach back into the original scene. That is a strength for edges and textures, and a limit you should know about: what was never captured cannot be conjured back. We cover that honestly further down."
+          "body": "The output is a reconstruction, not an excavation. For structures the original never recorded — a face a few pixels wide, a sign too small to read — the model produces its best-trained guess, which is why a very weak source can come back with plausible-but-wrong micro-detail. The stronger the input, the fewer guesses the model has to make and the more trustworthy the result."
+        },
+        {
+          "title": "One pass per doubling",
+          "body": "The network itself works at a fixed enlargement ratio; the scale you choose decides how it is applied. A 2x job is a single forward pass over the image, and larger factors chain passes with a resampling step between them — which is also why an 8x job costs far more than twice the time and memory of a 4x one."
         }
       ]
     },
     {
       "id": "runs-in-your-browser",
       "title": "Why this can run in your browser",
-      "body": "The same Real-ESRGAN model is packaged for the web and executed through ONNX with WebGPU, so the computation happens on your own device — your image never leaves your machine, and there is no server doing the work. Most explainers about AI upscaling assume a cloud upload, because that is how most services are built. This one doesn't have to assume anything: the page you're reading is the tool, so every claim here is verifiable the moment you try it. And unlike Upscayl, the well-known desktop app, there is nothing to install and no GPU requirement — a modern browser is the whole setup.",
+      "body": "A neural network inside a browser tab sounds unlikely, so this section is about the machinery rather than the marketing.",
       "items": [
         {
-          "title": "The trade you're making",
-          "body": "Running on your device means the free tier makes no promises about speed: the model uses your processor, so a large image or a high factor means a friendly wait with visible progress. What you get in exchange is privacy, no queue, and no limits set by anyone else."
+          "title": "The model travels, the image does not",
+          "body": "The network reaches you as a compact file of trained weights, a few megabytes, downloaded once per session. Your image stays where it already is: every forward pass executes on your machine, inside your browser's own process. There is no stage of the flow in which the picture is transmitted anywhere."
+        },
+        {
+          "title": "GPU first, CPU as the fallback",
+          "body": "Execution prefers WebGPU, the browser API that hands the mathematics to your graphics card; where WebGPU is unavailable, the same model falls back to the CPU path — slower, but identical in output. Either way the network runs on standard web runtimes (onnxruntime-web), so nothing installs and no extension is involved."
+        },
+        {
+          "title": "Tiled, with visible progress",
+          "body": "Large images are processed window by window rather than as one enormous tensor. That keeps memory bounded while the job runs, and it is what lets the tool show which stage and which slice is already done. Your device's memory, not a server quota, is what sets the practical ceiling on input size."
         }
       ]
     },
     {
-      "id": "which-factor",
-      "title": "2x, 4x or 8x: which factor fits which job",
-      "body": "The factor is how many times wider and taller the output becomes — and each factor has a job it suits. Pick the smallest one that does the task: the less enlargement you ask for, the faster the run and the less interpretation the model makes.",
+      "id": "what-a-factor-changes",
+      "title": "What the 2x–8x factor actually changes",
+      "body": "The scale is not a quality dial. It is a request for output dimensions, and it changes the arithmetic of the job more than the character of the result.",
       "items": [
         {
-          "title": "2x — text, screenshots and interface captures",
-          "body": "Doubled size is usually all a screenshot needs to become legible again, and it stays close to what the source actually shows. Reach for 2x when the goal is sharpness, not sheer dimensions."
+          "title": "The numbers multiply on each side",
+          "body": "A 1600 × 900 image at 4x comes back 6400 × 3600: the factor applies to width and height, so the pixel count grows by the factor squared — sixteen times the pixels at 4x, sixty-four at 8x. Time and memory scale with the same number, which is why a big multiplier is not a proportionally bigger job."
         },
         {
-          "title": "4x — the general default",
-          "body": "Four times handles most photos well: enough pixels for printing, product listings or full-screen display, while leaving the model plenty of real detail to build on. If you're unsure, start here."
+          "title": "Bigger is not automatically better",
+          "body": "Each factor beyond what the source can support asks the model to guess more. The useful question is not \"how large can I go\" but \"what will this output be used at\" — oversizing past the use only enlarges the model's guesses. Which multiple suits which job is the homepage scale table's business; this page supplies the arithmetic behind it."
         },
         {
-          "title": "8x — a much larger canvas",
-          "body": "Eight times is for small sources that need to become big — a tiny crop turned into a usable image. Expect a longer inference time at this factor, and judge the result in the comparison view before you commit to it."
+          "title": "Where the ceiling comes from",
+          "body": "The finished output has to exist in your device's memory while it is assembled and written, so input size times factor squared has a hard practical limit. If a job crawls or fails at 8x, the same file at 4x is the answer — a property of the arithmetic, not a setting you have wrong."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The arithmetic, on a 1600 × 900 source",
+        "columns": ["Factor", "Output size", "Pixels", "What the job costs"],
+        "rows": [
+          { "cells": ["2x", "3200 × 1800", "4× the original", "One pass — 4× the work"] },
+          { "cells": ["4x", "6400 × 3600", "16× the original", "One pass — 16× the work"] },
+          { "cells": ["8x", "12800 × 7200", "64× the original", "Chained passes — more than 64× the work"] }
+        ]
+      }
     },
     {
-      "id": "try-it-now",
-      "title": "Try it now: the four steps in the tool",
-      "body": "The tool lives at the top of the homepage, and the steps below are the controls you'll actually see. No sign-up, nothing to queue for — you can be looking at your first before-and-after in a minute. If you'd rather read a fuller walkthrough first, the free image upscaler guide covers the same steps with examples. If your question is the more practical how-to — how to increase an image's resolution, step by step — the [increase image resolution guide](/increase-image-resolution/) takes you through it in the browser instead.",
-      "items": [
-        {
-          "title": "1. Bring your image in",
-          "body": "Drag the file onto the upload area or pick it from your device. The preview and its current dimensions appear straight away."
-        },
-        {
-          "title": "2. Pick 2x–8x",
-          "body": "Choose the factor that fits the job above. The estimated output size shows beside the choice, so you know what you'll get before you start."
-        },
-        {
-          "title": "3. Compare before and after",
-          "body": "When processing finishes, slide between the original and the enlargement. Judge it at the edges, text and faces — the places enlargement shows first."
-        },
-        {
-          "title": "4. Save the file with Pro",
-          "body": "Happy with it? Pro saves the complete result to your device — the full-size file, not a preview and not a watermarked copy. On the free lane, the comparison stays on the page."
-        }
-      ]
-    },
-    {
-      "id": "when-cloud-is-better",
-      "title": "When the cloud lane is the better choice",
-      "body": "Everything above runs on your device, and for a single image that is usually the right lane. The paid option on this site is a cloud upscaling channel built for the jobs a personal device can't comfortably do: larger files than your memory can hold, stronger models than a browser can carry, and faster runs than your own hardware can give you — plus the two things the free lane does not hand you: saving every result to your device, and batch work, when it's a whole set of images rather than one. It's the same site and the same task, just with the heavy lifting moved to dedicated machines. The plans are laid out on the pricing page."
+      "id": "try-it-in-the-browser",
+      "title": "Watch it work on your own file",
+      "body": "Everything above describes stages you can watch rather than take on trust. The [browser tool on the homepage](/) runs this exact model: drop an image in, pick a multiplier, and the passes, tiles and progress of this page happen in front of you. The enlargement appears beside your original, so the fairest judge of what the method added is a file you chose yourself."
     },
     {
       "id": "myths-and-limits",
       "title": "Myths and real limits: what upscaling can't do",
-      "body": "Enlargement is a prediction tool, and knowing its limits makes you better at using it. Three things it genuinely cannot do:",
+      "body": "Honest expectations are the difference between a useful enlargement and a disappointment, so here is what the method genuinely cannot do.",
       "items": [
         {
-          "title": "It cannot invent detail that was never captured",
-          "body": "A photo taken at low resolution contains only so much information. The model predicts plausible detail — a sharp edge rather than a blur — but it cannot recover a face that was out of focus or text too small to have survived compression."
+          "title": "It does not restore what was never recorded",
+          "body": "The model predicts; it does not remember. Where the source carried nothing — text too small to read, a face a few pixels wide — it produces a trained, plausible guess, and a guess can be confidently wrong. Treat such areas as reconstruction, and check them at the comparison before relying on the file."
         },
         {
           "title": "Results depend on input quality",
-          "body": "The same image and the same factor can produce a crisp result on one source and a muddy one on another, because the model builds on what it's given. A badly compressed, heavily artifacted input gives the model less to work with — and the result shows it."
+          "body": "A clean, lightly compressed source gives the network solid ground to predict from; a heavy-JPEG or already-tiny file makes every step of the chain harder, and no multiplier undoes a bad start. When quality is the problem, the fix is a better source, not a bigger scale."
         },
         {
           "title": "It is not photo restoration",
-          "body": "Upscaling makes an image larger and sharper. It does not repair scratches, remove damage, colourise, or reconstruct missing areas — those are different tools with different models. Use an upscaler for size; use restoration software for damage."
+          "body": "Upscaling and restoration solve different problems. Restoration removes damage — scratches, colour casts, compression scars — while upscaling adds pixels, and it adds them faithfully only when the underlying image is sound. A damaged scan usually wants both jobs done, in that order."
         }
       ]
     },
     {
       "id": "three-routes",
       "title": "Three ways to increase image resolution: desktop software, cloud upload, or right in your browser",
-      "body": "When a picture needs more pixels, three routes exist. Desktop software such as GIMP or Photoshop resizes locally with fine manual control — but it means installing something and hand-tuning each image. Cloud services do the work on their servers — convenient, except your file leaves the machine, and free tiers usually add a queue and a monthly count. The third route, the one this guide follows, runs entirely in your browser: nothing to install, nothing uploaded, no sign-up. All three increase image resolution; what differs is what you install, what you send away and what you wait for."
+      "body": "When a file needs more pixels, the method can run in three places. The route decides who holds the file and who does the waiting; the method underneath is the same. The third route is the one the tool on [the homepage](/) takes. To follow that third route step by step, with the factor choices and the before/after check worked through on a real file, [how to increase image resolution](/increase-image-resolution/) is the how-to companion to this method guide.",
+      "items": [
+        {
+          "title": "Desktop software",
+          "body": "GIMP or Photoshop do the job locally with manual controls, at the price of installing software and hand-tuning each file."
+        },
+        {
+          "title": "Cloud service",
+          "body": "The model runs on someone else's hardware — easy to start, but the file leaves the machine, and free tiers of such services commonly add queues and per-month counts."
+        },
+        {
+          "title": "In your browser",
+          "body": "The model executes on your own device, inside the page: nothing installed, nothing uploaded, no account. [Try it now](/)."
+        }
+      ]
     },
     {
       "id": "anime-frames",
       "title": "Anime and illustration frames: why they soften, and how to enlarge them cleanly",
-      "body": "Anime frames rarely start from a master file. The video codec has already compressed the screenshot, a crop keeps only a slice of the original pixels, and chat apps and social feeds re-compress every image on the way to you. Upscaling cannot recover detail that was never saved — but anime enlarges well anyway, because every line sits against a flat colour field, and that is exactly the geometry Real-ESRGAN is built to rebuild: crisp edges without stair-steps, flat fills without banding. Line art and cel-shaded frames are the best case; styles with soft gradients land in between; thick, painterly illustration is hardest, because its brush texture is genuine detail — prefer 2x there and judge the texture in the comparison view."
+      "body": "Anime screenshots and illustration enlarge more cleanly than photographs almost as an accident of geometry — but they also arrive in worse condition. Both facts are worth knowing before you pick a multiplier.",
+      "items": [
+        {
+          "title": "Why frames soften",
+          "body": "A frame you grab is usually several generations from its master: the video codec traded fine detail for bandwidth, a crop or zoom keeps only a fraction of the original pixels, and messaging apps compress the file again on the way to you. Most of the softness you are trying to fix is that chain, not the art itself."
+        },
+        {
+          "title": "Why the style predicts well",
+          "body": "Line art has a structure a super-resolution network handles easily: hard edges separating regions of flat, even colour. Ink lines continue predictably and fills stay uniform, so the model's guesses land close to the truth. Painterly illustration is the opposite case — its brush texture is genuine fine detail, and reproducing it convincingly at a large multiple is genuinely hard."
+        },
+        {
+          "title": "What each style tolerates",
+          "body": "Cel-shaded frames and clean line art take the largest multiples well. Styles built on soft gradients sit in the middle: safer than photographs, less certain than flat fills. Thick painterly work rewards restraint — a smaller multiplier and a look at the enlarged texture beats an ambitious scale you end up discarding."
+        }
+      ]
     },
     {
       "id": "common-problems",
       "title": "Common problems: noise, artefacts, transparency and a blurry result",
-      "body": "Noise: dark-scene grain becomes more visible as pixels multiply — a cleaner source beats any setting. JPEG artefacts: the blocky edges around lines survive enlargement, and sharpening reduces but cannot erase them, so start from the least-compressed copy you have. Transparent PNGs: the alpha channel survives the resize, so stickers and logos stay transparent — check the outline against a light and a dark background. And a blurry result almost always traces to the source, not the tool: start from the original file rather than one forwarded through a messenger, and try a smaller multiplier — 2x often reads sharper than 8x on a modest source, because it has less to interpret."
+      "body": "Most disappointments trace to the file rather than the method, and each has a recognisable signature.",
+      "items": [
+        {
+          "title": "Grain and noise",
+          "body": "Noise enlarges along with everything else, and at a large multiple it becomes the most visible \"detail\" in the output. If a dark-scene shot comes back gritty, the grain rode in on the source — a cleaner file improves the result more than any setting does."
+        },
+        {
+          "title": "Compression artefacts",
+          "body": "The blocky halo of a heavily compressed file survives enlargement because the model treats it as part of the image. Start from the least-compressed copy you can reach — the original download, not a re-sent version."
+        },
+        {
+          "title": "Transparency",
+          "body": "The alpha channel is processed together with the pixels, so stickers, logos and cut-outs keep their transparent regions. Check a result against both a light and a dark background to confirm the outline came through cleanly."
+        },
+        {
+          "title": "A blurry result",
+          "body": "Blur points at the chain the file has been through, not at the method: an image that was already soft gives the network nothing firm to predict from. Work from the original file, and on a weak source prefer a smaller multiplier — less to interpret means a more believable result."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "What is image upscaling?",
-      "answer": "It's enlarging an image beyond its original pixel dimensions while keeping it usable — ideally sharp rather than blurry. Simple tools stretch and soften; AI upscalers rebuild edges and textures as they enlarge. This site's guide above walks through both, and the tool itself is on the homepage."
+      "answer": "Enlarging an image past its original pixel dimensions while keeping it usable — sharp rather than smeared. A classic resize spreads the same information over more pixels; an AI upscaler generates new pixel detail as it enlarges. The sections above walk through both methods, and the tool itself is on the homepage."
     },
     {
       "question": "How does AI upscaling work?",
-      "answer": "A neural network is trained on pairs of low- and high-resolution images until it learns what detail should sit between existing pixels. When you run your image through it, the network predicts that missing detail — edges, lines, textures — and assembles the larger version from those predictions. The section on rebuilding detail above explains it step by step."
+      "answer": "A neural network is trained on pairs of low- and high-resolution images until it learns what detail should sit between existing pixels. When your image runs through it, the network predicts that missing detail — edges, lines, textures — and assembles the larger version from those predictions. The section on rebuilding detail above explains it step by step."
+    },
+    {
+      "question": "Is upscaling the same as sharpening?",
+      "answer": "No. A sharpening filter edits the pixels an image already has, exaggerating local contrast so edges look crisper — it adds no pixels and cannot rescue a genuinely small image. Upscaling changes the image's dimensions, generating new detail to fill the larger grid. Sharpening is a tone tweak; upscaling is a reconstruction."
+    },
+    {
+      "question": "How much larger does the file get?",
+      "answer": "Roughly in proportion to the pixel count: 4x multiplies width and height, so sixteen times the pixels means a file roughly sixteen times heavier before compression does its work. If the enlarged file's size matters — an email attachment, an upload limit — a smaller multiplier does the same job at a fraction of the weight."
+    },
+    {
+      "question": "Where does the model come from?",
+      "answer": "It is Real-ESRGAN, an open-source super-resolution network trained by its researchers on large collections of image pairs, packaged here as a compact file of weights your browser downloads and runs. Nothing in it is trained on your images, and nothing about your images is used to train anything."
     }
   ]
 }
