@@ -220,6 +220,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-11",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/increase-image-resolution/",
+      "contentKey": "increase-image-resolution",
+      "role": "guide",
+      "title": "How to Increase Image Resolution (No Uploads)",
+      "description": "Increase image resolution in your browser — no install, no upload. Pixels explained, three methods compared, and a real 2x example from our free tool.",
+      "index": true,
+      "navLabel": "Increase Image Resolution",
+      "lastModified": "2026-12-15",
+      "canonical": "/increase-image-resolution/"
     }
   ],
   "nav": [
@@ -1275,19 +1286,19 @@
     {
       "title": "Product",
       "links": [
-      {
-        "label": "Image Upscaler",
-        "href": "/"
-      },
-      {
-        "label": "How It Works",
-        "href": "/how-it-works/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
+        {
+          "label": "Image Upscaler",
+          "href": "/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-it-works/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
     },
     {
       "title": "Support",
