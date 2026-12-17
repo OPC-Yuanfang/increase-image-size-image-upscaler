@@ -25,13 +25,15 @@ function hexId(bytes = 8) {
 // A Worker-recorded funnel event (checkout_started, checkout_completed,
 // purchase, refund, sign_in): the money and account steps the browser never
 // reports itself, so the conversion funnel cannot be faked from the page.
-// Same row shape the browser events use: id evt_ + 16 hex, path, occurred_at.
+// The row shape is the Worker's own contract one: id evs_ + 16 lowercase hex
+// (never evt_ — Shipsite counts these names only from evs_ rows and drops any
+// evt_ row carrying them), path, props JSON, occurred_at.
 async function recordEvent(env, name, props, path = "") {
   if (!env.DB) return;
   const now = new Date().toISOString();
   await env.DB.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, probe, created_at, occurred_at) VALUES (?, ?, ?, ?, 0, ?, ?)"
-  ).bind(`evt_${hexId()}`, name, path, props ? JSON.stringify(props).slice(0, 2000) : null, now, now).run();
+  ).bind(`evs_${hexId()}`, name, path, props ? JSON.stringify(props).slice(0, 2000) : null, now, now).run();
 }
 
 function getCookie(request, name) {
