@@ -7,6 +7,16 @@ import type { NativeRouteProps } from "./registry";
 // the faq-list accordion. Content only: no tool, no sign-in, no checkout. Its
 // first CTA leads to the home tool (hands-on proof for the claims on this
 // page), the second to the free upscaler guide.
+// Frozen anchors the page's readers and re-checks jump to: a section may be
+// known under its frozen name while the rendered id keeps its own. The alias
+// sits at the top of the section so a jump lands on the section itself; the
+// section's own id and every existing link to it stay as they are.
+const ANCHOR_ALIASES: Record<string, string> = {
+  "what-a-factor-changes": "which-factor",
+  "try-it-in-the-browser": "try-it-now",
+  "three-routes": "when-cloud-is-better",
+};
+
 export default function HowItWorksPage({ content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const sectionsProps = { sections };
@@ -34,6 +44,7 @@ export default function HowItWorksPage({ content, config }: NativeRouteProps) {
         </section>
         {sections.map((section) => (
           <section key={section.id} className="section" id={section.id} aria-labelledby={`h-${section.id}`}>
+            {ANCHOR_ALIASES[section.id] ? <span id={ANCHOR_ALIASES[section.id]} aria-hidden="true" /> : null}
             <h2 id={`h-${section.id}`}>{section.title}</h2>
             <SectionBody {...sectionsProps} single={section} />
           </section>
