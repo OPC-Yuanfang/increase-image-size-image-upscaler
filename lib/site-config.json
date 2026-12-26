@@ -231,6 +231,17 @@
       "navLabel": "Increase Image Resolution",
       "lastModified": "2026-12-15",
       "canonical": "/increase-image-resolution/"
+    },
+    {
+      "path": "/ai-baby-god-image-generator/",
+      "contentKey": "ai-baby-god-image-generator",
+      "role": "tool_adjacent",
+      "title": "AI Baby God Image Generator: Enlarge to Poster Size",
+      "description": "How AI baby god image generators work, and how to enlarge your divine-style baby image up to 8x in the browser — free to start, no sign-up needed.",
+      "index": true,
+      "navLabel": "Baby god images",
+      "lastModified": "2026-12-26",
+      "canonical": "/ai-baby-god-image-generator/"
     }
   ],
   "nav": [
