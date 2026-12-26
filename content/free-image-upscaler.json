@@ -3,7 +3,7 @@
   "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
   "dateModified": "2026-12-14",
   "h1": "Free Image Upscaler: Enlarge Your Image Right Now, In Your Browser",
-  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale and compare the result, starting this second. Nothing you upload leaves your device.",
+  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale and compare the result, starting this second. Nothing you upload leaves your device, and saving the enlarged file is one Pro step away.",
   "ctas": [
     {
       "label": "Open the free upscaler",
@@ -110,7 +110,7 @@
         },
         {
           "title": "Is there a watermark on the result?",
-          "body": "No. Saving the enlarged file to your device is the one step Pro adds."
+          "body": "No — nothing it shows carries a watermark."
         },
         {
           "title": "Can I enlarge a whole set of art at once?",
