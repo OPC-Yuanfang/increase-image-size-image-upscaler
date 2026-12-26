@@ -1130,3 +1130,32 @@ article.doc {
     white-space: normal;
   }
 }
+
+/* Header actions: the sign-in control, the theme toggle and the header CTA
+   sit in one row and never cover each other (a block div lets the CTA's
+   inline box wrap over the sign-in button at 1440px). */
+.site-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.site-header-actions .header-cta {
+  padding: 11px 18px;
+  white-space: nowrap;
+}
+
+/* Between the phone breakpoint and full desktop the header row wraps to a
+   second line instead of letting its controls overlap. */
+@media (max-width: 1100px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .site-header {
+    height: auto;
+  }
+}

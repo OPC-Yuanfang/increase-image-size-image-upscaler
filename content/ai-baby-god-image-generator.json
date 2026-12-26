@@ -1,0 +1,50 @@
+{
+  "title": "AI Baby God Image Generator: Enlarge to Poster Size",
+  "description": "How AI baby god image generators work, and how to enlarge your divine-style baby image up to 8x in the browser — free to start, no sign-up needed.",
+  "h1": "AI Baby God Image Generator: Create the Look, Then Enlarge It for Print",
+  "heroText": "An AI baby god image generator gives you a divine-style baby portrait — chubby cheeks, a halo, flowing robes, usually at a resolution too small for anything but a phone screen. This site does not generate those images; it enlarges them. Once you have your picture from any AI image tool, bring it here and scale it up to 8x in your browser, free to start, with no sign-up and no queue.",
+  "ctas": [
+    {
+      "label": "Enlarge your baby god image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How upscaling works",
+      "href": "/how-it-works/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-produces",
+      "title": "What a baby god image generator produces — and what this page is",
+      "body": "The search term covers AI image tools that render a baby as a deity: a cherubic portrait with divine styling — halos, gold light, soft clouds, temple or renaissance framing. People make them as gifts, nursery prints, social posts and personalised keepsakes, which is exactly where the resolution problem bites: most generators hand back a small file, and the moment you try to print it or even crop it, the pixels give out. Be clear on the boundary before you read further: this site is an upscaler, not a generator. It takes the baby god image you already have — or create elsewhere — and makes it bigger and sharper. If you are looking for the tool that does the enlarging, it is on the [home page](/)."
+    },
+    {
+      "id": "get-the-image",
+      "title": "Create or pick your image, and save it at the best quality you can",
+      "body": "Two starting points, both fine. Generate the image with whichever AI image tool you like — the styling is that tool's job — or use a picture you already have on your device. The one step that decides how well the enlargement goes: save the file at the highest quality and largest size the generator offers before you leave it. Many tools offer a full-resolution or PNG export behind a small download menu; take it. A compressed or screenshot version carries artefacts that an upscaler can enlarge but not remove, and the [method guide](/how-it-works/) explains why what the pixels never recorded cannot be recovered."
+    },
+    {
+      "id": "bring-it-here",
+      "title": "Bring it to the upscaler",
+      "body": "Open the tool on the [home page](/) and drop the image in — JPG, PNG or WebP, up to 20MB. Everything runs in your browser: no account, no queue, nothing uploaded anywhere. Pick 2x, 4x or 8x. The output size is your original pixel count times the multiplier, and that estimate shows beside the choice — so work backwards from where the image is going. A square portrait heading for a small framed print usually needs less than 8x; a tiny generated file bound for poster size is where the top multiplier earns its keep."
+    },
+    {
+      "id": "compare",
+      "title": "Compare before and after, side by side",
+      "body": "The comparison renders in place from your own file — original and enlargement at the same on-screen size, one slider between them. For divine-style baby portraits, slide across three places: the face, where a soft iris or blurry cheek line shows first; the halo and gold-leaf edges, where a doubled outline gives an enlargement away; and fine detail like eyelashes and fabric folds. Judging your own image on your own screen costs nothing — the comparison is part of the free browser run."
+    },
+    {
+      "id": "keep-it",
+      "title": "Saving the enlarged file",
+      "body": "Viewing and comparing is the free browser lane. Saving the finished file to your device is the one step that belongs to Pro, the site's cloud lane: $7 for the first month, and the job runs there instead of on your device — which unlocks uploads up to 100MB, batch upscaling if you are enlarging a whole set of keepsakes, and a priority queue. If you only need one portrait at a modest scale, start free and see the result first."
+    },
+    {
+      "id": "boundary",
+      "title": "The honest boundary, once more",
+      "body": "This page exists for people who already have a baby god image or will create one with a generator of their choosing. It does not claim this site generates them, and nothing here will pretend otherwise. What it does claim is what the tool does all day: take your small, soft file and hand back a bigger, sharper one — which is what the [free upscaler guide](/free-image-upscaler/) walks through for every kind of image. When your divine-style portrait is ready, [open the upscaler and enlarge it](/)."
+    }
+  ],
+  "faq": []
+}

@@ -42,6 +42,7 @@ const FOOTER_COLUMNS: FooterGroup[] = [
     links: [
       { label: "Free image upscaler", href: "/free-image-upscaler/" },
       { label: "Increase image resolution", href: "/increase-image-resolution/" },
+      { label: "Baby god images", href: "/ai-baby-god-image-generator/" },
       { label: "Pricing", href: "/pricing/" },
       { label: "Contact", href: "/contact/" },
     ],
