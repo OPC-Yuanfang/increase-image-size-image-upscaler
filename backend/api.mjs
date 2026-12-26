@@ -285,26 +285,54 @@ function isLiveKey(secret) {
 
 async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/plan") {
-    const user = await userFromRequest(request, env);
-    const sub = user ? await activeSubscription(env, user.id) : null;
-    const tier = sub ? sub.tier_id : "free";
+    // A visitor without a session gets only the public declaration: the free
+    // plan and its public limits. No signed-in catalog, no buyer identity, no
+    // private grant ever leaves this route unverified.
+    // An unverifiable or expired session cookie fails closed to the same
+    // anonymous answer: it never sees buyer identity or private grants.
+    let user = null;
+    try {
+      user = await userFromRequest(request, env);
+    } catch {
+      user = null;
+    }
+    if (!user) {
+      return json({
+        signedIn: false,
+        paid: false,
+        plans: [{ tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 }],
+        plan: "free",
+        limits: {
+          tier: "free",
+          uploadMaxMb: 20,
+          outputMaxSide: null,
+          scales: [2, 4, 8],
+          batchUpscaling: false,
+          downloadResult: false,
+          cloudGenerationsPerMonth: 0,
+        },
+        used: { cloudGenerations: 0 },
+      });
+    }
+    const sub = await activeSubscription(env, user.id);
     const used = sub ? await monthUsed(env, user.id) : 0;
     return json({
-      signedIn: Boolean(user),
-      ...(user ? { requiresBilling: true, publicSalesAllowed: true } : {}),
+      signedIn: true,
+      ...(sub ? { paid: true } : { paid: false }),
+      ...(sub ? { requiresBilling: true, publicSalesAllowed: true } : {}),
       plans: [
         { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
         { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
         { tierId: "pro-annual", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
       ],
-      plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : null,
+      plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : "free",
       // Every caller gets the limits of their own tier — the free tier's for a
       // free or signed-out visitor — from the same numbers the Worker and the
       // browser lane enforce (cloudGenerationsPerMonth with the 429 below;
       // the file limits enforced by the browser lane's own guards), so the
       // page can show allowances only from this answer, never from copy.
       limits: {
-        tier,
+        tier: sub ? sub.tier_id : "free",
         uploadMaxMb: sub ? 100 : 20,
         outputMaxSide: sub ? 4000 : null,
         scales: [2, 4, 8],
