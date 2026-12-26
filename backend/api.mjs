@@ -111,23 +111,32 @@ async function handleAuth(request, env, url) {
     }
     // (Reached only once the owner's Google client is saved.)
     const redirectUri = `${url.origin}/api/auth/google/callback`;
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    // Every attempt gets its own state row, bound to this browser's proof
+    // cookie, so a second sign-in never overwrites the first attempt's state.
+    // Rows expire within 600s and are consumed atomically at the callback.
+    const now = new Date().toISOString();
+    await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(now).run();
     const state = hexId(16);
+    const proof = getCookie(request, "gproof") || hexId(24);
     const returnTo = url.searchParams.get("returnTo") || "/pricing/";
     const safeReturnTo = returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/pricing/";
+    await env.DB
+      .prepare(
+        "INSERT INTO oauth_states (state, browser_proof, return_to, created_at, expires_at) VALUES (?, ?, ?, ?, ?)"
+      )
+      .bind(state, proof, safeReturnTo, now, new Date(Date.now() + 600_000).toISOString())
+      .run();
     const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
     authUrl.searchParams.set("redirect_uri", redirectUri);
     authUrl.searchParams.set("response_type", "code");
     authUrl.searchParams.set("scope", "openid email profile");
     authUrl.searchParams.set("state", state);
-    // The state is verified against a short-lived cookie; where to land after
-    // the round trip rides in its own cookie (Google round-trips only state).
+    // The browser proof cookie is what binds the callback to this browser;
+    // where to land after the round trip rides in the state row.
     const headers = new Headers({ Location: authUrl.toString() });
-    headers.append("Set-Cookie", `gstate=${state}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
-    headers.append(
-      "Set-Cookie",
-      `greturn=${encodeURIComponent(safeReturnTo)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
-    );
+    headers.append("Set-Cookie", `gproof=${proof}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
     return new Response(null, { status: 302, headers });
   }
   if (url.pathname === "/api/auth/google/callback") {
@@ -135,10 +144,26 @@ async function handleAuth(request, env, url) {
       return json({ error: "google_auth_not_configured" }, 409);
     }
     const failed = Response.redirect(`${url.origin}/pricing/?signin=failed`, 302);
+    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state") || "";
-    const cookieState = getCookie(request, "gstate") || "";
-    if (!code || !state || state !== cookieState) return failed;
+    const proof = getCookie(request, "gproof") || "";
+    // Consume the attempt atomically (its one row, deleted only while
+    // unexpired and bound to this browser's proof) before any token exchange.
+    // Google reaches this route in either order — code+state on consent, an
+    // error parameter on a declined consent — so both consume the row.
+    let attempt = null;
+    if (state && proof) {
+      attempt = await env.DB
+        .prepare("DELETE FROM oauth_states WHERE state = ? AND browser_proof = ? AND expires_at > ? RETURNING return_to")
+        .bind(state, proof, new Date().toISOString())
+        .first()
+        .catch(() => null);
+    }
+    if (!attempt) return failed;
+    const rowReturnTo = String(attempt.return_to || "");
+    const returnTo = rowReturnTo.startsWith("/") && !rowReturnTo.startsWith("//") ? rowReturnTo : "/pricing/";
+    if (!code) return failed;
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -157,7 +182,6 @@ async function handleAuth(request, env, url) {
     }).catch(() => null);
     const info = infoRes && infoRes.ok ? await infoRes.json().catch(() => null) : null;
     if (!info?.sub || !info?.email) return failed;
-    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
     const email = String(info.email).trim().toLowerCase();
     const now = new Date().toISOString();
     // The guest-purchase claim: the webhook already made a users row for the
@@ -183,15 +207,11 @@ async function handleAuth(request, env, url) {
       .prepare("INSERT INTO sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
       .bind(sid, user.id, now, new Date(Date.now() + 30 * 86_400_000).toISOString())
       .run();
-    const returnCookie = getCookie(request, "greturn") || "";
-    const returnTo = returnCookie.startsWith("/") && !returnCookie.startsWith("//") ? returnCookie : "/pricing/";
     // The visit's sign-in moment, recorded by the Worker itself (no email,
     // no Google id: an anonymous count like every page event).
     await recordEvent(env, "sign_in", { provider: "google" }, returnTo);
     const headers = new Headers({ Location: `${url.origin}${returnTo}` });
     headers.append("Set-Cookie", `${SESSION_COOKIE}=${sid}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`);
-    headers.append("Set-Cookie", "gstate=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
-    headers.append("Set-Cookie", "greturn=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
     return new Response(null, { status: 302, headers });
   }
   if (url.pathname === "/api/auth/logout") {
