@@ -23,6 +23,8 @@
   --radius: 16px;
   --radius-control: 10px;
   --container: 1200px;
+  --measure: 65ch;
+  --measure-heading: 720px;
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -283,28 +285,29 @@ a {
 .section > h2 {
   font-size: 30px;
   margin: 0 auto 16px;
-  max-width: var(--container);
+  max-width: var(--measure-heading);
 }
 
 .section-lede,
 .section-main > p {
-  max-width: 80ch;
+  max-width: var(--measure);
 }
 
 .section .lede {
   margin: 0 0 24px;
-  max-width: 72ch;
+  max-width: var(--measure);
   color: var(--muted);
 }
 
 /* Prose blocks for legal pages: a reading column with the page's own width,
 anchors on every screen via item headings. */
 .prose {
-  max-width: 72ch;
+  max-width: var(--measure-heading);
 }
 
 .prose p {
   margin: 0 0 16px;
+  max-width: var(--measure);
 }
 
 .prose ul {
@@ -330,6 +333,7 @@ anchors on every screen via item headings. */
 .item-card p {
   margin: 0;
   color: var(--muted);
+  max-width: var(--measure);
 }
 
 .items-grid {
@@ -801,6 +805,9 @@ anchors on every screen via item headings. */
   font-size: clamp(30px, 4.5vw, 42px);
   line-height: 1.08;
   letter-spacing: -0.02em;
+  max-width: var(--measure-heading);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ——— Optical Cobalt: the upscale workbench (12-col grid, gap 24px) ——— */
@@ -876,8 +883,8 @@ button.run:disabled { opacity: 0.55; cursor: default; }
   border-radius: 12px;
   padding: 16px 18px;
 }
-.plan-recover h2 { margin: 0; font-size: 15px; color: var(--text); }
-.plan-recover > p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.plan-recover h2 { margin: 0; font-size: 15px; color: var(--text); max-width: var(--measure-heading); }
+.plan-recover > p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: var(--measure); }
 .plan-recover form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .plan-recover input {
   flex: 1 1 220px;
@@ -932,7 +939,8 @@ button.run:disabled { opacity: 0.55; cursor: default; }
 .wb-quality { width: 100%; accent-color: var(--accent); }
 .wb-drop {
   border: 1.5px dashed color-mix(in srgb, var(--line) 55%, var(--muted)); border-radius: 12px;
-  padding: 20px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  aspect-ratio: 4 / 3;
   color: var(--muted); cursor: pointer; background: transparent;
 }
 .wb-drop.over, .wb-drop:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
@@ -960,10 +968,16 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
 .section-band { background: color-mix(in srgb, var(--muted) 10%, transparent); border-radius: var(--radius); padding: 36px 32px; }
 .hiw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; }
 .hiw-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); padding: 20px; }
-.hiw-num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; font-size: 13px; display: block; margin-bottom: 10px; }
-.hiw-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
-.hiw-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
-.item-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: 80ch; }
+.hiw-num { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; font-size: 20px; line-height: 1; display: block; margin-bottom: 10px; }
+.hiw-card h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.hiw-card p { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+/* The pricing trust section's eye anchor: the card-details lane, drawn in
+   code — card data goes browser → Waffo's hosted checkout only. */
+.pay-flow { max-width: 640px; margin: 24px auto 0; }
+.pay-flow svg { width: 100%; height: auto; display: block; }
+.pay-flow figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center; }
+.item-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: var(--measure); }
 .item-list li { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px 20px; }
 .item-list li h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
 .item-list li p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
@@ -1106,9 +1120,15 @@ a.download:hover, button.download:hover { background: var(--accent-hover); }
    Contact): the layout kit's container serves the tool pages; a document
    reads in one narrow column. */
 article.doc {
-  max-width: 80ch;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: 0 24px;
+}
+
+/* Tailwind's preflight zeroes every margin, so a document's paragraphs would
+   run together as one block; space them on the system's spacing scale. */
+article.doc p {
+  margin: 0 0 var(--space-2);
 }
 
 /* Small screens: keep the tables inside the viewport (tighter cells, the
