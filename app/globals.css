@@ -293,6 +293,74 @@ a {
   max-width: var(--measure);
 }
 
+/* A section with an aside: the body keeps its reading measure on the left
+while the aside's key points sit beside it, so a desktop section never
+leaves an empty half. The item grid below spans the full width. */
+.section-body {
+  display: grid;
+  gap: 24px;
+}
+
+.section-body.split {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  align-items: start;
+}
+
+.section-main {
+  min-width: 0;
+}
+
+.section-aside {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 18px 20px;
+}
+
+.section-aside h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  max-width: none;
+}
+
+.point-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.point-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.point-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.list-grid {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 960px) {
+  .section-body.split {
+    grid-template-columns: 1fr;
+  }
+}
+
 .section .lede {
   margin: 0 0 24px;
   max-width: var(--measure);
@@ -307,6 +375,17 @@ anchors on every screen via item headings. */
 
 .prose p {
   margin: 0 0 16px;
+  max-width: var(--measure);
+}
+
+/* Reading text never runs past ~90 characters a line, wherever it sits:
+item bodies (FAQ answers, feature items) keep the reading measure too. */
+.faq-list details p,
+.item-list p {
+  max-width: var(--measure);
+}
+
+.related-guide {
   max-width: var(--measure);
 }
 

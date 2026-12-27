@@ -58,11 +58,12 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: string; points?: string[] }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  aside?: { heading: string; points: string[] };
 };
 
 export type PageContent = {
@@ -182,11 +183,14 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
-      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body), points: item.points?.map((point) => sanitizeProse(point)) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
+      aside: section.aside
+        ? { heading: sanitizeHeading(section.aside.heading), points: section.aside.points.map((point) => sanitizeProse(point)) }
+        : section.aside,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };

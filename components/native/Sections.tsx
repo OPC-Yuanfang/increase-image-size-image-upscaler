@@ -40,12 +40,27 @@ export function WithLinks({ text }: { text: string }) {
   );
 }
 
+function InlineLinks({ text }: { text: string }) {
+  const parts = text.split(/\[([^\]]+)\]\(([^)\s]+)\)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 3 === 0 ? (
+          <span key={i}>{part}</span>
+        ) : i % 3 === 1 ? (
+          <a key={i} href={parts[i + 1]}>{part}</a>
+        ) : null,
+      )}
+    </>
+  );
+}
+
 export function SectionBody({ sections, single, midFigure, iconCards }: SectionsProps & { single: PageSection; midFigure?: React.ReactNode; iconCards?: React.ComponentType<{ className?: string }>[] }) {
   void sections;
   const s = single;
   return (
     <>
-      <div className={s.items?.length ? "section-body split" : "section-body"}>
+      <div className={s.aside ? "section-body split" : "section-body"}>
         <div className="section-main">
           <WithLinks text={s.body} />
           {s.table ? (
@@ -85,6 +100,18 @@ export function SectionBody({ sections, single, midFigure, iconCards }: Sections
         ) : null}
         {midFigure}
       </div>
+      {s.aside ? (
+        <aside className="section-aside">
+          <h3>{s.aside.heading}</h3>
+          <ul className="point-list">
+            {s.aside.points.map((point) => (
+              <li key={point}>
+                <InlineLinks text={point} />
+              </li>
+            ))}
+          </ul>
+        </aside>
+      ) : null}
       {s.items?.length || s.steps?.length ? (
         <div className="list-grid">
           {s.items?.length ? (
@@ -108,7 +135,17 @@ export function SectionBody({ sections, single, midFigure, iconCards }: Sections
                 {s.items.map((item) => (
                   <li key={item.title}>
                     <h3>{item.title}</h3>
-                    <WithLinks text={item.body} />
+                    {item.points?.length ? (
+                      <ul className="point-list">
+                        {item.points.map((point) => (
+                          <li key={point}>
+                            <InlineLinks text={point} />
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <WithLinks text={item.body} />
+                    )}
                   </li>
                 ))}
               </ul>

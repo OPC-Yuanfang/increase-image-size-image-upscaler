@@ -38,7 +38,16 @@
           "title": "Detailed scenery and photo backgrounds",
           "body": "They gain size without falling apart, but do not expect the crisp-line effect there — judge them at the slider before you keep a result."
         }
-      ]
+      ],
+      "aside": {
+        "heading": "Quick picks",
+        "points": [
+          "Crisp ink lines and flat colour: the sharpest results — start at 2x or 4x.",
+          "Game and character art: enlarge cleanly; check small faces at the slider.",
+          "Scenery, texture and film grain: bigger, not the crisp-line effect.",
+          "Judge every result at the before-and-after slider before keeping it."
+        ]
+      }
     },
     {
       "id": "how-to-upscale",
@@ -120,7 +129,16 @@
           "title": "Does it work on manga panels?",
           "body": "Yes — black-and-white line art is the material the upscaler rebuilds best. With heavy screentone at very small sizes, check the slider before you settle on a scale."
         }
-      ]
+      ],
+      "aside": {
+        "heading": "The short answers",
+        "points": [
+          "720p screenshot: 4x is where most land.",
+          "8x: small sprites at poster size only.",
+          "Watermarks: none on any result.",
+          "A whole set at once: the Pro cloud lane."
+        ]
+      }
     },
     {
       "id": "anime-try-now",
@@ -141,7 +159,15 @@
           "title": "Compare the detail, not the size",
           "body": "A comparison only means something at the same on-screen size — then you compare sharpness rather than dimensions, and a soft result is visible the moment the slider moves."
         }
-      ]
+      ],
+      "aside": {
+        "heading": "Same size, honest verdict",
+        "points": [
+          "Rendered from your own file, not a posed stock pair.",
+          "Original and enlargement shown at the same on-screen size.",
+          "A softened lash line or doubled outline shows the instant the handle crosses it."
+        ]
+      }
     },
     {
       "id": "compare-checks",
@@ -160,7 +186,15 @@
           "title": "Edges",
           "body": "A clean diagonal or a product's outline stays a line, not a stair-step with a halo."
         }
-      ]
+      ],
+      "aside": {
+        "heading": "The three checkpoints",
+        "points": [
+          "Faces — eyes and teeth stay defined.",
+          "Text — straight stems and closed counters hold.",
+          "Edges — a clean line, not a stair-step with a halo."
+        ]
+      }
     },
     {
       "id": "free-or-cloud",

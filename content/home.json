@@ -62,15 +62,30 @@
       "items": [
         {
           "title": "Free, on your device",
-          "body": "2x, 4x and 8x, files up to 20MB, no watermark, before-and-after comparison on the page. No sign-in, no monthly count."
+          "body": "",
+          "points": [
+            "2x, 4x and 8x, files up to 20MB",
+            "No watermark, before-and-after comparison on the page",
+            "No sign-in, no monthly count"
+          ]
         },
         {
           "title": "Pro, in the cloud",
-          "body": "Saving your results, batch upscaling, face enhancement in the cloud, uploads up to 100MB, inputs up to 4000x4000 pixels, 120 generations a month, priority queue. [See the plans](/pricing/)."
+          "body": "",
+          "points": [
+            "Saving your results, batch upscaling, face enhancement in the cloud",
+            "Uploads up to 100MB, inputs up to 4000x4000 pixels",
+            "120 generations a month, priority queue",
+            "[See the plans](/pricing/)"
+          ]
         },
         {
           "title": "The honest boundary",
-          "body": "Very large free jobs are bounded by your device memory, and 8x on a big original can take a while on an older phone."
+          "body": "",
+          "points": [
+            "Very large free jobs are bounded by your device memory",
+            "8x on a big original can take a while on an older phone"
+          ]
         }
       ]
     },
