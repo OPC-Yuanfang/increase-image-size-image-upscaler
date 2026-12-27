@@ -371,6 +371,8 @@ leaves an empty half. The item grid below spans the full width. */
 anchors on every screen via item headings. */
 .prose {
   max-width: var(--measure-heading);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .prose p {

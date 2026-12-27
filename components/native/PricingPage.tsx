@@ -24,9 +24,22 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SiteHeader config={config} />
       <main id="main" className="page">
         <section className="section" id={plans?.id} aria-labelledby={`h-${plans?.id ?? "plans"}`}>
-          <h1>{content.h1}</h1>
-          <Prose text={content.heroText ?? ""} className="lede" />
-          <CheckoutNotice />
+          <div className="section-body split">
+            <div className="section-main">
+              <h1>{content.h1}</h1>
+              <Prose text={content.heroText ?? ""} className="lede" />
+              <CheckoutNotice />
+            </div>
+            <aside className="section-aside">
+              <h3>At a glance</h3>
+              <ul className="point-list">
+                <li>Free: the whole enlargement range runs in your browser — no account, no monthly count</li>
+                <li>Pro: runs in the cloud, up to 100MB uploads, with face enhancement</li>
+                <li>120 cloud generations a month on Pro</li>
+                <li>$7 first month, then $15/month — or $159 a year</li>
+              </ul>
+            </aside>
+          </div>
 
           <PlanCards language={config.language ?? "en"} />
           <WeekResults />
@@ -70,8 +83,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {trust ? (
           <section className="section" id={trust.id} aria-labelledby={`h-${trust.id}`}>
             <h2 id={`h-${trust.id}`}>{trust.title}</h2>
-            <p className="lede">{trust.body}</p>
-            <figure className="pay-flow">
+            <div className="section-body split">
+              <div className="section-main">
+                <p className="lede">{trust.body}</p>
+                <figure className="pay-flow">
               <svg
                 viewBox="0 0 720 130"
                 role="img"
@@ -92,13 +107,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </svg>
               <figcaption>Card details go from your browser straight to Waffo's hosted checkout — this site's servers only receive the payment result.</figcaption>
             </figure>
-            <p className="lede">
-              Already subscribed?{" "}
-              <a href="/api/pay/portal" data-shipsite-billing-portal>
-                Manage or cancel your subscription
-              </a>{" "}
-              in the billing portal — the same place your account menu links to.
-            </p>
+              </div>
+              <aside className="section-aside">
+                <h3>Already subscribed?</h3>
+                <ul className="point-list">
+                  <li>
+                    <a href="/api/pay/portal" data-shipsite-billing-portal>
+                      Manage or cancel your subscription
+                    </a>{" "}
+                    in the billing portal — the same place your account menu links to.
+                  </li>
+                </ul>
+              </aside>
+            </div>
           </section>
         ) : null}
 
