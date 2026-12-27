@@ -55,6 +55,66 @@ function InlineLinks({ text }: { text: string }) {
   );
 }
 
+export function InlineRich({ text }: { text: string }) {
+  // Inline renderer for frozen bodies: the markdown links the copy freeze
+  // writes, plus its **bold** spans.
+  const parts = text.split(/\[([^\]]+)\]\(([^)\s]+)\)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 3 === 0 ? (
+          <BoldSpans key={i} text={part} />
+        ) : i % 3 === 1 ? (
+          <a key={i} href={parts[i + 1]}>{part}</a>
+        ) : null,
+      )}
+    </>
+  );
+}
+
+function BoldSpans({ text }: { text: string }) {
+  const chunks = text.split(/\*\*([^*]+)\*\*/g);
+  return (
+    <>
+      {chunks.map((chunk, i) =>
+        i % 2 === 1 ? <strong key={i}>{chunk}</strong> : <span key={i}>{chunk}</span>,
+      )}
+    </>
+  );
+}
+
+// Section body renderer: the copy freeze writes \n\n paragraph breaks and
+// \n-separated "- **bold.**" bullet lists; those render as paragraphs and
+// ul.point-list with real strong/link elements instead of raw markers.
+// Single-paragraph bodies keep WithLinks' shape, so pages whose copy has no
+// markdown structure render exactly as before.
+export function RichBody({ text }: { text: string }) {
+  if (!text) return null;
+  const blocks = text.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean);
+  const nodes: React.ReactNode[] = [];
+  blocks.forEach((block, i) => {
+    const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+    if (lines.length > 1 && lines.every((line) => /^[-•]\s+/.test(line))) {
+      nodes.push(
+        <ul className="point-list" key={i}>
+          {lines.map((line, j) => (
+            <li key={j}>
+              <InlineRich text={line.replace(/^[-•]\s+/, "")} />
+            </li>
+          ))}
+        </ul>,
+      );
+    } else {
+      nodes.push(
+        <p key={i}>
+          <InlineRich text={block} />
+        </p>,
+      );
+    }
+  });
+  return <>{nodes}</>;
+}
+
 export function SectionBody({ sections, single, midFigure, iconCards }: SectionsProps & { single: PageSection; midFigure?: React.ReactNode; iconCards?: React.ComponentType<{ className?: string }>[] }) {
   void sections;
   const s = single;
@@ -62,7 +122,7 @@ export function SectionBody({ sections, single, midFigure, iconCards }: Sections
     <>
       <div className={s.aside ? "section-body split" : "section-body"}>
         <div className="section-main">
-          <WithLinks text={s.body} />
+          <RichBody text={s.body} />
           {s.table ? (
           <div className="table-wrap">
             <table className="data-table">
