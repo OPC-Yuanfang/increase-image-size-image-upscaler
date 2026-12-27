@@ -50,7 +50,12 @@ export default function FreeImageUpscalerPage({ content, config }: NativeRoutePr
             <a href="/increase-image-resolution/">
               how to increase image resolution
             </a>{" "}
-            guide walks through it step by step.
+            guide walks through it step by step. And when the picture comes
+            from an AI generator headed for a blog, the{" "}
+            <a href="/ai-blog-post-image-generator/">
+              AI blog post images
+            </a>{" "}
+            guide maps the sizes blog layouts actually need.
           </p>
         </section>
         {content.faq?.length ? (

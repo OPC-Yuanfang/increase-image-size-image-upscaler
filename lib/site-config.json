@@ -242,6 +242,17 @@
       "navLabel": "Baby god images",
       "lastModified": "2026-12-26",
       "canonical": "/ai-baby-god-image-generator/"
+    },
+    {
+      "path": "/ai-blog-post-image-generator/",
+      "contentKey": "ai-blog-post-image-generator",
+      "role": "guide",
+      "title": "AI Blog Post Image Generator: Blog-Ready Results",
+      "description": "Generate blog images with any AI image generator, then make them crisp at full blog width: upscale the output 2x–8x in your browser, no sign-up.",
+      "index": true,
+      "navLabel": "AI blog post images",
+      "lastModified": "2026-12-27",
+      "canonical": "/ai-blog-post-image-generator/"
     }
   ],
   "nav": [
@@ -1304,6 +1315,10 @@
         {
           "label": "How It Works",
           "href": "/how-it-works/"
+        },
+        {
+          "label": "AI blog post images",
+          "href": "/ai-blog-post-image-generator/"
         },
         {
           "label": "Pricing",

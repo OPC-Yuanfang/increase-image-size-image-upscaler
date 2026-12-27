@@ -11,7 +11,7 @@ import type { NativeRouteProps } from "./registry";
 // /free-image-upscaler/ and /how-it-works/; the copy's own body text already
 // links to all three where the reader needs them.
 
-export default function BabyGodImagePage({ content, config }: NativeRouteProps) {
+export default function BabyGodImagePage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const ctas = content.ctas ?? [];
   const primaryHref = ctas.find((cta) => cta.primary)?.href;
@@ -48,14 +48,19 @@ export default function BabyGodImagePage({ content, config }: NativeRouteProps) 
             the <a href="/free-image-upscaler/">free image upscaler</a> guide covers
             the whole browser flow, and{" "}
             <a href="/how-it-works/">how image upscaling works</a> explains the
-            method behind the result.
+            method behind the result. For the same workflow from the other
+            side — any generator's output made blog-ready — the{" "}
+            <a href="/ai-blog-post-image-generator/">
+              AI blog post images
+            </a>{" "}
+            guide walks through it.
           </p>
         </section>
-        {content.dateModified ? (
+        {(content.dateModified ?? route.lastModified) ? (
           <p className="updated-note">
             Last updated{" "}
-            <time dateTime={content.dateModified}>
-              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
+            <time dateTime={content.dateModified ?? route.lastModified}>
+              {new Date(`${(content.dateModified ?? route.lastModified)!}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
             </time>
           </p>
         ) : null}

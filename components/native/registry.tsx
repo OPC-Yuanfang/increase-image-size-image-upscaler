@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import FreeImageUpscalerPage from "./FreeImageUpscalerPage";
 import IncreaseImageResolutionPage from "./IncreaseImageResolutionPage";
 import BabyGodImagePage from "./BabyGodImagePage";
+import AiBlogPostImagePage from "./AiBlogPostImagePage";
 import HowItWorksPage from "./HowItWorksPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/free-image-upscaler/": FreeImageUpscalerPage,
   "/increase-image-resolution/": IncreaseImageResolutionPage,
   "/ai-baby-god-image-generator/": BabyGodImagePage,
+  "/ai-blog-post-image-generator/": AiBlogPostImagePage,
   "/how-it-works/": HowItWorksPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

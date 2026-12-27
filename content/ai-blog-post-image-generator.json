@@ -1,0 +1,114 @@
+{
+  "title": "AI Blog Post Image Generator: Blog-Ready Results",
+  "description": "Generate blog images with any AI image generator, then make them crisp at full blog width: upscale the output 2x–8x in your browser, no sign-up.",
+  "h1": "AI Blog Post Images: From Generator Output to Blog-Ready",
+  "heroText": "An AI image generator makes the picture — but what it hands you is often too small or too soft to sit at the top of a blog post without blurring. No generator on this page fixes that by drawing again; the fix is enlargement, and it happens here. This guide shows you the pixel sizes a blog layout actually needs, walks you through enlarging your generated image 2x–8x in the browser tool on our home page, and ends with the checks to run before the image goes live.",
+  "ctas": [
+    {
+      "label": "Open the upscaler",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-page-covers",
+      "title": "What an AI blog post image generator does — and what it leaves undone",
+      "body": "When you search for an AI blog post image generator, you get two jobs tangled together. The first job is creation: typing a prompt and getting a picture back. Any generator does that, and this page does not — there is no generation here. The second job is the one generators are quietly bad at: handing you the picture at a size and sharpness a blog layout can actually use. Generator outputs are frequently small, square and slightly soft, because the model renders at its own working resolution, not at your theme's hero width. Drop that file into a full-width hero and the browser stretches it, and the stretch is exactly where the blur lives.\n\nSo this page covers the second half of the job: taking the image your generator produced and enlarging it to crisp, blog-ready dimensions. The tool that does it is the same browser upscaler on our [home page](/) — upload, pick a scale, compare — and everything below is written around that tool's real controls. If you landed here from another task entirely, like the [AI baby god image generator guide](/ai-baby-god-image-generator/), the workflow is identical: generate elsewhere, enlarge here."
+    },
+    {
+      "id": "blog-pixel-targets",
+      "title": "The pixel widths a blog layout asks for",
+      "body": "Before you generate anything, decide where the image will sit, because that decides the output size to aim for. Blog themes vary, but the widths below cover the common cases — measure your own theme once and these targets become exact for your site. The point of knowing the target first is that it tells you which multiplier to pick in the tool, instead of guessing and checking afterward.",
+      "items": [
+        {
+          "title": "Full-width hero: roughly 1600–1920px wide",
+          "body": "The wide banner at the top of a post, edge to edge of the screen. On a typical desktop theme this is where generator output falls shortest, since few generators deliver this wide by default."
+        },
+        {
+          "title": "In-body images: roughly 800–1200px wide",
+          "body": "Pictures inside the text column. Many blog content columns run near 700–800px, but doubling that figure gives you headroom for retina screens, where a 1:1 file looks visibly softer."
+        },
+        {
+          "title": "Thumbnails and social cards: roughly 400–600px wide",
+          "body": "Small previews in archives, related-post blocks and share cards. Generator output often already clears this bar — if it does, skip the upscaler for these and save the enlargement budget for the hero."
+        }
+      ]
+    },
+    {
+      "id": "how-to-upscale",
+      "title": "From generator file to blog width: the steps",
+      "body": "Every control named below is one you will see in the live tool — nothing extra, nothing hidden. The whole flow runs in your browser; the file you generated stays on your device.",
+      "items": [
+        {
+          "title": "Open the tool",
+          "body": "The upscaler lives on the [home page](/), first screen, no sign-up in front of it."
+        },
+        {
+          "title": "Upload the generator's file",
+          "body": "Drag in the image your generator saved — JPG, PNG or WebP are accepted, up to 20MB per file. The preview appears immediately with its dimensions, which is where you confirm what the generator actually gave you."
+        },
+        {
+          "title": "Pick 2x, 4x or 8x",
+          "body": "The scale picker is the only decision in the flow. The estimated output size shows beside the choice, so you can match it against the pixel targets above before committing — 2x to just firm up a slightly soft in-body image, 8x to take a small square to hero width."
+        },
+        {
+          "title": "Compare, then decide",
+          "body": "The before-and-after slider renders on the page from your own file, original and enlargement side by side. Slide across faces, text and fine detail — those are where an enlargement either holds or falls apart. [The full comparison checklist](/free-image-upscaler/) is on the free upscaler page if you want a second pair of eyes."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a 1024 × 1024 generator square",
+      "body": "Take the most common generator output: a square image at 1024 × 1024 pixels. Your blog's hero wants about 1600–1920px wide, so the raw file falls roughly a third to a half short. The rule for predicting what the tool returns is simple arithmetic — output width and height each equal the original multiplied by the scale you picked:\n\n- **1024 × 1024 at 2x → 2048 × 2048.** Both dimensions double. That clears the hero target with room to spare, and the smaller jump keeps the enlargement conservative.\n- **1024 × 1024 at 4x → 4096 × 4096.** More width than a hero needs, useful if the same square must also feed a cropped banner and a portrait-format card.\n- **1024 × 1024 at 8x → 8192 × 8192.** Oversized for most blogs; pick it for very small sources, like a generator output you cropped down heavily first.\n\nThe same rule works backwards, which is the more useful direction: divide your target width by the file's width to find the multiplier that lands closest. A 512px-wide file heading for a 1600px hero wants about 4x (2048px of width); a 900px-wide file wants 2x (1800px). When the arithmetic lands between scales, take the higher one and crop to the exact width afterward — a slight oversize beats a stretch."
+    },
+    {
+      "id": "free-versus-pro",
+      "title": "What free covers, and where Pro comes in",
+      "body": "Everything on this page up to the final step costs nothing: uploading the generated file, running the enlargement at any scale, and studying the on-page before-and-after comparison are all part of the free browser lane. The step that is not free is the last one — saving the enlarged image to your device is part of Pro. That is deliberate: you can judge the result in full before paying for anything, and the comparison stays free on the page so the decision is yours to make with real output, not a promised one. Pro is the site's cloud lane; the plan terms are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "wait-and-limits",
+      "title": "What to expect while it works",
+      "body": "The free lane runs on your own device — your browser does the enlarging, which is why there is no queue and no account. It also means two honest caveats. First, we do not promise speed: how long an 8x enlargement takes depends on your device's processor, and a big square on an older laptop will ask you to wait. The tool shows progress while it works, so the wait is visible rather than silent. Second, that same device-dependence applies to the 20MB file limit: what your browser can comfortably handle depends on the memory your device has available. If an enlargement stalls on a phone, try the same file on a desktop — the tool is the same."
+    },
+    {
+      "id": "pre-publish-checks",
+      "title": "Checks before the image goes live",
+      "body": "One last pass, because a blog image is judged in the layout, not in the tool. Run these against your enlarged file before you hit publish:",
+      "items": [
+        {
+          "title": "Test the flow with a sample first",
+          "body": "Upload a small generator-sized image, confirm the scale picker and the before-and-after comparison render on your setup, and confirm the download control reads exactly as the Pro lane labels it — that is the control that saves the file to your device."
+        },
+        {
+          "title": "Check the width at the layout",
+          "body": "Paste the file into a draft post at full width and view it on a desktop screen and a phone. If edges or text in the image look soft at the rendered size, step up one scale and enlarge again."
+        },
+        {
+          "title": "Write alt text for the finished image",
+          "body": "Describe what the picture shows, not that it was AI-generated or enlarged. If your post includes a before-and-after pair from the comparison view, each image gets its own alt text — the before image and the after image are different pictures to a screen reader."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I enlarge the image before or after compressing it for my blog?",
+      "answer": "Enlarge first. Compression tools shave pixels and detail from whatever you give them, so compress the enlarged, crisp file rather than the small, soft one — you get a better-looking result at the same file weight."
+    },
+    {
+      "question": "Does a higher scale always mean a sharper image?",
+      "answer": "No — a higher scale means a larger image. Sharpness depends on what the original file recorded and on the enlargement itself, which is why the before-and-after slider exists. Judge the result at the slider, and if an 8x pass looks worse than a 2x pass did, trust your eyes and keep the smaller one."
+    },
+    {
+      "question": "Why did the same file enlarge faster on my desktop than on my phone?",
+      "answer": "The free lane runs on your device, so its speed is your device's speed: a desktop with more memory and a faster processor finishes sooner. Neither result is more accurate — the enlargement is the same either way."
+    }
+  ]
+}
