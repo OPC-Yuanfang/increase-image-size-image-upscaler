@@ -43,7 +43,15 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 1 day, used only to run the generation you asked for, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage, and the switch beside the upload control decides how long one is kept. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
+      "table": {
+        "caption": "How long a cloud file is kept",
+        "columns": ["Switch beside the upload control", "What happens to the file"],
+        "rows": [
+          { "cells": ["On (default)", "Kept for at most 1 day, used only to run the generation you asked for, shared with no one else, then deleted automatically with the deletion checked"] },
+          { "cells": ["Off", "Deleted as soon as the job finishes"] }
+        ]
+      }
     },
     {
       "id": "strictly-necessary-session-cookies-paid-tier-onl",
@@ -58,7 +66,17 @@
     {
       "id": "aggregate-cookieless-measurement-statement",
       "title": "Aggregate Cookieless Measurement Statement",
-      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
+      "table": {
+        "caption": "What the aggregate counts use",
+        "columns": ["Practice", "This site"],
+        "rows": [
+          { "cells": ["Cookies", "None"] },
+          { "cells": ["Visitor or session identifier", "None"] },
+          { "cells": ["Storage on your device", "None"] },
+          { "cells": ["Browsers sending Do Not Track or Global Privacy Control", "Not counted"] }
+        ]
+      }
     },
     {
       "id": "non-affiliation",
@@ -72,22 +90,46 @@
       "items": [
         {
           "title": "Cookies set by the provider",
-          "body": "On its hosted page the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require. Those identifiers belong to the provider, and this site cannot read them."
+          "body": "",
+          "points": [
+            "On its hosted page the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require.",
+            "Those identifiers belong to the provider, and this site cannot read them."
+          ]
         },
         {
           "title": "No payment fields of our own",
-          "body": "The provider's page is also the only place a card number is ever typed for a purchase here, because this site has no payment fields of its own."
+          "body": "",
+          "points": [
+            "The provider's hosted page is the only place a card number is ever typed for a purchase here.",
+            "This site has no payment fields of its own."
+          ]
         },
         {
           "title": "Nothing left behind",
-          "body": "Because there is no cart or marketing system here at all, an unfinished checkout leaves nothing on our side to remind you about."
+          "body": "",
+          "points": [
+            "There is no cart or marketing system here at all.",
+            "An unfinished checkout leaves nothing on our side to remind you about."
+          ]
         }
       ]
     },
     {
       "id": "what-the-free-tier-stores-in-your-browser",
       "title": "What The Free Tier Stores In Your Browser",
-      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and shown back in the on-page comparison. No part of the site writes to your browser on a normal visit: no localStorage entry, no sessionStorage entry and no indexedDB database is created, and no service worker keeps an offline copy of the page — the only storage-related code here is a reserved split-test helper that stays unused while no page experiment is running. The one file the page holds is the image you chose, kept in the tab's memory only until you replace it or close the tab."
+      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and shown back in the on-page comparison. No part of the site writes to your browser on a normal visit — the table below is the full list.",
+      "table": {
+        "caption": "What the free tier writes in your browser",
+        "columns": ["Storage", "On a normal visit"],
+        "rows": [
+          { "cells": ["localStorage", "No entry is created"] },
+          { "cells": ["sessionStorage", "No entry is created"] },
+          { "cells": ["indexedDB", "No database is created"] },
+          { "cells": ["Service worker", "None is registered, so no offline copy of the page is kept"] },
+          { "cells": ["Split-test helper", "Reserved storage-related code, unused while no page experiment is running"] },
+          { "cells": ["The image you chose", "Held in the tab's memory only, until you replace it or close the tab"] }
+        ]
+      }
     },
     {
       "id": "blocking-or-clearing-cookies-here",
@@ -101,11 +143,20 @@
       "items": [
         {
           "title": "No account on the free side",
-          "body": "Free use creates no account: there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete. An account exists only on the paid side — buying Pro creates it during the payment provider's checkout, the privacy policy's account-email section says what that account holds, and the terms and refund pages cover cancelling the subscription from it."
+          "body": "",
+          "points": [
+            "Free use creates no account — there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete.",
+            "An account exists only on the paid side: buying Pro creates it during the payment provider's checkout.",
+            "The privacy policy's account-email section says what that account holds; the terms and refund pages cover cancelling the subscription from it."
+          ]
         },
         {
           "title": "Where a free visitor's own words sit",
-          "body": "The only place a free visitor's own words sit on our side is a message sent through the contact page, which holds what you typed and the reply address you chose, for as long as answering it takes."
+          "body": "",
+          "points": [
+            "The only place a free visitor's own words sit on our side is a message sent through the contact page.",
+            "It holds what you typed and the reply address you chose, for as long as answering it takes."
+          ]
         },
         {
           "title": "Where to start",
@@ -116,7 +167,15 @@
     {
       "id": "sites-this-page-links-out-to",
       "title": "Pages This Site Links To",
-      "body": "Links can leave this site: the privacy policy, the terms page and any credit for a sample image all point elsewhere, and every site you reach that way makes its own decisions about cookies. This policy stops at our domain. A page you open from here sets what it sets under its own notice, and clearing this site's data never touches what another site stored about you. Sample-image credits, where a page names the source of an example picture, are the same kind of outbound door: the licence lives on the source's page, not here."
+      "body": "Links can leave this site: the privacy policy, the terms page and any credit for a sample image all point elsewhere. This policy stops at our own site: a page you open from here sets what it sets under its own notice, and clearing this site's data never touches what another site stored about you.",
+      "table": {
+        "caption": "Where the links out lead",
+        "columns": ["Link", "Whose rules apply there"],
+        "rows": [
+          { "cells": ["Privacy policy and terms pages", "Each page you reach makes its own decisions about cookies under its own notice"] },
+          { "cells": ["Sample-image credits", "The licence lives on the source's page, not here"] }
+        ]
+      }
     }
   ],
   "schema": {
