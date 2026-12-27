@@ -71,6 +71,27 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <section className="section" id={trust.id} aria-labelledby={`h-${trust.id}`}>
             <h2 id={`h-${trust.id}`}>{trust.title}</h2>
             <p className="lede">{trust.body}</p>
+            <figure className="pay-flow">
+              <svg
+                viewBox="0 0 720 130"
+                role="img"
+                aria-label="Card details travel from your browser straight to Waffo's hosted checkout; this site's servers only receive the payment result."
+              >
+                <g fill="none" strokeWidth="2">
+                  <rect x="14" y="42" width="184" height="46" rx="10" style={{ stroke: "var(--line)", fill: "var(--surface)" }} />
+                  <rect x="266" y="42" width="188" height="46" rx="10" style={{ stroke: "var(--accent)", fill: "var(--surface)" }} />
+                  <rect x="522" y="42" width="184" height="46" rx="10" style={{ stroke: "var(--line)", strokeDasharray: "5 5", fill: "var(--surface)" }} />
+                  <path d="M202 65h56m0 0-10-7m10 7-10 7" style={{ stroke: "var(--accent)" }} strokeWidth="2.5" />
+                  <path d="M458 65h56m0 0-10-7m10 7-10 7" style={{ stroke: "var(--muted)" }} />
+                </g>
+                <text x="106" y="70" textAnchor="middle" style={{ fill: "var(--text)" }} fontSize="15" fontWeight="600">Your browser</text>
+                <text x="360" y="70" textAnchor="middle" style={{ fill: "var(--accent)" }} fontSize="15" fontWeight="600">Waffo checkout</text>
+                <text x="614" y="70" textAnchor="middle" style={{ fill: "var(--muted)" }} fontSize="15">This site</text>
+                <text x="230" y="30" textAnchor="middle" style={{ fill: "var(--accent)" }} fontFamily="var(--mono)" fontSize="12">card details</text>
+                <text x="486" y="30" textAnchor="middle" style={{ fill: "var(--muted)" }} fontFamily="var(--mono)" fontSize="12">result only</text>
+              </svg>
+              <figcaption>Card details go from your browser straight to Waffo's hosted checkout — this site's servers only receive the payment result.</figcaption>
+            </figure>
             <p className="lede">
               Already subscribed?{" "}
               <a href="/api/pay/portal" data-shipsite-billing-portal>
