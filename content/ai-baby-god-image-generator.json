@@ -1,8 +1,8 @@
 {
   "title": "AI Baby God Image Generator: Enlarge to Poster Size",
-  "description": "How AI baby god image generators work, and how to enlarge your divine-style baby image 2x or 4x in the browser — free, no sign-up, watermark-free download included.",
+  "description": "How AI baby god image generators work, and how to enlarge your divine-style baby image up to 8x in the browser — free to start, no sign-up needed.",
   "h1": "AI Baby God Image Generator: Create the Look, Then Enlarge It for Print",
-  "heroText": "An AI baby god image generator gives you a divine-style baby portrait — chubby cheeks, a halo, flowing robes, usually at a resolution too small for anything but a phone screen. This site does not generate those images; it enlarges them. Once you have your picture from any AI image tool, bring it here and scale it 2x or 4x in your browser — free, no sign-up, and the enlarged file downloads free with no watermark. When you need 8x, that is the paid cloud lane's job.",
+  "heroText": "An AI baby god image generator gives you a divine-style baby portrait — chubby cheeks, a halo, flowing robes, usually at a resolution too small for anything but a phone screen. This site does not generate those images; it enlarges them. Once you have your picture from any AI image tool, bring it here and scale it up to 8x in your browser, free to start, with no sign-up and no queue.",
   "ctas": [
     {
       "label": "Enlarge your baby god image",
@@ -28,7 +28,7 @@
     {
       "id": "bring-it-here",
       "title": "Bring it to the upscaler",
-      "body": "Open the tool on the [home page](/) and drop the image in — JPG, PNG or WebP, up to 20MB. Everything runs in your browser: no account, no queue, nothing uploaded anywhere. Pick 2x or 4x — the paid cloud lane adds 8x. The output size is your original pixel count times the multiplier, and that estimate shows beside the choice — so work backwards from where the image is going. A square portrait heading for a small framed print usually needs less than 4x; a tiny generated file bound for poster size is where the cloud lane's 8x earns its keep."
+      "body": "Open the tool on the [home page](/) and drop the image in — JPG, PNG or WebP, up to 20MB. Everything runs in your browser: no account, no queue, nothing uploaded anywhere. Pick 2x, 4x or 8x. The output size is your original pixel count times the multiplier, and that estimate shows beside the choice — so work backwards from where the image is going. A square portrait heading for a small framed print usually needs less than 8x; a tiny generated file bound for poster size is where the top multiplier earns its keep."
     },
     {
       "id": "compare",
@@ -38,7 +38,7 @@
     {
       "id": "keep-it",
       "title": "Saving the enlarged file",
-      "body": "Viewing, comparing and downloading the finished file are free at 2x and 4x — no watermark, nothing uploaded. What the paid plans add is the cloud lane: 8x enlargements, batch runs for a whole set of keepsakes, and a monthly allowance of cloud generations — 200 on Pro ($6 a month, $60 a year) or 700 on Studio ($16 a month, $160 a year), with Studio's batch taking up to 25 images. If you only need one portrait at a modest scale, start free and download it."
+      "body": "Viewing, comparing and saving the finished file to your device are all free in the browser lane — watermark-free download, no account. The paid plans add the site's cloud lane, where the job runs instead of on your device: Pro, $6 a month or $60 a year, unlocks uploads up to 30MB and batch upscaling if you are enlarging a whole set of keepsakes, with up to 200 cloud generations a month. If you only need one portrait at a modest scale, start free and see the result first."
     },
     {
       "id": "boundary",

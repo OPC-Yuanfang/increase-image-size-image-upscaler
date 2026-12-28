@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Increase Image Size / Image Upscaler",
-      "description": "Free 2x and 4x enlargement in your browser — nothing uploaded, watermark-free download. Pro adds the cloud lane: 8x, batch runs, 200 cloud generations a month ($6 a month or $60 a year); Studio raises it to 700 ($16 a month or $160 a year). Cancel anytime.",
+      "description": "Free browser enlargement at 2x and 4x, or Pro for the cloud lane: 8x, batch runs and 200 cloud generations a month. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -252,17 +252,6 @@
       "navLabel": "AI blog post images",
       "lastModified": "2026-12-27",
       "canonical": "/ai-blog-post-image-generator/"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "role": "legal",
-      "title": "Refund Policy — Increase Image Size Image Upscaler",
-      "description": "Refund Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
-      "index": true,
-      "navLabel": "Refund",
-      "lastModified": "2026-12-28",
-      "canonical": "/refund/"
     }
   ],
   "nav": [
@@ -832,7 +821,7 @@
           "required": true,
           "typical": {
             "kind": "photo",
-            "profile": "a 2-8 MB JPEG or PNG photo, 800-4000 px on the long edge; a single file up to 20 MB free, up to 100 MB on Pro"
+            "profile": "a 2-8 MB JPEG or PNG photo, 800-4000 px on the long edge; a single file up to 20 MB free, up to 30 MB on Pro"
           }
         },
         {
@@ -1446,19 +1435,23 @@
         {
           "label": "Terms of Service",
           "href": "/terms/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
         }
       ]
     }
   ],
   "footerNote": "An independent site run by its owner. Not affiliated with Bigjpg, ImgUpscaler or Upscayl. Free enlargement runs in your browser; cloud upscales are part of the paid plans.",
-  "freeFirstLaunch": null,
   "qualityData": {
     "cloudUploads": false,
     "retentionDays": 0,
     "donation": false
+  },
+  "analyticsTags": {
+    "ga4": "G-RCLMFFSV2R",
+    "clarity": "zr3z2ojmiq",
+    "cloudflare": "b0f0f3ade4064c2e80be9603d80a7ea5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "imageupscaler.dev"
+    }
   }
 }

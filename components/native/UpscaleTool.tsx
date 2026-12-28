@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE } from "@/lib/capability-ops/upscale";
+import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE } from "@/lib/capability-ops/upscale";
 
 /** A small photo bundled with the site that the empty state's main action
  * enlarges end to end, so the tool reaches a real result without ever
@@ -9,11 +9,10 @@ import { measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_S
 const SAMPLE_URL = "/images/sample-photo.png";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
-import { LimitCard, OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
+import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 
-// 2x and 4x run in the visitor's browser (the free lane, the pricing
-// contract); 8x is the paid cloud lane — the cloud engine owns its output
-// size, so its chip is never constrained by this device's canvas ceiling.
+// 2x/4x/8x (the pricing contract: 2x/4x run in the browser, 8x runs on the
+// cloud lane): a multiplier whose output would not fit never renders.
 const SCALES = [2, 4, 8];
 const MAX_BYTES = 20 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
@@ -42,29 +41,14 @@ function fileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function UpscaleTool({ language, offer: offerProp }: { language: string; offer?: PaywallOffer }) {
+export default function UpscaleTool({ language, offer }: { language: string; offer?: PaywallOffer }) {
   const t = uiStringsFor(language);
-  // The pricing contract's entry offer (Pro, $6 a month), checked out at the
-  // Worker's own checkout; a page may pass a tuned offer, but the tool never
-  // falls back to a link that is not the entry tier's checkout.
-  const offer: PaywallOffer =
-    offerProp ?? {
-      id: "pro",
-      tierId: "pro",
-      button: t.offerCta,
-      terms: t.payTerms,
-      href: "/api/pay/checkout?plan=pro",
-    };
   const [file, setFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [scale, setScale] = useState(2);
   const [phase, setPhase] = useState<Phase>("idle");
   const [stage, setStage] = useState("");
   const [fraction, setFraction] = useState(0);
-  // Which lane the current job runs on: the browser's own (2x/4x) or the
-  // paid cloud lane (8x) — the progress bar draws the cloud's wait as an
-  // indeterminate sweep, since the Worker reports no fraction.
-  const [lane, setLane] = useState<"browser" | "cloud">("browser");
   const [etaSeconds, setEtaSeconds] = useState<number | null>(null);
   const [srcW, setSrcW] = useState(0);
   const [srcH, setSrcH] = useState(0);
@@ -104,12 +88,6 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
   // signed-in plan once from the Worker — /api/auth/me answers the same
   // shape the pricing page uses ({ signedIn, plan }).
   const [pro, setPro] = useState(false);
-  // proRef lets the file-picker guard see the current plan without adding
-  // `pro` to pick's callback deps (a stale false would cap Pro uploads at 20 MB).
-  const proRef = useRef(false);
-  useEffect(() => {
-    proRef.current = pro;
-  }, [pro]);
   useEffect(() => {
     let alive = true;
     fetch("/api/auth/me")
@@ -174,10 +152,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
         resetJob();
         return;
       }
-      // The browser lane's largest honest multiplier for this device: 4x,
-      // else 2x — 8x is never a browser-lane result (the contract's cloud
-      // lane runs it on the site's Worker).
-      const best = outputFits(4, w, h) ? 4 : outputFits(2, w, h) ? 2 : 0;
+      const best = bestScale(w, h);
       resetJob();
       if (best > 0) {
         scaleRef.current = best;
@@ -212,7 +187,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
       // throwing). If the measurement shrinks the ceiling below this pick's
       // multiplier, re-run the same constraint — but never over a newer pick
       // or a multiplier the visitor has since chosen.
-      if (Math.max(w, h) * 4 > SAFE_OUTPUT_SIDE) {
+      if (Math.max(w, h) * 8 > SAFE_OUTPUT_SIDE) {
         const token = pickToken.current;
         const chosenScale = scale;
         void measureDeviceCeilingAsync().then(() => {
@@ -247,12 +222,8 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
       } else if (rest && rest.length > 0) {
         setBatchNote(true);
       }
-      // Upload caps follow the contract the Worker sells (/api/pay/plan's
-      // uploadMaxMb: 20 MB free, 100 MB Pro), so the entitlement a Pro
-      // subscription buys is real at the file picker, not just on paper.
-      const cap = proRef.current ? 100 * 1024 * 1024 : MAX_BYTES;
-      if (chosen.size > cap) {
-        setError(proRef.current ? t.errTooLargePro : t.errTooLarge);
+      if (chosen.size > MAX_BYTES) {
+        setError(t.errTooLarge);
         setPhase("error");
         return;
       }
@@ -273,87 +244,6 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
     [reset, measure, t, pro],
   );
 
-  // 8x belongs to the paid cloud lane (the pricing contract): a Pro
-  // visitor's 8x job goes to the Worker's metered route and comes back as a
-  // finished PNG. The quota, the not-connected state and the sign-in
-  // requirement are the Worker's own answers, each shown beside the run
-  // control that caused them.
-  async function runCloudJob(jobFile: File) {
-    setPhase("working");
-    setError("");
-    setErrorDetail("");
-    setStage(t.stageCloud);
-    setFraction(0.05);
-    setEtaSeconds(null);
-    setLane("cloud");
-    try {
-      if (jobFile.size > 10 * 1024 * 1024) {
-        setError(t.errCloudTooLarge);
-        setPhase("error");
-        track("failure", { reason: "cloud_too_large", scale: 8 });
-        return;
-      }
-      const bytes = new Uint8Array(await jobFile.arrayBuffer());
-      let binary = "";
-      for (let i = 0; i < bytes.length; i += 0x8000) {
-        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      }
-      const dataUri = `data:${jobFile.type || "image/png"};base64,${btoa(binary)}`;
-      const res = await fetch("/api/upscale/cloud", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image_base64: dataUri, scale: "8" }),
-      });
-      if (res.status === 401) {
-        setError(t.errCloudSignIn);
-        setPhase("error");
-        track("failure", { reason: "cloud_auth", scale: 8 });
-        return;
-      }
-      if (res.status === 429 || res.status === 403) {
-        const body = (await res.json().catch(() => ({}))) as { allowance?: { limit?: number } };
-        setError(formatMessage(t.errCloudLimit, { limit: body.allowance?.limit ?? 200 }));
-        setPhase("error");
-        track("failure", { reason: "cloud_limit", scale: 8 });
-        return;
-      }
-      if (res.status === 503) {
-        setError(t.errCloudNotConnected);
-        setPhase("error");
-        track("failure", { reason: "cloud_not_connected", scale: 8 });
-        return;
-      }
-      if (!res.ok) throw new Error("cloud_failed");
-      const payload = (await res.json()) as { image_base64: string; width: number; height: number; scale: number };
-      const source = payload.image_base64.startsWith("data:") ? payload.image_base64 : `data:image/png;base64,${payload.image_base64}`;
-      const blob = await (await fetch(source)).blob();
-      const item: Done = {
-        url: URL.createObjectURL(blob),
-        name: `${jobFile.name.replace(/\.[a-z0-9]+$/i, "")}-8x.png`,
-        bytes: blob.size,
-        inW: srcW || 0,
-        inH: srcH || 0,
-        outW: payload.width,
-        outH: payload.height,
-        note: t.cloudNote,
-      };
-      setFraction(1);
-      setDone(item);
-      setBatch((prev) => (prev.some((b) => b.url === item.url) ? prev : [...prev, item]));
-      setSplit(50);
-      setPhase("success");
-      if (!paidUseFired.current) {
-        paidUseFired.current = true;
-        track("first_paid_use", { scale: 8, lane: "cloud" });
-      }
-      track("result", { scale: 8, lane: "cloud" });
-    } catch {
-      setError(t.errGeneric);
-      setPhase("error");
-      track("failure", { reason: "cloud_exception", scale: 8 });
-    }
-  }
-
   async function runJob(jobFile: File, jobScale: number) {
     setPhase("working");
     setError("");
@@ -365,7 +255,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
     try {
       const result = await upscaleRun(
         { image: jobFile, scale: String(jobScale) },
-        { params: { maxInputBytes: proRef.current ? 100 * 1024 * 1024 : MAX_BYTES, acceptMimeTypes: ACCEPT } },
+        { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } },
         (value, label) => {
           setFraction(Math.min(0.98, value));
           // Remaining-time estimate beside the stage bar (parity T5), honest
@@ -444,9 +334,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
       });
       setSrcW(w);
       setSrcH(h);
-      // The sample always demonstrates the browser lane (8x is the cloud
-      // lane's job): at most 4x locally, whatever multiplier was picked.
-      const jobScale = outputFits(scale, w, h) && scale <= 4 ? scale : outputFits(4, w, h) ? 4 : 2;
+      const jobScale = outputFits(scale, w, h) ? scale : bestScale(w, h) || scale;
       scaleRef.current = jobScale;
       setScale(jobScale);
       await runJob(sample, jobScale);
@@ -466,19 +354,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
     pressCount.current += 1;
     track("use", { press: pressCount.current, scale });
     if (!file) {
-      setLane("browser");
       void runSample();
-      return;
-    }
-    if (scale === 8) {
-      if (!proRef.current) {
-        // The 8x pick is the paid cloud lane: the press answers where the
-        // visitor just picked — the limit card under the chips comes forward.
-        document.getElementById("wb-scale8-limit")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        return;
-      }
-      // Pro's 8x job goes to the metered cloud lane (the pricing contract).
-      void runCloudJob(file);
       return;
     }
     // Pro batch (orq_r1n47kczk7): the queued files run one after the first,
@@ -503,12 +379,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
     pressCount.current += 1;
     track("use", { press: pressCount.current, scale, retry: true });
     if (!file) {
-      setLane("browser");
       void runSample();
-      return;
-    }
-    if (scale === 8 && proRef.current) {
-      void runCloudJob(file);
       return;
     }
     void runJob(file, scale);
@@ -547,10 +418,11 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
           gave), and "Remove image" clears it when they take the file back. */}
       <input
         ref={inputRef}
+        id="upscale-source-file"
         type="file"
         accept={ACCEPT.join(",")}
         hidden
-        data-tool-input="image"
+        data-tool-input="source"
         onChange={(event) => {
           setPreviewBroken(false);
           const files = Array.from(event.target.files ?? []);
@@ -612,14 +484,13 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
               </p>
             ) : null}
             <div className="wb-actions">
-              {/* The enlarged file downloads free at 2x and 4x, no watermark
-                  (the pricing contract's free tier): every visitor takes their
-                  own result away from this one control. */}
+              {/* Download is free on every lane (the pricing contract): the
+                  free browser lane downloads its result watermark-free; the
+                  offers sell the cloud lane and batch, never the download. */}
               <a
                 className="download"
                 href={done.url}
                 download={done.name}
-                data-tool-download="image"
                 onClick={() => track("export", { scale, batch: batch.length })}
               >
                 {t.downloadFree}
@@ -628,16 +499,6 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
                 {t.startOver}
               </button>
             </div>
-            {!pro ? (
-              // Trust beside the offer (conv-2026-12-12-trust-marks): the
-              // methods the hosted checkout takes and the honest terms — no
-              // counts, no reviews, no timers. Never covers the button.
-              <p className="wb-trust">
-                <span>{t.payMarks}</span>
-                <span>{t.payTerms}</span>
-                <span>{t.payRefund}</span>
-              </p>
-            ) : null}
             {offerShowable ? (
               <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.proBullet1, t.proBullet2, t.proBullet3]} trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`} />
             ) : null}
@@ -710,8 +571,13 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
               <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
             </svg>
             <p className="drop-title">{t.dropTitle}</p>
-            <p className="drop-hint">{pro ? t.dropHintPro : t.dropHint}</p>
-            <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+            <p className="drop-hint">{t.dropHint}</p>
+            <button
+              type="button"
+              className="choose"
+              aria-controls="upscale-source-file"
+              onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}
+            >
               {t.chooseImage}
             </button>
           </div>
@@ -734,11 +600,8 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
         <div role="radiogroup" aria-label={t.enlargeBy} data-tool-input="scale" className="wb-scale-group">
           <p className="wb-label">{t.enlargeBy}</p>
           <div className="wb-scales">
-            {SCALES.map((value) => {
-              // 8x is the cloud lane: its chip is always operable (the cloud
-              // engine owns the output size); the browser lane's chips follow
-              // this device's measured canvas ceiling.
-              const allowed = value === 8 || srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
+            {(srcW > 0 && outputFits(8, srcW, srcH) ? SCALES : SCALES.filter((value) => value !== 8)).map((value) => {
+              const allowed = srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
               return (
                 <label key={value} className={allowed ? "wb-scale" : "wb-scale wb-scale-limit"} data-on={scale === value || undefined}>
                   <input
@@ -750,7 +613,6 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
                     className="chip-radio"
                   />
                   {value === 2 ? t.scale2x : value === 4 ? t.scale4x : t.scale8x}
-                  {value === 8 && !pro ? <em className="chip-pro">Pro</em> : null}
                 </label>
               );
             })}
@@ -760,21 +622,6 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
           <p className="wb-notice" role="status">
             {chipNote}
           </p>
-        ) : null}
-        {scale === 8 && !pro ? (
-          // The 8x pick is the paid cloud lane: the kit's limit card stands
-          // where the visitor just picked, with the free lane beside it.
-          <LimitCard
-            id="wb-scale8-limit"
-            offer={offer}
-            title={t.offerLimitTitle}
-            limit={{ free: 4, paid: 8, unit: "x" }}
-            formatValue={(value: number) => `${value}x`}
-            freeLabel={t.limitFreeLabel}
-            paidLabel={t.limitProLabel}
-            workaround={t.offerLimitWorkaround}
-            trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`}
-          />
         ) : null}
 
         {/* The accent fill belongs to the tool's one primary action (the
@@ -827,7 +674,7 @@ export default function UpscaleTool({ language, offer: offerProp }: { language: 
             <p className="pro-kicker">{t.proCardKicker}</p>
             <p className="pro-line">{t.proCardLine}</p>
             <p className="pro-cta">
-              <a className="uc-link" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro">{t.proCardCta}</a>
+              <a className="uc-link" href="/api/pay/checkout?plan=pro">{t.proCardCta}</a>
             </p>
             <p className="pro-terms">{t.proCardTerms}</p>
           </div>

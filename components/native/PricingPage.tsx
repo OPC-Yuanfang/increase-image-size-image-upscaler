@@ -33,15 +33,27 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <aside className="section-aside">
               <h3>At a glance</h3>
               <ul className="point-list">
-                <li>Free: 2x and 4x in your browser — no account, download included, watermark-free</li>
-                <li>Pro: the cloud lane — 8x enlargements, batch runs of 10, 200 cloud generations a month</li>
-                <li>$6 a month, or $60 a year</li>
-                <li>Studio: batch runs of 25, 700 cloud generations a month, priority queue — $16 a month or $160 a year</li>
+                <li>Free: 2x and 4x enlarging in your browser, watermark-free downloads — no account, no monthly count</li>
+                <li>Pro: the cloud lane — up to 8x, batch runs of 10 with one ZIP, 200 cloud generations a month</li>
+                <li>Studio: 700 cloud generations a month, batch runs of 25, priority in the queue</li>
+                <li>Pro $6 a month or $60 a year; Studio $16 a month or $160 a year — cancel any time</li>
               </ul>
             </aside>
           </div>
 
           <PlanCards language={config.language ?? "en"} />
+          {/* The manage/cancel control is on the page itself, not gated on a
+              content section (site-outcome:checkout-manage-missing): a buyer
+              must always be able to find where to cancel. */}
+          <div className="item-card portal-note">
+            <h3>Already subscribed?</h3>
+            <p>
+              <a href="/api/pay/portal" data-shipsite-billing-portal>
+                Manage or cancel your subscription
+              </a>{" "}
+              in the billing portal — the same place your account menu links to.
+            </p>
+          </div>
           <WeekResults />
         </section>
 

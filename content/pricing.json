@@ -118,7 +118,7 @@
   "faq": [
     {
       "question": "Can I cancel?",
-      "answer": "Yes, any time, from your account. Cancelling stops the next charge; you keep your plan's cloud allowance until the end of the period you have paid for, then the tool returns to the free tier — 2x and 4x on your device, free downloads, for as long as you like. Details are on the [refund and cancellation policy](/refund-policy/)."
+      "answer": "Yes, any time — the Manage subscription control in the plans section of this page opens the billing portal, where cancelling is one click. Cancelling stops the next charge; you keep your plan's cloud allowance until the end of the period you have paid for, then the tool returns to the free tier — 2x and 4x on your device, watermark-free downloads, for as long as you like. Details are on the [refund and cancellation policy](/refund-policy/)."
     },
     {
       "question": "Do you give refunds?",
@@ -192,7 +192,7 @@
             "name": "Can I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, any time. Cancelling stops the next charge; you keep the allowance until the end of the paid period, then return to the free tier."
+              "text": "Yes, any time. The Manage subscription control on the pricing page opens the billing portal. Cancelling stops the next charge; you keep the allowance until the end of the paid period, then return to the free tier."
             }
           },
           {

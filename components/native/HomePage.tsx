@@ -77,18 +77,18 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                       <svg
                         viewBox="0 0 760 210"
                         role="img"
-                        aria-label="Free plan limits beside the Pro cloud lane: 20 MB uploads and no monthly count in the browser; 100 MB uploads, 4000 by 4000 output and 120 cloud generations a month on Pro."
+                        aria-label="Free plan limits beside the Pro cloud lane: 20 MB uploads and no monthly count in the browser; 30 MB uploads, batch runs and 200 cloud generations a month on Pro."
                       >
                         <text x="20" y="26" style={{ fill: "var(--text)" }} fontSize="18" fontWeight="600">Upload size</text>
                         <rect x="20" y="40" width="72" height="26" rx="4" style={{ fill: "color-mix(in srgb, var(--muted) 35%, transparent)" }} />
                         <text x="100" y="59" style={{ fill: "var(--muted)" }} fontSize="16">Free · 20 MB</text>
                         <rect x="20" y="76" width="360" height="26" rx="4" style={{ fill: "var(--accent)" }} />
-                        <text x="390" y="95" style={{ fill: "var(--text)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 100 MB</text>
+                        <text x="390" y="95" style={{ fill: "var(--text)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 30 MB</text>
                         <text x="20" y="140" style={{ fill: "var(--text)" }} fontSize="18" fontWeight="600">Cloud generations</text>
                         <rect x="20" y="152" width="216" height="26" rx="4" style={{ fill: "var(--accent)" }} />
-                        <text x="246" y="171" style={{ fill: "var(--muted)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 120 a month · output up to 4000 × 4000</text>
+                        <text x="246" y="171" style={{ fill: "var(--muted)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 200 a month · batch up to 10 as a ZIP</text>
                       </svg>
-                      <figcaption>The two lanes side by side: the browser lane has no monthly count; the cloud lane lifts the upload and output limits.</figcaption>
+                      <figcaption>The two lanes side by side: the browser lane has no monthly count; the cloud lane lifts the upload limit and adds a monthly generation allowance.</figcaption>
                     </figure>
                   ) : null
                 }

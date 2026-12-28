@@ -185,7 +185,7 @@ export function SectionBody({ sections, single, midFigure, iconCards }: Sections
                         <Icon />
                       </span>
                       <h3>{item.title}</h3>
-                      <WithLinks text={item.body} />
+                      <RichBody text={item.body} />
                     </div>
                   );
                 })}

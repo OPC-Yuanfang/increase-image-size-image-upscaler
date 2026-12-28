@@ -31,7 +31,7 @@ _(none yet)_
 - 2026-12-05 · UpscaleTool 的 data-state 与 data-tool-output 是自动化验收的契约：任务开始置 working，结束必须翻到 success/error 并写入真实输出尺寸与文件大小（<1MB 用 KB）；改工具时这两个属性与可见结果必须同步，不能只画结果不翻状态。 — why: run_a8ec1a81-767 QA 因点击主操作后 data-state 停在 idle 11.5s、data-tool-output 不变而阻断（route-1 e2e），尽管访客能看到 ~2s 出结果；本轮 build 已修，后续改 UpscaleTool.tsx 不得回退。 (from run_a8ec1a81-767-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-28 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_1cb2fc31-20b-infra-qa)
 
 ## Lessons
 - 2026-12-15 · A partial Waffo storeWebhooks read (asking only id/url/testMode) can return [] even when live webhooks exist — re-read with all fields (url, testMode, channel, enabled, events) before concluding a webhook is absent; neve — why: Go-live verification 2026-12-15 (run on prj_40242229-2b6): the short-field query silently returned [] while the full-field query found live webhook 5729a161-dff1-419a-accf-0abbf6250322 at https://imageupscaler.dev/api/pay/webhook. (from run_a1d784b6-8f3)

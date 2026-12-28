@@ -1,29 +1,187 @@
 {
-  "title": "Privacy Policy – Increase Image Size Image Upscaler",
-  "description": "What Increase Image Size Image Upscaler collects and stores: nothing on the free browser mode, the picture you send on a paid cloud mode, and your account email.",
+  "title": "Privacy Policy — Increase Image Size / Image Upscaler",
+  "description": "Free jobs never leave your device. Pro uploads are deleted within 24 hours. What we collect, why, and how to exercise your CCPA and CPRA rights.",
   "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "Short version: free enlargement happens on your device and touches no server. This page covers the small amount of data the paid plan and the site itself do handle.",
+  "ctas": [
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "dateModified": "2026-12-05",
   "sections": [
     {
-      "id": "collect",
-      "title": "What we collect",
-      "body": "The free mode runs on your device: your picture is processed in your browser and never sent to a server, so we receive nothing from it. A paid cloud mode is different: to use a stronger model on our server, your input picture is sent to the site's server and processed there. When you buy a plan, we receive the email address and billing details the payment provider passes to us."
-    },
-    {
-      "id": "use",
-      "title": "How your data is used",
-      "body": "Pictures sent for a paid cloud mode are used only to produce your result. Account emails are used for receipts, plan management and service messages. We do not build advertising profiles from site usage."
+      "id": "data",
+      "title": "What we handle and why",
+      "body": "",
+      "items": [
+        {
+          "title": "Free-path images",
+          "body": "Never uploaded. They exist only in your browser's memory and are gone when you close the tab. No server, no third party, zero retention."
+        },
+        {
+          "title": "Pro cloud images",
+          "body": "Uploaded only to run the generation you asked for, and deleted within 24 hours of processing."
+        },
+        {
+          "title": "Account email",
+          "body": "Collected when you buy Pro, used for the account, receipts and service notices. Kept while the account is active."
+        },
+        {
+          "title": "Aggregate statistics",
+          "body": "Counted in totals, with no device storage on our side and no personal identifiers."
+        }
+      ]
     },
     {
       "id": "rights",
-      "title": "Your choices and requests",
-      "body": "You can ask for your account email to be deleted at any time through the form on the [contact page](/contact/). Because the free mode holds nothing on our side, there is nothing to request about pictures you processed there. The [cookie policy](/cookies/) lists what the site itself stores in your browser and how to clear it."
+      "title": "Your rights",
+      "body": "If you are a California resident, CCPA and CPRA give you the right to know, delete, correct, limit use, and opt out of sale or sharing, including through a Global Privacy Control signal. We do not sell personal information. Exercise any of these through the [contact form](/contact/) or by writing to [hello@imageupscaler.dev](mailto:hello@imageupscaler.dev); we respond within the timelines the law sets."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage, and the switch beside the upload control decides how long one is kept. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
+      "table": {
+        "caption": "How long a cloud file is kept",
+        "columns": ["Switch beside the upload control", "What happens to the file"],
+        "rows": [
+          { "cells": ["On (default)", "Kept for at most 1 day, used only to run the generation you asked for, shared with no one else, then deleted automatically with the deletion checked"] },
+          { "cells": ["Off", "Deleted as soon as the job finishes"] }
+        ]
+      }
+    },
+    {
+      "id": "strictly-necessary-session-cookies-paid-tier-onl",
+      "title": "Strictly Necessary Session Cookies (Paid Tier Only)",
+      "body": "This site sets no sign-in session cookies today. Buying Pro creates an account during the payment provider's checkout, and your billing status is kept by the payment provider's own session, not by a cookie this site stores. If a strictly necessary session cookie is ever needed here, this policy will be updated first."
+    },
+    {
+      "id": "no-functional-analytics-or-advertising-cookies",
+      "title": "No Functional, Analytics Or Advertising Cookies",
+      "body": "No functional, analytics or advertising cookies are used, so there is nothing to opt out of and no consent banner is shown. If such cookies are ever introduced, this policy will be updated first and consent collected as described."
+    },
+    {
+      "id": "aggregate-cookieless-measurement-statement",
+      "title": "Aggregate Cookieless Measurement Statement",
+      "body": "To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
+      "table": {
+        "caption": "What the aggregate counts use",
+        "columns": ["Practice", "This site"],
+        "rows": [
+          { "cells": ["Cookies", "None"] },
+          { "cells": ["Visitor or session identifier", "None"] },
+          { "cells": ["Storage on your device", "None"] },
+          { "cells": ["Browsers sending Do Not Track or Global Privacy Control", "Not counted"] }
+        ]
+      }
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "cookies-set-at-checkout-by-payment-provider",
+      "title": "Cookies Set At Checkout By The Payment Provider",
+      "body": "A purchase never happens on this domain. Checkout opens on the payment provider's own hosted page, where the provider's own privacy notice applies.",
+      "items": [
+        {
+          "title": "Cookies set by the provider",
+          "body": "",
+          "points": [
+            "On its hosted page the provider sets the strictly necessary cookies its billing, fraud-prevention and subscription checks require.",
+            "Those identifiers belong to the provider, and this site cannot read them."
+          ]
+        },
+        {
+          "title": "No payment fields of our own",
+          "body": "",
+          "points": [
+            "The provider's hosted page is the only place a card number is ever typed for a purchase here.",
+            "This site has no payment fields of its own."
+          ]
+        },
+        {
+          "title": "Nothing left behind",
+          "body": "",
+          "points": [
+            "There is no cart or marketing system here at all.",
+            "An unfinished checkout leaves nothing on our side to remind you about."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-the-free-tier-stores-in-your-browser",
+      "title": "What The Free Tier Stores In Your Browser",
+      "body": "Enlarging an image is done entirely by code running in your tab: the file is read from your disk, resized in memory and shown back in the on-page comparison. No part of the site writes to your browser on a normal visit — the table below is the full list.",
+      "table": {
+        "caption": "What the free tier writes in your browser",
+        "columns": ["Storage", "On a normal visit"],
+        "rows": [
+          { "cells": ["localStorage", "No entry is created"] },
+          { "cells": ["sessionStorage", "No entry is created"] },
+          { "cells": ["indexedDB", "No database is created"] },
+          { "cells": ["Service worker", "None is registered, so no offline copy of the page is kept"] },
+          { "cells": ["Split-test helper", "Reserved storage-related code, unused while no page experiment is running"] },
+          { "cells": ["The image you chose", "Held in the tab's memory only, until you replace it or close the tab"] }
+        ]
+      }
+    },
+    {
+      "id": "blocking-or-clearing-cookies-here",
+      "title": "Blocking Or Clearing Cookies Here",
+      "body": "Every mainstream browser can show which sites stored data, and delete it site by site. Doing that to this site costs you nothing today: with no consent banner, no analytics identifier and no session of our own, there is nothing to re-consent to and no preference to lose. A paid session lives at the payment provider, so clearing this site's data does not touch it, and this site never held it in the first place. A cookie the provider set on its own checkout page is cleared from that provider's site-data entry, not from this one."
+    },
+    {
+      "id": "asking-about-this-policy",
+      "title": "Asking About This Policy",
+      "body": "",
+      "items": [
+        {
+          "title": "No account on the free side",
+          "body": "",
+          "points": [
+            "Free use creates no account — there is nothing to register or sign in to, so a free visitor has no profile to request, export or delete.",
+            "An account exists only on the paid side: buying Pro creates it during the payment provider's checkout.",
+            "The privacy policy's account-email section says what that account holds; the terms and refund pages cover cancelling the subscription from it."
+          ]
+        },
+        {
+          "title": "Where a free visitor's own words sit",
+          "body": "",
+          "points": [
+            "The only place a free visitor's own words sit on our side is a message sent through the contact page.",
+            "It holds what you typed and the reply address you chose, for as long as answering it takes."
+          ]
+        },
+        {
+          "title": "Where to start",
+          "body": "Anything to ask, correct or object to on this page starts on that same contact page."
+        }
+      ]
+    },
+    {
+      "id": "sites-this-page-links-out-to",
+      "title": "Pages This Site Links To",
+      "body": "Links can leave this site: the privacy policy, the terms page and any credit for a sample image all point elsewhere. This policy stops at our own site: a page you open from here sets what it sets under its own notice, and clearing this site's data never touches what another site stored about you.",
+      "table": {
+        "caption": "Where the links out lead",
+        "columns": ["Link", "Whose rules apply there"],
+        "rows": [
+          { "cells": ["Privacy policy and terms pages", "Each page you reach makes its own decisions about cookies under its own notice"] },
+          { "cells": ["Sample-image credits", "The licence lives on the source's page, not here"] }
+        ]
+      }
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "dateModified": "2026-12-05"
+  }
 }
