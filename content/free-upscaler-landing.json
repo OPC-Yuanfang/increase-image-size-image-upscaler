@@ -1,0 +1,161 @@
+{
+  "title": "Free Image Upscaler – Enlarge a Photo Online, No Sign-Up",
+  "description": "A free image upscaler that runs in your browser: enlarge image files 2x or 4x with no sign-up and no upload. The paid plan adds 8x and batch runs.",
+  "h1": "Free Image Upscaler: Enlarge Image Files in Your Browser",
+  "heroText": "Drop in a photo and pick 2x or 4x. The result is rebuilt on your own device and downloaded watermark-free. Nothing is uploaded, there is no account and no daily limit to keep track of. If you need 8x or a whole batch at once, the paid plan runs it on a stronger cloud model on our server.",
+  "ctas": [
+    {
+      "label": "Enlarge an image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-free-covers",
+      "title": "What the free tool covers",
+      "body": "Free means the whole single-image job, not a demo.",
+      "items": [
+        {
+          "title": "2x and 4x scales",
+          "body": "Double a photo's width and height, or quadruple it. A 1,200-pixel-wide photo comes back at 2,400 or 4,800 pixels wide."
+        },
+        {
+          "title": "No account, no counter",
+          "body": "There is no sign-up step and no daily allowance. The work happens on your device, so your file never leaves it."
+        },
+        {
+          "title": "Watermark-free download",
+          "body": "What you download is the finished enlargement, with nothing stamped over it."
+        }
+      ]
+    },
+    {
+      "id": "how-to-enlarge",
+      "title": "Enlarge an image in three steps",
+      "body": "From photo on your desk to downloaded result takes under a minute on most laptops.",
+      "steps": [
+        {
+          "title": "Pick the file",
+          "body": "Choose the sharpest version you have. An enlargement rebuilds edges from what is already in the file, so a clean source beats a blurry one every time."
+        },
+        {
+          "title": "Choose 2x or 4x",
+          "body": "Use 2x for photos that are already decent and just need to survive a bigger screen or a larger embed. Use 4x when the source is small and the target size is far bigger."
+        },
+        {
+          "title": "Compare and download",
+          "body": "Look at the result next to the original at full size, then save it. If edges look plastic, go back one scale step or start from a sharper source."
+        }
+      ]
+    },
+    {
+      "id": "beyond-2x-4x",
+      "title": "When you need 8x or a whole batch",
+      "body": "Big jumps and many files at once are what the paid plan is for.",
+      "items": [
+        {
+          "title": "What it costs",
+          "body": "Pro is $6 a month for 200 cloud enlargements. Competitors charge more for the same jump: Bigjpg sells scale factors up to 16x behind its paywall, and ImgUpscaler puts batch processing behind its $9.90-a-month Premium plan ([Bigjpg](https://bigjpg.com/), read 14 Jan 2026; [ImgUpscaler pricing](https://imgupscaler.com/pricing/), read 14 Jan 2026)."
+        }
+      ],
+      "table": {
+        "caption": "Free and paid, side by side",
+        "columns": [
+          "Free, on your device",
+          "Paid plan"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Scale factors",
+              "2x, 4x"
+            ],
+            "status": "working",
+            "observedAt": "2026-01-14",
+            "sourceUrl": "https://imgupscaler.com/pricing/"
+          },
+          {
+            "cells": [
+              "Batch runs",
+              "One image at a time"
+            ],
+            "status": "working",
+            "observedAt": "2026-01-14",
+            "sourceUrl": "https://imgupscaler.com/pricing/"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "Your device; the file is never uploaded"
+            ],
+            "status": "working",
+            "observedAt": "2026-01-14",
+            "sourceUrl": "https://bigjpg.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-01-14"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What an enlarger cannot do",
+      "body": "An image enlarger is not a time machine for bad photos.",
+      "items": [
+        {
+          "title": "No invented subjects",
+          "body": "It rebuilds edges and texture from the pixels you give it. It cannot restore a face that the source blurred away."
+        },
+        {
+          "title": "Tiny sources stay tiny in quality",
+          "body": "A 200-pixel thumbnail pushed to 4x may still look soft. Start from the largest file you can find."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Try it on one of your own photos",
+      "body": "One line, one action:"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this really free, or is it a trial?",
+      "answer": "Really free. The 2x and 4x enlargement runs on your own device, so it costs us nothing and you nothing. There is no sign-up, no credit card and no number of uses per day. Only the paid plan — 8x scale and batch runs — costs money."
+    },
+    {
+      "question": "Does the free result have a watermark?",
+      "answer": "No. The file you download is the finished enlargement, watermark-free, whether you used the free on-device tool or a paid cloud enlargement."
+    },
+    {
+      "question": "Where does my photo go?",
+      "answer": "Nowhere, if you use the free tool: the enlargement is computed on your device and the file is never uploaded. A paid enlargement is different: that input is sent to our server to run on a stronger model there."
+    },
+    {
+      "question": "Why is 4x slower than 2x?",
+      "answer": "Four times the pixels is roughly sixteen times the work. On an older laptop a 4x run can take a minute or two. The tool shows progress while it works, and nothing is sent anywhere while you wait."
+    },
+    {
+      "question": "Can I enlarge a screenshot of text?",
+      "answer": "Yes, and text is where you will see the difference most. Use 2x on screenshots that are already readable; 4x helps when the screenshot is small or will be shown at a large size. For blog and website images, the blog image guide walks through this."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Increase Image Size Image Upscaler",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (browser-based)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://imageupscaler.dev/free-image-upscaler/"
+  }
+}

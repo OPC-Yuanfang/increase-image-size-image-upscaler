@@ -1,30 +1,36 @@
 {
-  "title": "Refund Policy — Increase Image Size Image Upscaler",
-  "description": "Refund Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Increase Image Size Image Upscaler. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Refund & Cancellation Policy",
+  "description": "How to cancel a paid plan on Increase Image Size Image Upscaler, what happens to your allowance, and how to ask for a refund.",
+  "h1": "Refunds & Cancellation",
+  "heroText": "You can cancel a paid plan at any time. This page says what cancelling changes, and how to ask for your money back.",
+  "ctas": [
+    {
+      "label": "Contact us about a payment",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cloud-subscription-cancellation",
-      "title": "Cloud Subscription Cancellation",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask at [hello@imageupscaler.dev](mailto:hello@imageupscaler.dev) or through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "cancelling",
+      "title": "Cancelling your plan",
+      "body": "Cancelling stops the next charge. Your plan and its monthly cloud allowance stay active until the end of the period you have already paid for. After that, the free tool keeps working exactly as before — the 2x and 4x enlargement on your own device never required a subscription."
     },
     {
-      "id": "refund-eligibility-window",
-      "title": "Refund Eligibility Window",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask at [hello@imageupscaler.dev](mailto:hello@imageupscaler.dev) or through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "If a payment went out twice, a charge does not match the plan you picked, or the paid cloud service did not work for you, write to us and we will refund it. Refund requests are handled by the site's owner, case by case. Charges for cloud enlargements already delivered are not automatically refundable, but a failed or unusable result is — tell us what happened."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send a message through the [contact page](/contact/) with the email you paid with, the date of the charge, and what went wrong. We reply from the same address thread. Nothing on this page limits your statutory consumer rights; see also the [terms of use](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-05"
+    "name": "Refund & Cancellation Policy",
+    "url": "https://imageupscaler.dev/refund-policy/"
   }
 }

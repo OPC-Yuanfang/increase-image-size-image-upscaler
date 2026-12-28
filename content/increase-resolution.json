@@ -1,0 +1,170 @@
+{
+  "title": "Image Resolution: What It Is and How to Increase It",
+  "description": "What image resolution means in pixels and DPI, when you need more of it, and three ways to increase it — including free browser upscaling with no upload.",
+  "h1": "Image Resolution: What It Is and How to Increase It",
+  "heroText": "Resolution is the count of pixels in your image. More pixels mean more room to print or crop before the picture turns soft. This page explains the numbers and shows how to increase resolution without losing quality — including free, right here in your browser.",
+  "ctas": [
+    {
+      "label": "Increase my image's resolution",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the upscaler works",
+      "href": "/how-it-works/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "To increase an image's resolution, enlarge it with an upscaler rather than a plain resize. Resizing just stretches existing pixels; a super-resolution model builds the larger image and keeps edges and textures legible. You can do that [free in your browser](/) at 2x or 4x, with no upload."
+    },
+    {
+      "id": "explain",
+      "title": "What the numbers mean",
+      "body": "A resolution is two numbers: the pixel dimensions (for example 1920 × 1080) and, for print, the DPI setting. Each one answers a different question.",
+      "items": [
+        {
+          "title": "Pixels decide how big the image can be",
+          "body": "A 600 × 600 image has 360,000 pixels. Printed at 300 DPI that is a 2-inch square; stretched to poster size it blurs. Doubling each side quadruples the pixel count."
+        },
+        {
+          "title": "DPI decides how print software reads those pixels",
+          "body": "DPI does not add detail. It only says how tightly the pixels are packed on paper — the same 2400 px file prints sharp at 300 DPI (8 inches) or blocky at 72 DPI (33 inches)."
+        },
+        {
+          "title": "Where low resolution actually bites",
+          "body": "Marketplace and stock sites reject listings under a pixel minimum. Printing warns you when the file is too small. Old photos and screenshots are small because the cameras were."
+        },
+        {
+          "title": "Zooming is not the answer",
+          "body": "Zooming in on screen just magnifies the same pixels. To add pixels you need to resample — and how the new pixels are invented is the whole difference between a blurry resize and an upscale."
+        }
+      ],
+      "table": {
+        "caption": "What a 2x or 4x enlargement gives you",
+        "columns": [
+          "Original width",
+          "At 2x",
+          "At 4x",
+          "Usable for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "500 px",
+              "1,000 px",
+              "2,000 px",
+              "Small prints, listings, avatars"
+            ],
+            "status": "working",
+            "recordKey": "res-500",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://imageupscaler.dev/increase-image-resolution/"
+          },
+          {
+            "cells": [
+              "800 px",
+              "1,600 px",
+              "3,200 px",
+              "Full-width web images"
+            ],
+            "status": "working",
+            "recordKey": "res-800",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://imageupscaler.dev/increase-image-resolution/"
+          },
+          {
+            "cells": [
+              "1,200 px",
+              "2,400 px",
+              "4,800 px",
+              "A4 prints at 300 DPI"
+            ],
+            "status": "working",
+            "recordKey": "res-1200",
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://imageupscaler.dev/increase-image-resolution/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "how",
+      "title": "Three ways to increase resolution",
+      "body": "Pick by how much you care about the result. The last one is the tool this site exists for.",
+      "steps": [
+        {
+          "title": "1. Shoot or export bigger",
+          "body": "If the image is still in your camera or design tool, go back and export at a higher size. No enlargement step can beat original pixels, so this is always the first check."
+        },
+        {
+          "title": "2. Resample in an editor",
+          "body": "Any editor can change the pixel dimensions, but plain resampling interpolates — new pixels are averaged guesses, so edges go soft. Fine for small increases, disappointing at 2x and beyond."
+        },
+        {
+          "title": "3. Upscale with a super-resolution model",
+          "body": "An ESRGAN model rebuilds the image at the larger size instead of guessing averages, which is how [this site's free tool](/) keeps a 4x enlargement readable. It runs on your device, so the photo is never uploaded. Bigjpg and ImgUpscaler, the tools most people already know, do the same job by uploading your file to their servers ([bigjpg.com](https://bigjpg.com/), read 14 Jan 2026)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Resolution questions",
+      "body": "The questions that come up once the pixel and DPI numbers make sense. Each answer below stands on its own."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many more pixels does 4x give me?",
+      "answer": "Four times each side, sixteen times the total pixel count. A 600 × 400 photo becomes 2400 × 1600 — from below most listing minimums to comfortably above them."
+    },
+    {
+      "question": "Is upscaling the same as restoring the original detail?",
+      "answer": "No. The model generates plausible new detail at the larger size; it cannot recover detail the original capture never contained. That is why a very small, blurry source still comes out soft, just bigger and cleaner."
+    },
+    {
+      "question": "What resolution do I need for printing?",
+      "answer": "Around 300 pixels per inch at the printed size. For a 6 × 4 inch print that is 1800 × 1200. Divide your pixel dimensions by 300 to get the largest print size that stays sharp."
+    },
+    {
+      "question": "Can I increase resolution on my phone?",
+      "answer": "Yes. The tool runs in a mobile browser, and the enlargement happens on the phone itself — the photo is never uploaded."
+    },
+    {
+      "question": "Does increasing resolution increase the file size?",
+      "answer": "Yes, roughly with the pixel count: a 4x enlargement has about sixteen times the pixels, so the saved file is much larger even as a compressed JPG."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Image Resolution: What It Is and How to Increase It",
+        "description": "What image resolution means in pixels and DPI, and how to increase it without losing quality.",
+        "url": "https://imageupscaler.dev/increase-image-resolution/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size Image Upscaler"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What resolution do I need for printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Around 300 pixels per inch at the printed size. Divide your pixel dimensions by 300 to get the largest print size that stays sharp."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

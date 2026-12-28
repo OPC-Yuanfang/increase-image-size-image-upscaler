@@ -1,55 +1,37 @@
 {
-  "title": "Contact — Increase Image Size / Image Upscaler",
-  "description": "Write to the site owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
-  "h1": "Contact",
-  "dateModified": "2026-12-12",
-  "heroText": "This site is run by its owner, and every message through the form below reaches them directly. Tell us what happened and we will answer.",
-  "ctas": [
-    {
-      "label": "Privacy Policy",
-      "href": "/privacy/",
-      "primary": false
-    },
-    {
-      "label": "Terms of Service",
-      "href": "/terms/",
-      "primary": false
-    }
-  ],
+  "title": "Contact Increase Image Size Image Upscaler",
+  "description": "Write to the owner of Increase Image Size Image Upscaler about a result, a paid plan, or your data. Use the message form on this page.",
+  "h1": "Contact Increase Image Size Image Upscaler",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include",
-      "body": "A sentence about the problem is a start; these details make it answerable in one reply.",
-      "image": {
-        "src": "/images/writing-note-laptop.png",
-        "alt": "Black and white close-up of hands typing on a laptop keyboard at a desk near a bright window.",
-        "caption": "The more you can tell us in one message, the faster the reply."
-      },
+      "id": "messages",
+      "title": "What you can write about",
+      "body": "Use the message form on this page. It reaches the site's owner, who reads every message and answers in the order they arrive.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "The image you put in, the multiplier you chose, and what you expected the result to look like. A screenshot of the result helps."
+          "body": "Attach the original picture, the scale factor you chose, and the result you expected. A description of the flaw alone is hard to act on."
         },
         {
-          "title": "A billing question",
-          "body": "The email address you paid with and roughly when the charge happened. No card numbers, ever."
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with and the date of the charge. For cancellations and refunds, the [refund and cancellation policy](/refund-policy/) has the details first."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "The email address tied to the account and what you want done. Requests under CCPA and CPRA are handled through this form."
+          "body": "Say which mode you used. The [privacy policy](/privacy/) explains what each one stores, and the form is the way to ask for deletion."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the job you were trying to finish. Feature requests go straight into the owner's planning."
         }
       ]
     },
     {
-      "id": "not-handled",
+      "id": "out-of-scope",
       "title": "What this site cannot help with",
-      "body": "We cannot remove watermarks from other people's images, restore images you do not have the rights to, or give advice unrelated to enlarging pictures on this site."
+      "body": "This site can only answer questions about its own tool and plans. It cannot fix pictures for you by email, give advice on other software, or help recover a picture you never ran through the tool. Questions about a payment provider's own systems, such as a card decline on their side, are fastest answered by that provider."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact"
-  }
+  ]
 }

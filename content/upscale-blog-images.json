@@ -1,0 +1,137 @@
+{
+  "title": "Upscale Blog Post Images – Sharp Featured Images, Free",
+  "description": "Blog images and screenshots often export small. Enlarge them 2x or 4x free in the browser, no upload, so featured images stay sharp on any screen.",
+  "h1": "Blog Images: Make Featured Images Sharp Enough to Publish",
+  "heroText": "Featured images get displayed at widths most exports never reach: a 1,200-pixel image sits inside a 2,000-pixel page template and blurs. Enlarge blog images 2x or 4x in the browser below — free, no account, the file never leaves your device.",
+  "ctas": [
+    {
+      "label": "Sharpen my blog image",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Publish-ready in four steps",
+      "body": "Two minutes per image, and you only do it once per post.",
+      "steps": [
+        {
+          "title": "Export at the widest size you have",
+          "body": "If the generator or screenshot tool offers more than one size, take the largest. An ai image upscaler works from real pixels; it cannot put back what a small export threw away."
+        },
+        {
+          "title": "2x for screenshots with text",
+          "body": "Interface screenshots and charts already carry fine edges. Doubling keeps text crisp. Pushing them to 4x can round the letterforms you are trying to show."
+        },
+        {
+          "title": "4x for illustrations and covers",
+          "body": "Generated artwork, hero covers and photos tolerate the big jump well. A 1,000-pixel illustration becomes 4,000 pixels wide — enough for a full-width template and a high-density screen at once."
+        },
+        {
+          "title": "Proof at 100% zoom",
+          "body": "Open the result at actual size. Check the smallest text, faces and straight lines. If something went soft, redo it from a wider source instead of scaling the small one harder."
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "What each scale gives you",
+      "body": "Worked examples for the sizes blogs actually export.",
+      "table": {
+        "caption": "Common blog exports, enlarged",
+        "columns": [
+          "Source width",
+          "Choose",
+          "Result width",
+          "Covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "800 px screenshot",
+              "2x",
+              "1,600 px",
+              "Content column on any theme"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "1,000 px illustration",
+              "4x",
+              "4,000 px",
+              "Full-width hero, retina display"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "1,200 px photo",
+              "2x",
+              "2,400 px",
+              "Featured image on a wide template"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "600 px social crop",
+              "4x",
+              "2,400 px",
+              "Reused as a featured image"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "why",
+      "title": "Why the edges come back",
+      "body": "The method behind the tool is an open-source restoration approach ([an open-source super-resolution method](https://github.com/xinntao/Real-ESRGAN)) that reconstructs edges from the surrounding image instead of stretching pixels. On screenshots that means straighter lines and readable text; on artwork it means smoother gradients. The result downloads watermark-free, ready to upload to your CMS."
+    },
+    {
+      "id": "closing",
+      "title": "Fix today's post first",
+      "body": "One image, one minute, no upload:"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will enlarging help images my theme crops to thumbnails?",
+      "answer": "Yes. A sharper, larger source survives cropping and downsizing better than a small one, because the theme works from more real pixels instead of stretching a thin file across the slot."
+    },
+    {
+      "question": "Should I enlarge before or after I add text overlays?",
+      "answer": "Before. Enlarge the base image first, then add any captions or branding at the final size. Text added after stays perfectly sharp, because it is never scaled at all."
+    },
+    {
+      "question": "Does this work on charts and diagrams too?",
+      "answer": "On clean charts, yes — 2x keeps lines and labels crisp. On charts exported as tiny, heavily compressed files, redo the export at a larger size if you can; that always beats enlarging a soft source."
+    },
+    {
+      "question": "Is the blog image tool free like the main upscaler?",
+      "answer": "It is the same tool with the same terms: 2x and 4x free on your device, no sign-up, no watermark. Batch runs and 8x belong to the paid cloud plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Upscale Blog Post Images – Sharp Featured Images, Free",
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size Image Upscaler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size Image Upscaler"
+    },
+    "url": "https://imageupscaler.dev/ai-blog-post-image-generator/"
+  }
+}

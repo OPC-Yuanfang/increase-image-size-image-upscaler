@@ -1,0 +1,123 @@
+{
+  "title": "Upscale AI Baby & AI God Images (Free, In-Browser)",
+  "description": "AI baby and AI god portrait generators export small files. Enlarge yours 2x or 4x in the browser, free and without an upload, to share or print sizes.",
+  "h1": "AI Baby Photos: Get Yours to a Shareable, Printable Size",
+  "heroText": "AI baby-prediction and portrait apps hand you a small file — often 512 pixels on a side. That is fine in the app, and it falls apart the moment you post it big or send it to a printer. Run it through the upscaler below: 2x or 4x in your browser, free, no upload.",
+  "ctas": [
+    {
+      "label": "Enlarge my AI portrait",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "From generated file to print-ready",
+      "body": "Four steps, about two minutes.",
+      "steps": [
+        {
+          "title": "Save the best version the app gives",
+          "body": "Before you screenshot, look for a save or export option. Generators usually offer a larger download than what the phone screen shows, and every original pixel is worth more than any enlargement."
+        },
+        {
+          "title": "Drop it into the upscaler",
+          "body": "Open the tool above and load the file. It stays on your device while it works."
+        },
+        {
+          "title": "Pick the scale for the job",
+          "body": "For sharing on social apps, 2x is usually enough. For printing, or for a portrait wall display, use 4x: a 512×512 file becomes 2,048×2,048."
+        },
+        {
+          "title": "Check faces at full size",
+          "body": "Zoom to 100% and look at the eyes and mouth. AI portraits of faces can soften at 4x on very small sources; if it looks painted rather than photographic, step back to 2x."
+        }
+      ]
+    },
+    {
+      "id": "sizes-and-printing",
+      "title": "Will it survive printing?",
+      "body": "Whether an enlarged image prints well depends on how many pixels sit on each printed inch — dpi for printing. Photo printing services ask for about 300 dpi, and an inkjet printer itself resolves 300–720 dpi, so divide your pixel width by 300 to get the largest print size that stays sharp.",
+      "table": {
+        "caption": "A 512×512 source, enlarged and printed",
+        "columns": [
+          "Scale",
+          "Resulting file",
+          "Print size at 300 dpi"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Original",
+              "512 × 512 px",
+              "About 4.3 × 4.3 cm — passport-photo size"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "2x",
+              "1,024 × 1,024 px",
+              "About 8.6 × 8.6 cm"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "4x",
+              "2,048 × 2,048 px",
+              "About 17 × 17 cm — a full square photo print"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "why-it-works",
+      "title": "Why enlargement does not just stretch pixels",
+      "body": "The tool is built on an open-source photo restoration method ([an open-source super-resolution method](https://github.com/xinntao/Real-ESRGAN)) that reconstructs edges and texture instead of copying each pixel into four. On clean, well-lit AI portraits that reads as sharper lines and smoother colour. On heavily compressed sources it can smooth skin a little too much — the 100% check in step 4 is there for that."
+    },
+    {
+      "id": "closing",
+      "title": "Start with your portrait",
+      "body": "The tool is above, and it is free on this page like everywhere else on the site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need the app that made the image to enlarge it?",
+      "answer": "No. The enlargement works on the finished file, whatever made it — an AI baby predictor, an AI god-style portrait generator, a friend's save. Load the image file into the tool above and it runs in your browser."
+    },
+    {
+      "question": "Which scale should I choose for an AI baby photo?",
+      "answer": "2x for sharing, where apps compress the file anyway. 4x when it is going to print, since a 4x result from a 512-pixel source reaches about 17 cm wide at 300 dpi. Check faces at 100% before committing to the larger file."
+    },
+    {
+      "question": "Does the generator's own upscale button make this redundant?",
+      "answer": "Most generators export at one fixed size and stretch on display. Enlarging the saved file adds real pixels with reconstructed detail, which is what a print service and a large screen both need."
+    },
+    {
+      "question": "Is anything uploaded when I enlarge my portrait?",
+      "answer": "Not on the free tool. The enlargement is computed on your device. Only the paid plan sends your input to a server, and that is for the 8x scale, not 2x or 4x."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Upscale AI Baby & AI God Images (Free, In-Browser)",
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size Image Upscaler"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size Image Upscaler"
+    },
+    "url": "https://imageupscaler.dev/ai-baby-god-image-generator/"
+  }
+}

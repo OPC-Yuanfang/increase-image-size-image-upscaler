@@ -1,9 +1,8 @@
 {
-  "title": "Increase Image Size Image Upscaler",
-  "description": "Free image upscaler that runs in your browser: enlarge 2x–8x with no sign-up, no queue and no watermark, compare before and after, and download the full-size result free.",
+  "title": "Free Image Upscaler – Increase Image Size Online, No Upload",
+  "description": "Enlarge images 2x–4x right in your browser. No sign-up, no upload, no watermark — your photos never leave your device.",
   "brandName": "Increase Image Size Image Upscaler",
-  "domain": "increase-image-size-image-upscaler.shipsite-preview.dev",
-  "contactEmail": "hello@imageupscaler.dev",
+  "domain": "imageupscaler.dev",
   "language": "en",
   "locales": [],
   "routes": [
@@ -257,101 +256,104 @@
   ],
   "nav": [
     {
-      "label": "How It Works",
-      "href": "/#how-to-use"
-    },
-    {
-      "label": "Use Cases",
-      "href": "/#workbench"
-    },
-    {
-      "label": "Why Choose",
-      "href": "/#why-here"
+      "label": "Image Upscaler",
+      "href": "/"
     },
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Free Upscaler",
+      "href": "/free-image-upscaler/"
     }
   ],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#fafbfd",
-    "surface": "#ffffff",
-    "text": "#0f141b",
-    "accent": "#005fd0",
-    "font": "'Inter', 'Segoe UI', sans-serif"
+    "background": "#221a13",
+    "surface": "#2e241b",
+    "text": "#f4ede3",
+    "accent": "#eaa23f",
+    "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "One content edge for header, sections and footer; the first",
-    "navigationModel": "Slim header: brand mark and wordmark left, three links group",
-    "heroComposition": "Display headline top-left on the charcoal-teal field with on",
-    "radiusFamily": "One 14px family for cards and the tool card; nested controls",
-    "buttonGeometry": "Filled rounded rectangles, 48px minimum height; exactly one",
-    "surfaceTreatment": "Cards are flat fills one tone step off the charcoal-teal gro",
-    "backgroundTexture": "None — flat committed ground; the only texture is the tool's",
-    "dataDisplay": "Pixel dimensions and file sizes set in the body face with ta",
-    "iconLanguage": "Sparse 2px-stroke line marks in the palette ink, only where",
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
     "sectionSequence": [
-      "tool-first-screen",
-      "how-to-enlarge-an-image",
-      "what-free-and-pro-each-do",
-      "why-this-one-finishes-the-job",
-      "your-photo-stays-yours",
+      "tool",
+      "short-answer",
+      "how-steps-evidence-figure",
       "faq",
-      "closing-back-to-the-tool"
+      "closing-action",
+      "footer"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "the progress bar fills under a stage word while the upscale",
-      "the result (loupe and its metadata row) enters with a 250ms",
-      "controls answer presses with visible fill changes: hover dee"
+      "",
+      "",
+      ""
     ],
-    "typeScale": 1.38,
+    "typeScale": 1.4,
     "headingWeight": 700,
     "headingCase": "none",
     "contentMeasure": 72,
-    "maxWidth": 1200,
+    "maxWidth": 1160,
     "colors": {
-      "background": "#fafbfd",
-      "surface": "#ffffff",
-      "text": "#0f141b",
-      "accent": "#005fd0",
-      "secondary": "#4d555f",
-      "font": "'Inter', 'Segoe UI', sans-serif",
-      "headingFont": "'Inter', 'Segoe UI', sans-serif"
+      "background": "#221a13",
+      "surface": "#2e241b",
+      "text": "#f4ede3",
+      "accent": "#eaa23f",
+      "secondary": "#cdbaa6",
+      "gradient": {
+        "angle": 150,
+        "from": "#3a2a18",
+        "to": "#5e4320"
+      },
+      "font": "'Instrument Sans','Segoe UI',sans-serif",
+      "headingFont": "'Instrument Sans','Segoe UI',sans-serif"
     },
     "variantDefaults": {
-      "hero": "Display headline on the committed charcoal-teal field, one l",
-      "tool": "One bounded light-table card holding the whole loop; the lou",
-      "cards": "Flat tone-step panels, headings at text size, no icon tiles",
-      "upload": "Bordered drop zone with a visible edge at 3:1 (2px #6f95a6 o",
-      "button": "Filled rounded rectangle, 48-56px, one amber primary per scr",
-      "input": "Surface-coloured box with a 1px #6f95a6 edge (3:1 against it",
-      "select": "Same family as inputs with appearance:none and a drawn caret",
-      "media": "Rounded 14px quiet photograph, dimmed one step into the grou"
+      "hero": "",
+      "cards": "",
+      "table": "",
+      "media": "",
+      "primaryButton": "One filled amber #eaa23f primary button per tool view: dark",
+      "secondaryButton": "Outlined secondary button: transparent fill, 2px solid #4a3a",
+      "button": "Not-ready (disabled) state of the primary button keeps the s",
+      "quietLink": "Quiet link: underlined ink text, hover turns amber, hit area",
+      "upload": "The upload drop zone: 2px dashed #4a3a2b edge at 3:1 against",
+      "input": "Text/email/search input: surface fill #2e241b, 1.5px #4a3a2b",
+      "select": "Select: appearance:none, same family as the input (same fill",
+      "slider": "Slider: appearance:none, a visible 6px track (surface-alt fi"
     },
-    "aestheticDirection": "darkroom light table — deep charcoal-teal, safelight amber,",
+    "aestheticDirection": "",
     "customDialect": {
       "space": {
         "related": 1,
         "group": 1.1,
-        "section": 1.2
+        "section": 1
       },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0.06,
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
       "motion": {
         "duration": 0.9,
         "distance": 1,
-        "ease": "cubic-bezier(0.2, 0.7, 0.2, 1)"
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your photo, four times the pixels.",
-      "lede": "Enlarge a photo up to 8x in your browser — free, no sign-up, and nothing is uploaded."
+      "headline": "Small picture in, big picture out.",
+      "lede": "Drop in a photo, pick 2x or 4x, and get a sharper, watermark-free file — your image never leaves your device."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -364,19 +366,26 @@
           "type": "nav"
         },
         {
-          "type": "group",
-          "variant": "the light-table field: the whole first screen sits on the de",
+          "type": "stack",
           "children": [
             {
               "type": "hero",
-              "variant": "display headline top-left, one lede sentence, no imagery beh",
+              "source": "tool",
               "emphasis": "lead"
             },
             {
               "type": "tool",
-              "variant": "one wide light-table card holding the whole loop: drop zone",
+              "variant": "灯箱工作台：左半投放区（选图按钮+拖放提示），右半倍数芯片、Enlarge 主按钮、进度与 loupe 结果；像素标尺读",
+              "source": "tool",
+              "collapse": "stack",
               "capability": "browser-upscale",
-              "motion": "the working state fills one progress bar under a stage word"
+              "motion": "结果 arrival：loupe 分割线从中间滑入，读回数字逐位生长（reduced-motion 直接显示）"
+            },
+            {
+              "type": "prose",
+              "variant": "工具下方的短答段，紧贴工具台",
+              "source": "tool",
+              "emphasis": "quiet"
             }
           ]
         },
@@ -389,8 +398,8 @@
               "children": [
                 {
                   "type": "steps",
-                  "variant": "four plainly numbered steps at text size",
-                  "source": "how-to-use"
+                  "variant": "文字级编号步骤，无装饰数字",
+                  "source": "how"
                 }
               ]
             },
@@ -400,78 +409,8 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "quiet rounded photograph of hands over an old photograph, on",
-                  "source": "how-to-use"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "three flat tone-step panels: free, Pro, the honest boundary",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "three short item blocks with the sourced competitor facts",
-                  "source": "why-here"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "laptop photograph as a tall quiet column with caption",
-                  "source": "why-here"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "short reading column",
-                  "source": "privacy-note"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "phone gallery photograph, rounded, quiet",
-                  "source": "privacy-note"
+                  "variant": "安静圆角照片，压暗一阶融入地面，一行图注",
+                  "source": "how"
                 }
               ]
             }
@@ -482,19 +421,15 @@
           "children": [
             {
               "type": "faq",
-              "variant": "one question list, first answer expanded"
+              "variant": "问题列表，首条展开",
+              "source": "faq"
             }
           ]
         },
         {
-          "type": "group",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one action in the tool's own verb, Upscale an image now, lin",
-              "source": "closing"
-            }
-          ]
+          "type": "actions",
+          "variant": "一句收束 + 一个按钮，文字用工具自己的动词 Enlarge，链回 #tool",
+          "source": "how"
         },
         {
           "type": "footer"
@@ -512,49 +447,246 @@
           },
           {
             "type": "hero",
-            "variant": "short headline with the billing toggle beside it",
+            "variant": "一行紧凑标题",
+            "source": "plans",
             "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "三张套餐卡并排一屏：Free 安静、Pro 琥珀边高亮且唯一实心按钮、Studio 锚定；年付/月付切换在卡上方",
+            "source": "plans",
+            "collapse": "stack",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "table",
+            "variant": "对比表，推荐列着色，表面填充行",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "问题列表，首条展开",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/free-image-upscaler/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "what-free-covers",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "与首页同一灯箱工作台，页面预置 2x，免费边界一行说明",
+            "source": "what-free-covers",
+            "collapse": "stack",
+            "capability": "browser-upscale"
+          },
+          {
+            "type": "prose",
+            "source": "what-free-covers"
+          },
+          {
+            "type": "steps",
+            "variant": "文字级编号步骤",
+            "source": "how-to-enlarge"
+          },
+          {
+            "type": "prose",
+            "source": "beyond-2x-4x"
+          },
+          {
+            "type": "cards",
+            "variant": "平坦表面色块，文字级标题",
+            "source": "limits",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "actions",
+            "variant": "工具自己的动词 Enlarge，链回本页 #tool",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-it-works/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "编辑部长文标题",
+            "source": "answer",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "answer"
           },
           {
             "type": "row",
             "children": [
               {
                 "type": "group",
-                "span": 8,
+                "span": 7,
                 "children": [
                   {
-                    "type": "cards",
-                    "variant": "three plan cards side by side, Pro highlighted, intro $7 as",
-                    "source": "plans"
+                    "type": "prose",
+                    "source": "method"
                   }
                 ]
               },
               {
                 "type": "group",
-                "span": 4,
-                "sticky": true,
+                "span": 5,
                 "children": [
                   {
-                    "type": "media",
-                    "variant": "stack of printed photographs, quiet column with caption",
-                    "source": "plans"
+                    "type": "steps",
+                    "variant": "方法四步，文字级编号",
+                    "source": "method"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "dataGrid",
-            "variant": "one row per real difference, mobilePresentation cards",
-            "source": "comparison",
-            "motion": "none"
+            "type": "cards",
+            "variant": "每条限制一块平坦色块",
+            "source": "limits",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "actions",
+            "variant": "一句收束链回首页工具，动词 Enlarge",
+            "source": "try"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/increase-image-resolution/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "answer",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
-            "source": "trust"
+            "source": "answer"
           },
           {
-            "type": "faq"
+            "type": "prose",
+            "source": "explain"
+          },
+          {
+            "type": "steps",
+            "variant": "三种提升途径，文字级编号",
+            "source": "how"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "动词 Enlarge，链回首页工具",
+            "source": "how"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/ai-baby-god-image-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "steps",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "source": "steps"
+          },
+          {
+            "type": "prose",
+            "source": "sizes-and-printing"
+          },
+          {
+            "type": "prose",
+            "source": "why-it-works"
+          },
+          {
+            "type": "actions",
+            "variant": "动词 Enlarge，链回首页工具",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/ai-blog-post-image-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "steps",
+            "emphasis": "lead"
+          },
+          {
+            "type": "steps",
+            "source": "steps"
+          },
+          {
+            "type": "prose",
+            "source": "sizes"
+          },
+          {
+            "type": "prose",
+            "source": "why"
+          },
+          {
+            "type": "actions",
+            "variant": "动词 Enlarge，链回首页工具",
+            "source": "closing"
           },
           {
             "type": "footer"
@@ -571,6 +703,7 @@
           },
           {
             "type": "hero",
+            "source": "messages",
             "emphasis": "lead"
           },
           {
@@ -578,144 +711,15 @@
             "children": [
               {
                 "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "capability": "contact-form",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "select",
-                        "label": "What is it about",
-                        "name": "subject",
-                        "required": true,
-                        "options": [
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]"
-                        ]
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
                 "span": 5,
                 "children": [
                   {
-                    "type": "media",
-                    "variant": "quiet photograph beside the form",
-                    "source": "what-to-write"
-                  },
-                  {
                     "type": "prose",
-                    "variant": "what to include, as short items",
-                    "source": "what-to-write"
+                    "source": "out-of-scope"
                   }
                 ]
               }
             ]
-          },
-          {
-            "type": "prose",
-            "source": "not-handled"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "plain blocks, one per data category",
-            "source": "data"
-          },
-          {
-            "type": "prose",
-            "source": "rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "source": "use"
-          },
-          {
-            "type": "prose",
-            "source": "related"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cancel"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
           },
           {
             "type": "footer"
@@ -731,19 +735,26 @@
             "type": "nav"
           },
           {
-            "type": "group",
-            "variant": "the light-table field: the whole first screen sits on the de",
+            "type": "stack",
             "children": [
               {
                 "type": "hero",
-                "variant": "display headline top-left, one lede sentence, no imagery beh",
+                "source": "tool",
                 "emphasis": "lead"
               },
               {
                 "type": "tool",
-                "variant": "one wide light-table card holding the whole loop: drop zone",
+                "variant": "灯箱工作台：左半投放区（选图按钮+拖放提示），右半倍数芯片、Enlarge 主按钮、进度与 loupe 结果；像素标尺读",
+                "source": "tool",
+                "collapse": "stack",
                 "capability": "browser-upscale",
-                "motion": "the working state fills one progress bar under a stage word"
+                "motion": "结果 arrival：loupe 分割线从中间滑入，读回数字逐位生长（reduced-motion 直接显示）"
+              },
+              {
+                "type": "prose",
+                "variant": "工具下方的短答段，紧贴工具台",
+                "source": "tool",
+                "emphasis": "quiet"
               }
             ]
           },
@@ -756,8 +767,8 @@
                 "children": [
                   {
                     "type": "steps",
-                    "variant": "four plainly numbered steps at text size",
-                    "source": "how-to-use"
+                    "variant": "文字级编号步骤，无装饰数字",
+                    "source": "how"
                   }
                 ]
               },
@@ -767,78 +778,8 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "quiet rounded photograph of hands over an old photograph, on",
-                    "source": "how-to-use"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three flat tone-step panels: free, Pro, the honest boundary",
-                    "source": "limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "three short item blocks with the sourced competitor facts",
-                    "source": "why-here"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "laptop photograph as a tall quiet column with caption",
-                    "source": "why-here"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "short reading column",
-                    "source": "privacy-note"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "phone gallery photograph, rounded, quiet",
-                    "source": "privacy-note"
+                    "variant": "安静圆角照片，压暗一阶融入地面，一行图注",
+                    "source": "how"
                   }
                 ]
               }
@@ -849,19 +790,15 @@
             "children": [
               {
                 "type": "faq",
-                "variant": "one question list, first answer expanded"
+                "variant": "问题列表，首条展开",
+                "source": "faq"
               }
             ]
           },
           {
-            "type": "group",
-            "children": [
-              {
-                "type": "actions",
-                "variant": "one action in the tool's own verb, Upscale an image now, lin",
-                "source": "closing"
-              }
-            ]
+            "type": "actions",
+            "variant": "一句收束 + 一个按钮，文字用工具自己的动词 Enlarge，链回 #tool",
+            "source": "how"
           },
           {
             "type": "footer"
@@ -870,41 +807,27 @@
       }
     }
   },
-  "capabilities": [
+  "capabilities": [],
+  "toolSpecs": [
     {
       "id": "browser-upscale",
-      "title": "Enlarge an image in your browser",
-      "summary": "Decode the visitor's JPG, PNG or WebP, upscale it 2x, 4x or 8x on their own device, and return the enlarged PNG with a before/after comparison.",
-      "operation": "file-transform",
-      "params": {
-        "targetMimeType": "image/png",
-        "targetExtension": "png",
-        "maxInputBytes": 20971520,
-        "acceptMimeTypes": [
-          "image/png",
-          "image/jpeg",
-          "image/webp"
-        ]
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The free job never leaves the visitor's device; only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing.",
+      "title": "Image Upscaler",
+      "jtbd": "Increases a visitor's image to 2x or 4x (paid: up to 8x) its original size entirely in the visitor's browser using an ESRGAN super-resolution model, producing a watermark-free downloadable result without the image ever being uploaded to a s",
       "inputs": [
         {
-          "id": "image",
+          "id": "source",
           "kind": "file",
           "label": "Choose image",
           "required": true,
-          "accept": [
-            "image/png",
-            "image/jpeg",
-            "image/webp"
-          ]
+          "typical": {
+            "kind": "photo",
+            "profile": "a 2-8 MB JPEG or PNG photo, 800-4000 px on the long edge, single file up to 20 MB"
+          }
         },
         {
           "id": "scale",
           "kind": "select",
-          "label": "Enlarge by",
+          "label": "Make it bigger by",
           "required": true,
           "options": [
             {
@@ -917,141 +840,115 @@
             },
             {
               "value": "8",
-              "label": "8x"
+              "label": "8x (Pro)"
             }
           ]
         }
       ],
-      "outputs": [
-        {
-          "kind": "file",
-          "label": "Enlarged image",
-          "downloadName": "{name}-upscaled.png",
-          "mimeType": "image/png"
-        }
-      ],
-      "states": {
-        "idle": "Drop zone with a visible edge, a Choose image button, scale chips at 2x and a qu",
-        "working": "One progress bar with the stage named in words — reading your image, upscaling,",
-        "success": "The enlarged image shown large in a draggable before/after loupe, output dimensi",
-        "error": "An explicit inline error naming what failed — unsupported format, or the image outgrew this device's memory with an hone",
-        "empty": "No result area is drawn before there is a result; sample thumbnails below the card load a demo only when pressed."
+      "output": {
+        "label": "Upscaled image",
+        "description": "the enlarged result shown in a draggable before/after loupe beside the original, with the new pixel dimensions in a tabular readback and a watermark-free Download button for the full-size PNG"
       },
-      "validation": [
+      "acceptance": [
         {
-          "id": "max-bytes",
-          "rule": "file must be 20MB or smaller",
-          "message": "This file is over 20MB. Pro accepts uploads up to 100MB."
+          "id": "two-x",
+          "given": {
+            "scale": "2"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "source",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 500
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "128 × 96"
+            },
+            {
+              "do": "download",
+              "target": "Download",
+              "type": "png"
+            }
+          ]
         },
         {
-          "id": "accepted-format",
-          "rule": "file must be JPG, PNG or WebP",
-          "message": "That format is not supported. Use JPG, PNG or WebP."
+          "id": "four-x",
+          "given": {
+            "scale": "4"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "source",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 500
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "256 × 192"
+            },
+            {
+              "do": "download",
+              "target": "Download",
+              "type": "png"
+            }
+          ]
+        },
+        {
+          "id": "eight-x-needs-pro",
+          "given": {
+            "scale": "8"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "8x is part of Pro"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "source",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ],
+          "expectedState": "error"
         }
       ],
-      "limits": {
-        "maxInputBytes": 20971520,
-        "notes": "Free path is bounded by the visitor's device memory; when a job outgrows it the tool says so and suggests a lower multiplier or Pro, never a silent downscale."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
-    },
-    {
-      "id": "contact-form",
-      "title": "Message the site owner",
-      "summary": "Collect a contact message through the site's working form and confirm it was sent.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Messages go to the site owner only; the email given is used to reply.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "subject",
-          "kind": "select",
-          "label": "What is it about",
-          "required": true,
-          "options": [
-            {
-              "value": "result",
-              "label": "A result that looks wrong"
-            },
-            {
-              "value": "billing",
-              "label": "A billing question"
-            },
-            {
-              "value": "privacy",
-              "label": "A privacy or deletion request"
-            },
-            {
-              "value": "other",
-              "label": "Something else"
-            }
-          ]
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Sent confirmation"
-        }
-      ],
-      "states": {
-        "idle": "Empty fields with visible edges and a Send message button.",
-        "working": "The button shows Sending while the form submits.",
-        "success": "An inline success line saying the message was sent and when to expect a reply.",
-        "error": "An inline error naming what to fix.",
-        "empty": "The form renders with all labels and the send action visible."
-      },
-      "validation": [
-        {
-          "id": "need-email",
-          "rule": "email must be a valid address",
-          "message": "We need a working email address to reply."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "No card numbers, ever."
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
+      "privacyNote": "免费档 2x/4x 全程在访客浏览器内完成（canvas 重采样+锐化），原图发出 0 个网络请求；8x 与批量是付费权益，云端档的图片才会上传到本站服务器"
     }
   ],
-  "toolSpecs": [],
   "runtimeRequirements": {
     "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Increases a visitor's image to 2x or 4x (paid: up to 8x) its original size entirely in the visitor's browser using an ESRGAN super-resolution model, producing a watermark-free downloadable result without the image ever being uploaded to a server."
     ],
     "requiresAuth": true,
     "requiresBilling": true
@@ -1061,32 +958,13 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "b6258e9b5edd5f3bfef0e1396d470aed0001152c2db095271d7f6c34cabae698",
+  "demandSelectionHash": "2e40851f0ab88b960cea837c12fecd521d07abe988563e0655333ff59af8987a",
   "assetPlan": [
     {
-      "path": "/images/hero-lighttable.png",
-      "subject": "A photographer's light table in a dim room, photographic slides and prints laid out on the glowing dark surface",
-      "purpose": "",
-      "alt": "Photographic slides and prints arranged on a glowing light table in a dim room",
-      "source": "https://images.pexels.com/photos/34064707/pexels-photo-34064707.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/vintage-camera-and-slide-film-on-wooden-table-34064707/",
-      "license": "pexels-license",
-      "attribution": "Marta Nogueira via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a wide quiet band beside the how-to steps, dimmed into the charcoal-teal field so the page's brightest object remains the tool; a thin amber edge on one"
-    },
-    {
       "path": "/images/old-photo-hands.png",
-      "subject": "Hands holding an old faded family photograph",
+      "subject": "Two hands holding a creased, faded vintage photograph outdoors",
       "purpose": "",
-      "alt": "Hands holding an old faded family photograph",
+      "alt": "Hands holding a creased, faded vintage photograph",
       "source": "https://images.pexels.com/photos/10948905/pexels-photo-10948905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/old-photograph-in-hands-10948905/",
       "license": "pexels-license",
@@ -1094,96 +972,19 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/",
-      "sectionId": "how-to-use",
+      "sectionId": "how",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Rounded-corner quiet column beside the steps, caption underneath, slightly dimmed into the ground",
-      "shape": "4:5 portrait crop"
+      "treatment": "",
+      "caption": "Old, low-resolution prints like this scan are exactly what browser enlargement is for."
     },
     {
-      "path": "/images/laptop-photo-screen.png",
-      "subject": "A laptop on a desk showing a photo being edited, in a dim room",
+      "path": "/images/entities/cmp-runtime.svg",
+      "subject": "Where the work runs",
       "purpose": "",
-      "alt": "A laptop in a dim room showing a photograph being edited",
-      "source": "https://images.pexels.com/photos/30143553/pexels-photo-30143553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-reviewing-photos-on-laptop-in-dark-room-30143553/",
-      "license": "pexels-license",
-      "attribution": "Necip Duman via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-here",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Tall quiet column to the right of the why-here text, one-line caption"
-    },
-    {
-      "path": "/images/phone-photo-gallery.png",
-      "subject": "A hand holding a smartphone showing a gallery of photos",
-      "purpose": "",
-      "alt": "A hand holding a smartphone showing a photo gallery",
-      "source": "https://images.pexels.com/photos/4549416/pexels-photo-4549416.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
-      "license": "pexels-license",
-      "attribution": "Plann via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "limits",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Rounded quiet image closing the limits row, caption underneath"
-    },
-    {
-      "path": "/images/prints-stack.png",
-      "subject": "A small stack of printed photographs on a dark table",
-      "purpose": "",
-      "alt": "A small stack of printed photographs on a dark table",
-      "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
-      "license": "pexels-license",
-      "attribution": "PNW Production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Narrow sticky column beside the plan cards, dimmed one step into the ground",
-      "shape": "square crop"
-    },
-    {
-      "path": "/images/writing-note-laptop.png",
-      "subject": "Hands typing on a laptop at a plain desk",
-      "purpose": "",
-      "alt": "Hands typing on a laptop at a plain desk",
-      "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
-      "license": "pexels-license",
-      "attribution": "Christina Morillo via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Quiet rounded image above the what-to-write list"
-    },
-    {
-      "path": "/images/entities/cmp-runs.svg",
-      "subject": "Runs",
-      "purpose": "",
-      "alt": "Runs",
+      "alt": "Where the work runs",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1192,16 +993,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-runs",
+      "recordKey": "cmp-runtime",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-generations.svg",
-      "subject": "Monthly generations",
+      "path": "/images/entities/cmp-quota.svg",
+      "subject": "Free quota",
       "purpose": "",
-      "alt": "Monthly generations",
+      "alt": "Free quota",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1210,16 +1011,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-generations",
+      "recordKey": "cmp-quota",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-upload.svg",
-      "subject": "Upload size",
+      "path": "/images/entities/cmp-scale.svg",
+      "subject": "Max free scale",
       "purpose": "",
-      "alt": "Upload size",
+      "alt": "Max free scale",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1228,16 +1029,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-upload",
+      "recordKey": "cmp-scale",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-input.svg",
-      "subject": "Input pixels",
+      "path": "/images/entities/cmp-signup.svg",
+      "subject": "Sign-up needed",
       "purpose": "",
-      "alt": "Input pixels",
+      "alt": "Sign-up needed",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1246,16 +1047,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-input",
+      "recordKey": "cmp-signup",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-face.svg",
-      "subject": "Face enhancement",
+      "path": "/images/entities/max-cloud-scale.svg",
+      "subject": "Max cloud scale",
       "purpose": "",
-      "alt": "Face enhancement",
+      "alt": "Max cloud scale",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1264,16 +1065,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-face",
+      "recordKey": "Max cloud scale",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/cmp-queue.svg",
-      "subject": "Queue",
+      "path": "/images/entities/upload-size-for-cloud-jobs.svg",
+      "subject": "Upload size for cloud jobs",
       "purpose": "",
-      "alt": "Queue",
+      "alt": "Upload size for cloud jobs",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1282,27 +1083,314 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "cmp-queue",
+      "recordKey": "Upload size for cloud jobs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/res-500.svg",
+      "subject": "500 px",
+      "purpose": "",
+      "alt": "500 px",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "res-500",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/res-800.svg",
+      "subject": "800 px",
+      "purpose": "",
+      "alt": "800 px",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "res-800",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/res-1200.svg",
+      "subject": "1,200 px",
+      "purpose": "",
+      "alt": "1,200 px",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "res-1200",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scale-2x-free.svg",
+      "subject": "2x",
+      "purpose": "",
+      "alt": "2x",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scale-2x-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scale-4x-free.svg",
+      "subject": "4x",
+      "purpose": "",
+      "alt": "4x",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scale-4x-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scale-8x-cloud.svg",
+      "subject": "8x",
+      "purpose": "",
+      "alt": "8x",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scale-8x-cloud",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scale-factors.svg",
+      "subject": "Scale factors",
+      "purpose": "",
+      "alt": "Scale factors",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Scale factors",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-runs.svg",
+      "subject": "Batch runs",
+      "purpose": "",
+      "alt": "Batch runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-it-runs.svg",
+      "subject": "Where it runs",
+      "purpose": "",
+      "alt": "Where it runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where it runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/original.svg",
+      "subject": "Original",
+      "purpose": "",
+      "alt": "Original",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Original",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/2x.svg",
+      "subject": "2x",
+      "purpose": "",
+      "alt": "2x",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "2x",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/4x.svg",
+      "subject": "4x",
+      "purpose": "",
+      "alt": "4x",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "4x",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/800-px-screenshot.svg",
+      "subject": "800 px screenshot",
+      "purpose": "",
+      "alt": "800 px screenshot",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "800 px screenshot",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/1-000-px-illustration.svg",
+      "subject": "1,000 px illustration",
+      "purpose": "",
+      "alt": "1,000 px illustration",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "1,000 px illustration",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/1-200-px-photo.svg",
+      "subject": "1,200 px photo",
+      "purpose": "",
+      "alt": "1,200 px photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "1,200 px photo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/600-px-social-crop.svg",
+      "subject": "600 px social crop",
+      "purpose": "",
+      "alt": "600 px social crop",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "600 px social crop",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#10202a;--surface:#17313d;--surface2:#1d3d4b;--text:#eaf2f4;--muted:#a9c3c6;--accent:#ffc258;--ink:#10202a;--radius:14px;--radius-inner:8px;--container:1200px;--step-1:44px;--step-2:30px;--step-3:21px;--step-4:16px;--step-5:13.5px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px}html{background:var(--background);color:var(--text);font-family:Inter,'Segoe UI',sans-serif;font-size:16px;line-height:1.6}body{margin:0;max-width:var(--container);margin-inline:auto;padding:0 24px}h1,h2,h3,.lead{text-wrap:balance;font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-weight:700;letter-spacing:-0.01em;margin:0}p{text-wrap:pretty;margin:0}a{color:var(--accent)}a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;align-items:center;gap:10px;font-family:'Hanken Grotesk';font-weight:700;font-size:17px;color:var(--text);text-decoration:none}nav.links{display:flex;gap:28px}nav.links a{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 2px}nav.links a:hover{color:var(--text)}.toolcard{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:28px}.drop{background:var(--surface2);border:2px solid #6f95a6;border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;transition:border-color 150ms cubic-bezier(.2,.7,.2,1),background 150ms}.drop.over,.drop:hover{border-color:#ffc258;background:#22485a}.choose{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-inner);font:600 16px Inter;padding:12px 22px;cursor:pointer;min-height:48px}.choose:hover{background:rgba(255,194,88,.12)}.choose:active{background:rgba(255,194,88,.22)}.chip{min-height:52px;border:2px solid #6f95a6;border-radius:var(--radius-inner);background:transparent;color:var(--text);font:600 18px 'Hanken Grotesk';cursor:pointer;transition:120ms}.chip:hover{border-color:#8fb3c2;color:#ffc258}.chip:active{background:rgba(255,194,88,.24)}.chip[aria-pressed=\"true\"]{border-color:#ffc258;background:rgba(255,194,88,.14);color:#ffc258}.run{min-height:56px;border-radius:var(--radius-inner);border:0;font:700 18px 'Hanken Grotesk';cursor:pointer;background:#ffc258;color:var(--ink);transition:background 120ms}.run:hover{background:#ffcb6e}.run:active{background:#e8ab3f}.run[aria-disabled=\"true\"]{background:#57656f;color:#c3d2d6;cursor:not-allowed}.readback{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}.readback b{color:var(--text);font-weight:600}.progress .track{height:10px;border-radius:999px;background:#0e2430;overflow:hidden}.progress .fill{height:100%;background:var(--accent);transition:width 400ms cubic-bezier(.2,.7,.2,1)}.loupe{position:relative;border-radius:var(--radius-inner);overflow:hidden;min-height:300px}.loupe img{width:100%;height:100%;object-fit:cover;display:block}.loupe .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.loupe .bar{position:absolute;top:0;bottom:0;width:4px;background:var(--accent);transform:translateX(-2px);cursor:ew-resize}.loupe .handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--ink);font:700 15px 'Hanken Grotesk';border-radius:999px;padding:8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:ew-resize}.loupe .lab{position:absolute;top:10px;font-size:13px;color:var(--text);background:rgba(12,25,34,.72);border-radius:999px;padding:4px 12px}.loupe .lab.orig{left:10px}.loupe .lab.up{right:10px}[data-state=\"result\"] .loupe,[data-state=\"result\"] .resultmeta{animation:rise 250ms cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}section{padding:var(--space-5) 0}.cols{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}h2{font-size:30px;margin-bottom:18px}.steps{list-style:none;padding:0;margin:0}.steps li{padding:14px 0;font-size:16px;color:var(--muted)}.steps li b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}figure{margin:0}figure img{width:100%;border-radius:var(--radius);display:block}figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card{background:var(--surface);border-radius:var(--radius);padding:24px}.card h3{font:700 18px 'Hanken Grotesk';margin:0 0 8px}.card p{font-size:15px;color:var(--muted)}footer{padding:32px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px;color:var(--muted)}footer h4{font:600 14px Inter;color:var(--text);margin:0 0 10px}footer a{display:block;color:var(--muted);text-decoration:none;padding:5px 0}footer a:hover{color:var(--text)}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}[data-state=\"result\"] .loupe,[data-state=\"result\"] .resultmeta{animation:none;opacity:1;transform:none}}@media (max-width:900px){.toolcard{grid-template-columns:1fr;padding:20px}.cols{grid-template-columns:1fr;gap:32px}.cards{grid-template-columns:1fr}footer{grid-template-columns:1fr}}@media (max-width:430px){body{padding:0 16px}.hero h1{font-size:32px}.lead{font-size:16px}.chips{gap:8px}.chip{min-height:48px;font-size:16px}}",
+  "recipeCss": ":root{--background:#221a13;--surface:#2e241b;--surface-alt:#372b20;--text:#f4ede3;--secondary:#cdbaa6;--accent:#eaa23f;--on-accent:#2a1802;--line:#4a3a2b;--radius:14px;--radius-inner:10px}html{background:var(--background);color:var(--text);font:400 17px/1.6 'Instrument Sans','Segoe UI',sans-serif}body{margin:0}h1,h2,h3{font-family:'Instrument Sans','Segoe UI',sans-serif;font-weight:700;letter-spacing:-0.015em;text-wrap:balance;margin:0}.figures,.readback,.loupe-meta,.ss-table td,.ss-table th{font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{min-height:44px}.ss-tool{background:var(--surface);border-radius:var(--radius);padding:22px}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-inner);transition:border-color 150ms,background 150ms}.ss-drop:hover,.ss-drop.over{border-color:var(--accent);background:var(--surface-alt)}.ss-drop .ss-choose{border:0;border-radius:var(--radius-inner);background:var(--surface-alt);color:var(--text);min-height:48px;padding:0 18px;font-weight:600;transition:filter 120ms}.ss-drop .ss-choose:hover{filter:brightness(1.1)}button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-inner);min-height:52px;font-weight:700;transition:filter 120ms,transform 120ms}button.ss-primary:hover{filter:brightness(1.08)}button.ss-primary:active{filter:brightness(.92);transform:scale(.98)}button.ss-primary[aria-disabled=true]{background:var(--surface-alt);color:var(--secondary);cursor:not-allowed}button.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--line);border-radius:var(--radius-inner);min-height:48px;padding:0 16px;font-weight:600;transition:border-color 120ms,color 120ms}button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}button.ss-secondary:active{border-color:var(--accent);color:var(--accent);transform:scale(.98)}a.quiet-link{color:var(--text);text-decoration:underline;text-underline-offset:3px}a.quiet-link:hover{color:var(--accent)}input[type=text],input[type=email],textarea,select{appearance:none;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-inner);color:var(--text);min-height:44px;padding:10px 12px;transition:border-color 120ms}input:hover,textarea:hover,select:hover{border-color:#6a5540}input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--accent)}.ss-field select{padding-right:36px;background-repeat:no-repeat;background-position:right 12px center}.ss-field::after{content:none}.loupe-divider{width:3px;background:var(--accent);cursor:ew-resize}input[type=range]{appearance:none;width:100%;height:28px;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--surface-alt);border-radius:3px;border:1.5px solid var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);margin-top:-9px;border:0}input[type=range]::-moz-range-track{height:6px;background:var(--surface-alt);border-radius:3px;border:1.5px solid var(--line)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "browser-upscale",
-      "contact-form"
+      "browser-upscale"
     ],
-    "authE2E": false,
+    "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"
   ],
-  "ogImage": "/images/hero-lighttable.png",
+  "ogImage": "/images/old-photo-hands.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1353,14 +1441,11 @@
       ]
     }
   ],
-  "footerNote": "Free enlargement runs on your own device; only a Pro cloud upload is stored, and it is deleted within 24 hours of processing. This site is independent and not affiliated with EZGIF, iLoveIMG, Nero AI, Bigjpg or Upscayl.",
-  "analyticsTags": {
-    "ga4": "G-RCLMFFSV2R",
-    "clarity": "zr3z2ojmiq",
-    "cloudflare": "b0f0f3ade4064c2e80be9603d80a7ea5",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "imageupscaler.dev"
-    }
+  "footerNote": "An independent site run by its owner. Not affiliated with Bigjpg, ImgUpscaler or Upscayl. Free enlargement runs in your browser; cloud upscales are part of the paid plans.",
+  "freeFirstLaunch": null,
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
   }
 }
