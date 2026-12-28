@@ -1,4 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
+import { fontVariables } from "../app/font-variables";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
@@ -374,7 +375,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
-    <html lang={pageLanguage}>
+    <html lang={pageLanguage} className={fontVariables}>
       <head>
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);

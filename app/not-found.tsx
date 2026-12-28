@@ -4,6 +4,7 @@ import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
 import "./frame.css";
 import "./globals.css";
+import { fontVariables } from "./font-variables";
 
 // Why this file exists at all.
 //
@@ -71,7 +72,7 @@ export default function NotFound() {
   const links = siteConfig.nav.filter((item) => item.href !== "/").slice(0, 8);
   const groups = (siteConfig.footerGroups ?? []).filter((group) => group.links?.length);
   return (
-    <html lang={language}>
+    <html lang={language} className={fontVariables}>
       <head>
         <meta charSet="utf-8" />
         <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
