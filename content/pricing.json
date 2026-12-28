@@ -125,6 +125,11 @@
       }
     },
     {
+      "id": "trust",
+      "title": "Paying, and cancelling",
+      "body": "Checkout runs on Waffo's hosted page, and your subscription renews automatically on the schedule the checkout shows before you pay. To manage or cancel, use the billing portal: open the Manage or cancel your subscription link in the panel beside this text, sign in with the email you paid with, and cancel there. Your plan stays active until the end of the period you already paid for, then returns to the free tier."
+    },
+    {
       "id": "faq",
       "title": "Billing questions",
       "body": "The questions buyers ask before checkout. Refund details live on the [refund and cancellation policy](/refund-policy/) page."
@@ -138,7 +143,7 @@
   "faq": [
     {
       "question": "How does billing work?",
-      "answer": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time."
+      "answer": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time in the billing portal — the Manage or cancel your subscription link on this page."
     },
     {
       "question": "What happens if I cancel?",
@@ -252,7 +257,7 @@
             "name": "How does billing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time."
+              "text": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time in the billing portal — the Manage or cancel your subscription link on the pricing page."
             }
           },
           {

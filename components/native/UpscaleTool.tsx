@@ -533,7 +533,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   };
 
   return (
-    <div className="tool ss-tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
+    <div className="tool ss-tool" data-capability="image-upscale" data-operation="file-transform" data-state={phase}>
       {/* The hidden input sits outside the drop zone: once a file is picked
           the preview below replaces the drop zone, and the input must still
           exist for the next pick. Its value is left alone on purpose — the

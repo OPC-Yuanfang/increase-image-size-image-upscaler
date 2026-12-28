@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
+import { Cards, Closing, HeroTool, Points, Section, inline } from "@/components/Layout";
 import UpscaleTool from "./UpscaleTool";
+import { WithLinks } from "./Sections";
 import type { NativeRouteProps } from "./registry";
 
 // The home page (approved drawing): one compact h1 line, then the tool — the
@@ -29,6 +30,33 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             id={section.id === "tool" ? undefined : section.id}
             title={section.title}
             lead={section.body}
+            aside={
+              section.id === "tool" ? (
+                <figure className="pay-flow">
+                  <svg
+                    viewBox="0 0 720 170"
+                    role="img"
+                    aria-label="The same 800 by 600 pixel photo at three scales: 800 by 600 as given, 1600 by 1200 at 2x, 3200 by 2400 at 4x — enlarged on the device and saved as PNG or JPG."
+                  >
+                    <g fill="none" strokeWidth="2">
+                      <rect x="16" y="70" width="40" height="30" rx="4" style={{ stroke: "var(--line)", fill: "var(--surface)" }} />
+                      <rect x="150" y="52" width="80" height="60" rx="4" style={{ stroke: "var(--accent)", fill: "var(--surface)" }} />
+                      <rect x="324" y="28" width="160" height="120" rx="4" style={{ stroke: "var(--accent)", strokeWidth: "2.5", fill: "var(--surface)" }} />
+                      <path d="M60 85h82m0 0-10-7m10 7-10 7" style={{ stroke: "var(--muted)" }} strokeWidth="2" />
+                      <path d="M234 88h82m0 0-10-7m10 7-10 7" style={{ stroke: "var(--accent)" }} strokeWidth="2.5" />
+                      <path d="M492 88h74m0 0-10-7m10 7-10 7" style={{ stroke: "var(--muted)" }} strokeWidth="2" />
+                      <rect x="574" y="66" width="132" height="44" rx="10" style={{ stroke: "var(--line)", strokeDasharray: "5 5", fill: "var(--surface)" }} />
+                    </g>
+                    <text x="36" y="118" textAnchor="middle" style={{ fill: "var(--muted)" }} fontFamily="var(--mono)" fontSize="12">800×600</text>
+                    <text x="190" y="130" textAnchor="middle" style={{ fill: "var(--accent)" }} fontFamily="var(--mono)" fontSize="13">1600×1200 · 2x</text>
+                    <text x="404" y="166" textAnchor="middle" style={{ fill: "var(--accent)" }} fontFamily="var(--mono)" fontSize="13">3200×2400 · 4x</text>
+                    <text x="640" y="84" textAnchor="middle" style={{ fill: "var(--text)" }} fontSize="13" fontWeight="600">PNG or JPG</text>
+                    <text x="640" y="101" textAnchor="middle" style={{ fill: "var(--muted)" }} fontSize="12">on your device</text>
+                  </svg>
+                  <figcaption>One photo, three scales: the pixels you give, then 2x and 4x — the model fills in edges and texture on your device, and the finished file saves as PNG or JPG.</figcaption>
+                </figure>
+              ) : undefined
+            }
           >
             {section.steps?.length ? (
               <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
@@ -47,7 +75,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ))}
         {faq.length ? (
           <Section id="faq" title="Frequently asked questions">
-            <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+            <div className="faq-list">
+              {faq.map((entry) => (
+                <details key={entry.question}>
+                  <summary>{entry.question}</summary>
+                  <WithLinks text={entry.answer} />
+                </details>
+              ))}
+            </div>
           </Section>
         ) : null}
         <Closing
