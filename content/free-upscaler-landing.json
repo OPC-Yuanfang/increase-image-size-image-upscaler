@@ -1,8 +1,8 @@
 {
   "title": "Free Image Upscaler – Enlarge a Photo Online, No Sign-Up",
-  "description": "A free image upscaler that runs in your browser: enlarge image files 2x or 4x with no sign-up and no upload. The paid plan adds 8x and batch runs.",
+  "description": "A free image upscaler that runs in your browser: enlarge a photo 2x or 4x, no sign-up, no upload, watermark-free download. The paid plans add the cloud lane — 8x and batch runs.",
   "h1": "Free Image Upscaler: Enlarge Image Files in Your Browser",
-  "heroText": "Drop in a photo and pick 2x or 4x. The result is rebuilt on your own device and downloaded watermark-free. Nothing is uploaded, there is no account and no daily limit to keep track of. If you need 8x or a whole batch at once, the paid plan runs it on a stronger cloud model on our server.",
+  "heroText": "Drop in a photo and enlarge it 2x or 4x — rebuilt on your own device, nothing uploaded, the before/after view showing your real output. The finished file downloads free, no watermark. The paid plans add 8x and batch runs.",
   "ctas": [
     {
       "label": "Enlarge an image now",
@@ -61,7 +61,7 @@
       "items": [
         {
           "title": "What it costs",
-          "body": "Pro is $6 a month for 200 cloud enlargements. Competitors charge more for the same jump: Bigjpg sells scale factors up to 16x behind its paywall, and ImgUpscaler puts batch processing behind its $9.90-a-month Premium plan ([Bigjpg](https://bigjpg.com/), read 14 Jan 2026; [ImgUpscaler pricing](https://imgupscaler.com/pricing/), read 14 Jan 2026)."
+          "body": "Pro is $6 a month, or $60 billed yearly — the cloud lane for 8x enlargements, batch runs of 10 and 200 cloud generations a month included; Studio raises the batch to 25 and the allowance to 700 for $16 a month or $160 a year. The competitors sell the same jumps behind paywalls: Bigjpg keeps its higher scale factors behind its paywall, and ImgUpscaler puts batch processing behind its $9.90-a-month Premium plan ([Bigjpg](https://bigjpg.com/), read 14 Jan 2026; [ImgUpscaler pricing](https://imgupscaler.com/pricing/), read 14 Jan 2026)."
         }
       ],
       "table": {
@@ -126,7 +126,7 @@
   "faq": [
     {
       "question": "Is this really free, or is it a trial?",
-      "answer": "Really free. The 2x and 4x enlargement runs on your own device, so it costs us nothing and you nothing. There is no sign-up, no credit card and no number of uses per day. Only the paid plan — 8x scale and batch runs — costs money."
+      "answer": "Really free. The enlargement — 2x or 4x — runs on your own device, so it costs us nothing and you nothing. There is no sign-up, no credit card and no number of uses per day, and the enlarged file downloads free with no watermark. Only the paid plans — the cloud lane's 8x enlargements and batch runs — cost money."
     },
     {
       "question": "Does the free result have a watermark?",

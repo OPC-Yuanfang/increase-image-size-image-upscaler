@@ -33,10 +33,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <aside className="section-aside">
               <h3>At a glance</h3>
               <ul className="point-list">
-                <li>Free: the whole enlargement range runs in your browser — no account, no monthly count</li>
-                <li>Pro: runs in the cloud, up to 100MB uploads, with face enhancement</li>
-                <li>120 cloud generations a month on Pro</li>
-                <li>$7 first month, then $15/month — or $159 a year</li>
+                <li>Free: 2x and 4x in your browser — no account, download included, watermark-free</li>
+                <li>Pro: the cloud lane — 8x enlargements, batch runs of 10, 200 cloud generations a month</li>
+                <li>$6 a month, or $60 a year</li>
+                <li>Studio: batch runs of 25, 700 cloud generations a month, priority queue — $16 a month or $160 a year</li>
               </ul>
             </aside>
           </div>

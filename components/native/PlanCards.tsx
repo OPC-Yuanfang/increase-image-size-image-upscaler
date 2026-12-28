@@ -79,6 +79,45 @@ export default function PlanCards({ language }: { language: string }) {
           </a>
           <p className="plan-terms">{t.planProGuarantee}</p>
         </article>
+
+        {/* Studio — the heavy-workload tier; it anchors the grid, the entry
+            offer stays Pro's card. */}
+        <article className="plan">
+          <h2 className="plan-name">{t.planStudioName}</h2>
+          <p className="plan-price">
+            {annual ? t.studioPriceAnnual : t.studioPriceMonthly}{" "}
+            <small>{annual ? t.planPriceNoteAnnual : t.planPriceNoteMonthly}</small>
+          </p>
+          <p className="plan-terms">{annual ? t.planStudioTermsAnnual : t.planStudioTermsMonthly}</p>
+          <ul>
+            <li>{t.studioList1}</li>
+            <li>{t.studioList2}</li>
+            <li>{t.studioList3}</li>
+            <li>{t.studioList4}</li>
+            <li>{t.studioList5}</li>
+          </ul>
+          <a
+            className="cta"
+            data-shipsite-checkout="true"
+            data-product="studio"
+            href="/api/pay/checkout?plan=studio"
+            rel="nofollow"
+            hidden={annual}
+          >
+            {t.studioCta}
+          </a>
+          <a
+            className="cta"
+            data-shipsite-checkout="true"
+            data-product="studio-annual"
+            href="/api/pay/checkout?plan=studio-annual"
+            rel="nofollow"
+            hidden={!annual}
+          >
+            {t.studioCtaAnnual}
+          </a>
+          <p className="plan-terms">{t.planProGuarantee}</p>
+        </article>
       </div>
       <RecoverEntry t={t} />
     </>
@@ -109,7 +148,7 @@ function RecoverEntry({ t }: { t: UiStrings }) {
       if (res.ok && data?.found && data.plan) {
         const end = data.plan.periodEnd ? new Date(data.plan.periodEnd) : null;
         setPlan({
-          tier: /^pro/.test(data.plan.tierId || "") ? "Pro" : data.plan.tierId || "Pro",
+          tier: (data.plan.tierId || "").startsWith("studio") ? "Studio" : "Pro",
           end: end && !Number.isNaN(end.getTime())
             ? end.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })
             : "",

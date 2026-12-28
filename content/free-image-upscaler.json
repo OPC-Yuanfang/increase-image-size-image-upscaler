@@ -3,7 +3,7 @@
   "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
   "dateModified": "2026-12-14",
   "h1": "Free Image Upscaler: Enlarge Your Image Right Now, In Your Browser",
-  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale and compare the result, starting this second. Nothing you upload leaves your device, and saving the enlarged file is one Pro step away.",
+  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: pick your image, pick a scale and compare the result, starting this second. Nothing is uploaded on the free path, and saving the enlarged file is one Pro step away.",
   "ctas": [
     {
       "label": "Open the free upscaler",
@@ -19,7 +19,7 @@
     {
       "id": "anime-upscaler-tool",
       "title": "Anime image upscaler: the tool, first",
-      "body": "Everything this page promises you can test right now, in the browser tool on the [home page](/). It runs an open-source upscaling model built for exactly the material anime is made of: pick 2x, 4x or 8x, and the enlargement happens on your own device — your file never leaves it, and there is no upload, no account and no watermark on the result. The before-and-after renders in the same view, so you judge an anime frame while the original sits beside it. Drop a frame in and read the rest of this page while it works: each section below says what to expect from one kind of anime image."
+      "body": "Everything this page promises you can test right now, in the browser tool on the [home page](/). It runs the site's own upscaling engine: pick 2x or 4x, and the enlargement happens on your own device — your file never leaves it, and there is no upload, no account and no watermark on the result. The before-and-after renders in the same view, so you judge an anime frame while the original sits beside it. Drop a frame in and read the rest of this page while it works: each section below says what to expect from one kind of anime image."
     },
     {
       "id": "anime-best-images",
@@ -59,8 +59,8 @@
           "body": "Drag the image onto the upload area or pick it from your device. The preview shows at once with its dimensions, and the file never leaves your device."
         },
         {
-          "title": "Pick 2x, 4x or 8x",
-          "body": "2x for a frame that is only slightly soft, 4x where most screenshots land, 8x for small sprites you want at poster size. The estimated output size shows beside the choice, so you can weigh the jump before you commit."
+          "title": "Pick 2x or 4x",
+          "body": "2x for a frame that is only slightly soft, 4x where most screenshots land. 8x — for small sprites you want at poster size — runs on the paid cloud lane. The estimated output size shows beside the choice, so you can weigh the jump before you commit."
         },
         {
           "title": "Compare before you keep it",
@@ -91,17 +91,17 @@
     {
       "id": "anime-free-pro",
       "title": "What free does — and what Pro adds",
-      "body": "The browser lane this page uses finishes a single anime image free: no account, no watermark, no monthly count, and enlarging a set just means repeating the three steps, one finished file at a time. Pro is the same site's cloud lane, built for what the browser cannot do — saving the enlarged file to your device, batching a whole set, larger inputs and a stronger model with face enhancement. The prices below are the plans as sold; the full terms are on the [pricing page](/pricing/).",
+      "body": "The browser lane this page uses finishes a single anime image free: no account, no watermark, no monthly count, and the enlarged file downloads free — enlarging a set just means repeating the three steps, one finished file at a time. The paid tiers are built for what the browser cannot do: 8x enlargements and whole-set batch runs on the cloud lane, with Pro covering 200 cloud generations a month and Studio 700. The prices below are the plans as sold; the full terms are on the [pricing page](/pricing/).",
       "table": {
         "caption": "Free and Pro for anime work",
         "columns": ["What changes", "Free (browser)", "Pro (cloud)"],
         "rows": [
-          { "cells": ["Enlarging one image", "Yes — 2x to 8x, in your browser", "Yes — stronger model, face enhancement, priority queue"] },
-          { "cells": ["Saving the result to your device", "No — that is a Pro benefit", "Yes"] },
+          { "cells": ["Enlarging one image", "Yes — 2x and 4x, in your browser, download included", "Yes — plus 8x and batch runs (10 images on Pro, 25 on Studio)"] },
+          { "cells": ["Saving the result to your device", "Yes — at 2x and 4x, watermark-free", "Yes"] },
           { "cells": ["Batch upscaling a set", "One at a time, no batch queue", "Yes"] },
-          { "cells": ["Input size", "Up to 20MB, limited by your device's memory", "Up to 100MB, up to 4000 × 4000"] },
-          { "cells": ["Monthly count", "None on your device", "120 cloud generations a month"] },
-          { "cells": ["Price", "Nothing", "$15 a month, or $159 a year (about $13.25 a month); the first month is $7 for new customers"] }
+          { "cells": ["Input size", "Up to 20MB, limited by your device's memory", "20MB in the browser; the cloud lane takes the 8x jobs a device cannot finish"] },
+          { "cells": ["Monthly count", "None on your device", "200 cloud generations a month on Pro · 700 on Studio"] },
+          { "cells": ["Price", "Nothing", "Pro $6 a month or $60 a year · Studio $16 a month or $160 a year"] }
         ]
       }
     },
@@ -199,7 +199,7 @@
     {
       "id": "free-or-cloud",
       "title": "When free is enough — and when the cloud lane helps",
-      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page."
+      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider the paid plans comes when the browser lane cannot finish the job: the original is too big for your device's memory, you want 8x, or you are enlarging a whole set at once. The cloud lane runs those jobs — up to 8x per image, batch runs of 10 on Pro or 25 on Studio with one ZIP download, and a monthly allowance of 200 or 700 cloud generations. Pro is $6 a month or $60 a year; Studio is $16 a month or $160 a year. The plans and prices are laid out plainly on the pricing page."
     },
     {
       "id": "keep-going",
@@ -210,7 +210,7 @@
   "faq": [
     {
       "question": "Is it really free?",
-      "answer": "Yes. The browser upscaler costs nothing, and nothing it shows carries a watermark. The paid things on this site are the Pro benefits: saving results to your device, batch upscaling, and the optional cloud lane for larger files, stronger models and faster finishes."
+      "answer": "Yes. The browser upscaler costs nothing, nothing it shows carries a watermark, and the enlarged file downloads free at 2x and 4x. The paid things on this site are the cloud lane benefits: 8x enlargements, batch runs, and a monthly allowance of cloud generations for the jobs your device cannot finish."
     },
     {
       "question": "Do I need an account?",
@@ -218,7 +218,7 @@
     },
     {
       "question": "What file sizes and scales work?",
-      "answer": "You can enlarge from 2x to 8x. How large an image the free tool can process is set by your device's memory rather than by an artificial limit — a modern laptop or phone handles everyday photos without trouble. If a file is too big for your device, the cloud lane accepts larger inputs."
+      "answer": "You can enlarge 2x and 4x free in your browser, with the download included; 8x runs on the paid cloud lane. How large an image the browser tool can process is set by your device's memory rather than by an artificial limit — a modern laptop or phone handles everyday photos without trouble."
     },
     {
       "question": "Is my image uploaded anywhere?",

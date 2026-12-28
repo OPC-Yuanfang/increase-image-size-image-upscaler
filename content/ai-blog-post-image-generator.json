@@ -53,8 +53,8 @@
           "body": "Drag in the image your generator saved — JPG, PNG or WebP are accepted, up to 20MB per file. The preview appears immediately with its dimensions, which is where you confirm what the generator actually gave you."
         },
         {
-          "title": "Pick 2x, 4x or 8x",
-          "body": "The scale picker is the only decision in the flow. The estimated output size shows beside the choice, so you can match it against the pixel targets above before committing — 2x to just firm up a slightly soft in-body image, 8x to take a small square to hero width."
+          "title": "Pick 2x or 4x",
+          "body": "The scale picker is the only decision in the flow. The estimated output size shows beside the choice, so you can match it against the pixel targets above before committing — 2x to just firm up a slightly soft in-body image, 4x to take a small square to hero width. 8x exists on the paid cloud lane for very small sources."
         },
         {
           "title": "Compare, then decide",
@@ -70,12 +70,12 @@
     {
       "id": "free-versus-pro",
       "title": "What free covers, and where Pro comes in",
-      "body": "Everything on this page up to the final step costs nothing: uploading the generated file, running the enlargement at any scale, and studying the on-page before-and-after comparison are all part of the free browser lane. The step that is not free is the last one — saving the enlarged image to your device is part of Pro. That is deliberate: you can judge the result in full before paying for anything, and the comparison stays free on the page so the decision is yours to make with real output, not a promised one. Pro is the site's cloud lane; the plan terms are on the [pricing page](/pricing/)."
+      "body": "Everything on this page up to the final step costs nothing: uploading the generated file, running the enlargement at 2x or 4x, studying the on-page before-and-after comparison, and saving the enlarged image to your device are all part of the free browser lane — the download is watermark-free and needs no account. What the paid plans add is the cloud lane: 8x enlargements, batch runs and a monthly allowance of cloud generations, for images a browser cannot finish or for sets you want in one ZIP. The plan terms are on the [pricing page](/pricing/)."
     },
     {
       "id": "wait-and-limits",
       "title": "What to expect while it works",
-      "body": "The free lane runs on your own device — your browser does the enlarging, which is why there is no queue and no account. It also means two honest caveats. First, we do not promise speed: how long an 8x enlargement takes depends on your device's processor, and a big square on an older laptop will ask you to wait. The tool shows progress while it works, so the wait is visible rather than silent. Second, that same device-dependence applies to the 20MB file limit: what your browser can comfortably handle depends on the memory your device has available. If an enlargement stalls on a phone, try the same file on a desktop — the tool is the same."
+      "body": "The free lane runs on your own device — your browser does the enlarging, which is why there is no queue and no account. It also means two honest caveats. First, we do not promise speed: how long a 4x enlargement takes depends on your device's processor, and a big square on an older laptop will ask you to wait — the paid cloud lane takes that waiting over. The tool shows progress while it works, so the wait is visible rather than silent. Second, that same device-dependence applies to the 20MB file limit: what your browser can comfortably handle depends on the memory your device has available. If an enlargement stalls on a phone, try the same file on a desktop — the tool is the same."
     },
     {
       "id": "pre-publish-checks",
@@ -84,7 +84,7 @@
       "items": [
         {
           "title": "Test the flow with a sample first",
-          "body": "Upload a small generator-sized image, confirm the scale picker and the before-and-after comparison render on your setup, and confirm the download control reads exactly as the Pro lane labels it — that is the control that saves the file to your device."
+          "body": "Upload a small generator-sized image, confirm the scale picker and the before-and-after comparison render on your setup, and confirm the download control saves the enlarged file to your device."
         },
         {
           "title": "Check the width at the layout",

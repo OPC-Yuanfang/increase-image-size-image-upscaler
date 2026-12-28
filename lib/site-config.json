@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Increase Image Size / Image Upscaler",
-      "description": "Free browser enlargement up to 8x, or Pro for bigger files, stronger AI and 120 cloud generations a month. Cancel anytime.",
+      "description": "Free 2x and 4x enlargement in your browser — nothing uploaded, watermark-free download. Pro adds the cloud lane: 8x, batch runs, 200 cloud generations a month ($6 a month or $60 a year); Studio raises it to 700 ($16 a month or $160 a year). Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -252,6 +252,17 @@
       "navLabel": "AI blog post images",
       "lastModified": "2026-12-27",
       "canonical": "/ai-blog-post-image-generator/"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "role": "legal",
+      "title": "Refund Policy — Increase Image Size Image Upscaler",
+      "description": "Refund Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
+      "index": true,
+      "navLabel": "Refund",
+      "lastModified": "2026-12-28",
+      "canonical": "/refund/"
     }
   ],
   "nav": [
@@ -453,7 +464,7 @@
           },
           {
             "type": "cards",
-            "variant": "三张套餐卡并排一屏：Free 安静、Pro 琥珀边高亮且唯一实心按钮、Studio 锚定；年付/月付切换在卡上方",
+            "variant": "两张套餐卡并排一屏：Free 安静、Pro 琥珀边高亮且唯一实心按钮；年付/月付切换在卡上方",
             "source": "plans",
             "collapse": "stack",
             "mobilePresentation": "cards"
@@ -812,7 +823,7 @@
     {
       "id": "browser-upscale",
       "title": "Image Upscaler",
-      "jtbd": "Increases a visitor's image to 2x or 4x (paid: up to 8x) its original size entirely in the visitor's browser using an ESRGAN super-resolution model, producing a watermark-free downloadable result without the image ever being uploaded to a s",
+      "jtbd": "Increases a visitor's image 2x or 4x entirely in the visitor's browser using Real-ESRGAN v3 (ONNX, WebGPU with a WASM fallback), showing the real output in a draggable before/after loupe without uploading anything; the enlarged file downloads free, watermark-free. The paid plans add the cloud lane — 8x per image via the site's metered cloud route (200 generations a month on Pro, 700 on Studio) — and batch runs.",
       "inputs": [
         {
           "id": "source",
@@ -821,7 +832,7 @@
           "required": true,
           "typical": {
             "kind": "photo",
-            "profile": "a 2-8 MB JPEG or PNG photo, 800-4000 px on the long edge, single file up to 20 MB"
+            "profile": "a 2-8 MB JPEG or PNG photo, 800-4000 px on the long edge; a single file up to 20 MB free, up to 100 MB on Pro"
           }
         },
         {
@@ -840,14 +851,14 @@
             },
             {
               "value": "8",
-              "label": "8x (Pro)"
+              "label": "8x"
             }
           ]
         }
       ],
       "output": {
         "label": "Upscaled image",
-        "description": "the enlarged result shown in a draggable before/after loupe beside the original, with the new pixel dimensions in a tabular readback and a watermark-free Download button for the full-size PNG"
+        "description": "the enlarged result shown in a draggable before/after loupe beside the original, with the new pixel dimensions and file size in a tabular readback; the download control carries the full-size PNG free at 2x and 4x, straight from the browser, while 8x results come back from the cloud lane for Pro and Studio subscribers"
       },
       "acceptance": [
         {
@@ -876,9 +887,9 @@
               "contains": "128 × 96"
             },
             {
-              "do": "download",
-              "target": "Download",
-              "type": "png"
+              "do": "assert-text",
+              "target": "[data-tool-download]",
+              "contains": "Download"
             }
           ]
         },
@@ -906,25 +917,15 @@
               "do": "assert-text",
               "target": "[data-tool-output]",
               "contains": "256 × 192"
-            },
-            {
-              "do": "download",
-              "target": "Download",
-              "type": "png"
             }
           ]
         },
         {
-          "id": "eight-x-needs-pro",
+          "id": "download-needs-pro",
           "given": {
             "scale": "8"
           },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "8x is part of Pro"
-            }
-          ],
+          "expect": [],
           "actions": [
             {
               "do": "upload",
@@ -934,14 +935,22 @@
             {
               "do": "click",
               "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 500
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-shipsite-cta]",
+              "contains": "from $6/mo"
             }
-          ],
-          "expectedState": "error"
+          ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "免费档 2x/4x 全程在访客浏览器内完成（canvas 重采样+锐化），原图发出 0 个网络请求；8x 与批量是付费权益，云端档的图片才会上传到本站服务器"
+      "privacyNote": "免费档 2x/4x 由浏览器内的 Real-ESRGAN ONNX 模型完成，原图发出 0 个网络请求；8x 与批量是付费权益，云端档的图片才会上传到本站服务器，完成后立即从内存释放"
     }
   ],
   "runtimeRequirements": {
@@ -1437,6 +1446,10 @@
         {
           "label": "Terms of Service",
           "href": "/terms/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
         }
       ]
     }

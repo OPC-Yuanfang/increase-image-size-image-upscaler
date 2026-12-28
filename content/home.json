@@ -1,9 +1,9 @@
 {
-  "title": "Increase Image Size / Image Upscaler — AI Image Upscaler Online Free, up to 8x",
+  "title": "Free Image Upscaler – Increase Image Size Online, No Upload",
   "dateModified": "2026-12-12",
-  "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded — compare the result on the page, and Pro saves it.",
-  "h1": "AI Image Upscaler Online Free",
-  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and you compare the result before and after right here. You choose the size — and when you want to take the file away, or need a bigger file or face enhancement, the paid Pro plan saves it and handles that in the cloud.",
+  "description": "Enlarge a photo 2x or 4x right in your browser — free, no sign-up, nothing uploaded, and the enlarged file downloads free with no watermark. The paid plans add the cloud lane: 8x enlargements and batch runs.",
+  "h1": "Increase Image Size / Image Upscaler – Free, Online, No Upload",
+  "heroText": "Upscale a photo 2x or 4x in your own browser — free, no sign-up, nothing uploaded. The enlarged file downloads free, with no watermark; the paid plans add 8x and batch runs.",
   "ctas": [
     {
       "label": "Upscale an image now",
@@ -43,7 +43,7 @@
         },
         {
           "title": "Pick the size",
-          "body": "Choose 2x, 4x or 8x. The original pixel count times the multiplier is the size you end up with."
+          "body": "Choose 2x or 4x — 8x runs on the paid cloud lane. The original pixel count times the multiplier is the size you end up with."
         },
         {
           "title": "Compare before and after",
@@ -51,31 +51,31 @@
         },
         {
           "title": "Save it with Pro",
-          "body": "The before-and-after comparison stays free on the page. Saving the enlarged image to your device is part of Pro: no watermark, no account — $7 for your first month, then $15/month."
+          "body": "The before-and-after comparison, the enlargement and the download are free at 2x and 4x — no watermark, no account. 8x and batch runs are what the paid plans add."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What free and Pro each do",
-      "body": "The free path runs entirely in your browser, which keeps it private but bounds it by your device. The Pro plan runs those jobs on a cloud server instead, for the ones a phone or laptop cannot finish.",
+      "body": "The free path runs entirely in your browser, which keeps it private but bounds it by your device. The paid plans run those jobs on the cloud lane instead, for the ones a phone or laptop cannot finish.",
       "items": [
         {
           "title": "Free, on your device",
           "body": "",
           "points": [
-            "2x, 4x and 8x, files up to 20MB",
+            "2x and 4x, files up to 20MB, download included",
             "No watermark, before-and-after comparison on the page",
             "No sign-in, no monthly count"
           ]
         },
         {
-          "title": "Pro, in the cloud",
+          "title": "The paid cloud lane",
           "body": "",
           "points": [
-            "Saving your results, batch upscaling, face enhancement in the cloud",
-            "Uploads up to 100MB, inputs up to 4000x4000 pixels",
-            "120 generations a month, priority queue",
+            "The cloud lane: 8x enlargements, batch runs of 10 images, one ZIP download",
+            "Up to 20MB per file in the browser; the cloud lane takes the 8x jobs a device cannot finish",
+            "200 cloud generations a month on Pro, 700 on Studio",
             "[See the plans](/pricing/)"
           ]
         },
@@ -84,7 +84,7 @@
           "body": "",
           "points": [
             "Very large free jobs are bounded by your device memory",
-            "8x on a big original can take a while on an older phone"
+            "8x always runs on the cloud lane, never on your phone"
           ]
         }
       ]
@@ -109,7 +109,7 @@
         },
         {
           "title": "Real enhancement, not just stretching",
-          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds face enhancement in the cloud."
+          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds a server-GPU cloud lane for the jobs a device cannot finish."
         },
         {
           "title": "No watermark, on the page or in the file",
@@ -155,7 +155,7 @@
             "cells": [
               "8x",
               "Small sources only: avatars, icons, crops",
-              "The fewer original pixels there are, the more the enlargement interprets — judge it in the comparison before you commit."
+              "The fewer original pixels there are, the more the enlargement interprets. 8x runs on the paid cloud lane — judge the result in the comparison before you commit."
             ]
           }
         ]
@@ -175,7 +175,7 @@
   "faq": [
     {
       "question": "Is this image upscaler really free?",
-      "answer": "Yes — Increase Image Size / Image Upscaler charges nothing for enlarging 2x to 8x and the before-and-after comparison, and it needs no account, because the work runs on your own device. The paid part is Pro: saving the result to your device, batch upscaling, files up to 100MB, face enhancement and 120 generations a month."
+      "answer": "Yes — the site charges nothing for enlarging 2x or 4x, for the before-and-after comparison, or for downloading the enlarged file, because the work runs on your own device and nothing is uploaded. The paid plans add the cloud lane: 8x enlargements, batch runs and a monthly allowance of cloud generations."
     },
     {
       "question": "Do my photos get uploaded anywhere?",
@@ -183,11 +183,11 @@
     },
     {
       "question": "How large can my image be?",
-      "answer": "The free browser path takes files up to 20MB in JPG, PNG or WebP. Pro raises this to uploads of 100MB and input images of up to 4000x4000 pixels."
+      "answer": "The browser tool takes files up to 20MB in JPG, PNG or WebP; how large an enlargement fits is set by your device's memory. The paid cloud lane exists for 8x jobs a device cannot finish."
     },
     {
-      "question": "What does 2x, 4x and 8x mean?",
-      "answer": "It is how many times wider and taller the result becomes. A 500x400 picture at 4x comes out 2000x1600. Larger multipliers give more pixels to work with but cannot invent detail that a very small original never contained."
+      "question": "What do 2x, 4x and 8x mean?",
+      "answer": "It is how many times wider and taller the result becomes. A 500x400 picture at 4x comes out 2000x1600. Larger multipliers give more pixels to work with but cannot invent detail that a very small original never contained; 8x runs on the paid cloud lane, which rebuilds the image on a server."
     },
     {
       "question": "The enlarged image comes out blurry — what now?",
@@ -231,7 +231,7 @@
             "name": "Is this image upscaler really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enlarging 2x to 8x and the before-and-after comparison cost nothing and need no account, because the work runs on your own device. Saving the result to your device and the bigger jobs are Pro."
+              "text": "Yes. Enlarging 2x or 4x, the before-and-after comparison and the download cost nothing and need no account, because the work runs on your own device. The paid plans add the cloud lane: 8x enlargements and batch runs."
             }
           },
           {

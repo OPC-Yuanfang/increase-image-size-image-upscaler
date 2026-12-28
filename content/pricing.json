@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Increase Image Size Image Upscaler",
-  "description": "Free browser-based upscaling, Pro at $6 a month for 200 cloud upscales and Studio at $16 a month for 700. Yearly plans save 17%. Cancel any time.",
+  "description": "Free 2x and 4x enlarging in your browser with watermark-free downloads. Paid plans add the cloud lane: 8x enlargements and batch runs — Pro is $6 a month or $60 a year; Studio is $16 a month or $160 a year. Cancel any time.",
   "h1": "Pricing – Increase Image Size Image Upscaler",
-  "heroText": "The free tier is a real tool, not a trial: 2x–4x single-image upscaling on your own device, for as long as you like. The paid plans add what a device cannot do — 8x, batch processing and a stronger cloud model — and charge per month of cloud use.",
+  "heroText": "The free tier is a real tool, not a trial: 2x and 4x enlarging on your own device, no sign-up, nothing uploaded, and the enlarged file downloads free with no watermark. The paid plans add the cloud lane — 8x enlargements and batch runs. Pro is $6 a month or $60 billed yearly; Studio is $16 a month or $160 billed yearly.",
   "ctas": [
     {
       "label": "Start free",
@@ -10,38 +10,38 @@
       "primary": false
     },
     {
-      "label": "Get Pro",
-      "href": "/pricing/",
+      "label": "Get Pro — $6 a month",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by how many images you enlarge in a week. One image now: stay free. A handful a week or an occasional 8x: Pro. A steady stream of product or blog images: Studio.",
+      "body": "Pick by workload, not by promise. One photo at a time, at the scales your browser handles well: stay free. Regular 8x enlargements or sets of images: Pro. Heavy, constant use of the cloud lane: Studio.",
       "items": [
         {
           "title": "Free",
-          "body": "For anyone with one image to enlarge right now. One image at a time at 2x or 4x, watermark-free download, JPG, PNG and WebP, no sign-up, nothing uploaded. $0."
+          "body": "For one photo at a time, at the scales a browser handles well. 2x and 4x enlargement on your own device — nothing uploads, no sign-up, and the enlarged file downloads free with no watermark. $0, for as long as you like."
         },
         {
           "title": "Pro",
-          "body": "For a seller or creator who processes a few images a week and sometimes needs 8x or a small batch. Everything in Free plus paid cloud processing: 200 cloud upscales a month, batch of 10 with one ZIP download, no waiting in line, uploads up to 30 MB. $6 a month, or $60 a year — $5 a month, billed $60 yearly, 17% less than monthly."
+          "body": "For 8x enlargements and sets of images. Everything in Free, plus the cloud lane: up to 8x per image, batch runs of up to 10 images with one ZIP download, no queue, and 200 cloud generations a month. $6 a month, or $60 billed yearly (about $5 a month) — cancel any time."
         },
         {
           "title": "Studio",
-          "body": "For a small store or content shop with a steady stream of images. Everything in Pro, 700 cloud upscales a month, batch of 25, first in the priority queue, email support. $16 a month, or $160 a year — $13.33 a month, billed $160 yearly, 17% less than monthly."
+          "body": "For heavy, regular workloads. Everything in Pro with a bigger allowance: 700 cloud generations a month, batch runs of up to 25 images, priority in the queue and email support. $16 a month, or $160 billed yearly (about $13.33 a month) — cancel any time."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What the plans change",
-      "body": "Only the paid cloud processing differs. The free device tool is identical on every plan.",
+      "body": "The engine and the before-and-after view are the same on every plan. What changes is scale range, batch size and how much cloud-lane work a month covers.",
       "table": {
         "caption": "Plan limits side by side",
         "columns": [
@@ -52,20 +52,61 @@
         "rows": [
           {
             "cells": [
-              "Max cloud scale",
-              "—",
-              "8x"
+              "Enlarging scales",
+              "2x, 4x — in your browser",
+              "2x, 4x in browser · up to 8x on the cloud lane",
+              "Same scales as Pro"
             ]
           },
           {
             "cells": [
-              "Upload size for cloud jobs",
+              "Download the enlarged file",
+              "Yes — no watermark",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Batch upscaling",
+              "One image at a time",
+              "Up to 10 images, one ZIP",
+              "Up to 25 images, one ZIP"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud generations a month",
               "—",
-              "30 MB"
+              "200",
+              "700"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud-lane queue",
+              "—",
+              "No queue",
+              "Priority"
+            ]
+          },
+          {
+            "cells": [
+              "Support",
+              "Help pages",
+              "Help pages",
+              "Email support"
+            ]
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$6 a month · $60 billed yearly",
+              "$16 a month · $160 billed yearly"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-01-14"
+        ]
       }
     },
     {
@@ -77,23 +118,23 @@
   "faq": [
     {
       "question": "Can I cancel?",
-      "answer": "Yes, any time, from your account. Cancelling stops the next charge; you keep your plan's cloud allowance until the end of the period you have paid for, then the tool returns to the unchanged free tier. Details are on the [refund and cancellation policy](/refund-policy/)."
+      "answer": "Yes, any time, from your account. Cancelling stops the next charge; you keep your plan's cloud allowance until the end of the period you have paid for, then the tool returns to the free tier — 2x and 4x on your device, free downloads, for as long as you like. Details are on the [refund and cancellation policy](/refund-policy/)."
     },
     {
       "question": "Do you give refunds?",
       "answer": "Refunds are handled case by case within the first billing period — read [the refund policy](/refund-policy/) for what qualifies, or write to us through the form on the contact page with the email you paid from."
     },
     {
-      "question": "What counts as one cloud upscale?",
-      "answer": "One image processed by the paid cloud service at any scale up to 8x. Free 2x–4x enlargements on your device never touch the allowance. Unused cloud upscales expire at the end of each billing month."
+      "question": "What counts as one cloud generation?",
+      "answer": "One image the cloud lane processes, at up to 8x. The 2x and 4x enlargements you run in your own browser never touch the allowance — free or paid — and unused generations expire at the end of each billing month."
     },
     {
       "question": "Why pay when Bigjpg Premium is $22 a year?",
-      "answer": "Bigjpg's Premium ([bigjpg.com](https://bigjpg.com/), read 14 Jan 2026) charges $22 for 12 months and processes uploads on its servers. Pro costs $60 a year but your free everyday upscaling stays on your own device, and the paid cloud service is billed monthly at $6 with no long commitment."
+      "answer": "Bigjpg's Premium ([bigjpg.com](https://bigjpg.com/), read 14 Jan 2026) charges $22 for 12 months and processes uploads on its servers. Pro costs $60 a year, or $6 billed monthly with no commitment, and covers up to 8x with batch runs of 10 — and your everyday 2x and 4x enlarging stays on your own device on every plan."
     },
     {
-      "question": "Is there a free trial of the cloud processing?",
-      "answer": "No. The free tier is the device tool, and it runs without a quota — cloud jobs are sold, not sampled. If 8x or batch turns out to be what you need, Pro is $6 a month and you can cancel any time."
+      "question": "Is there a free trial or a first-month discount?",
+      "answer": "No — and no first-month discount either: the price you see is the price, on both plans. The free tier itself has no quota: enlarge 2x or 4x on your device as often as you like, watermark-free downloads included, and upgrade when you need 8x, batch runs or the bigger monthly allowances."
     }
   ],
   "schema": {
@@ -106,6 +147,13 @@
         "operatingSystem": "Any (browser)",
         "url": "https://imageupscaler.dev/",
         "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "category": "monthly"
+          },
           {
             "@type": "Offer",
             "name": "Pro",
@@ -145,6 +193,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, any time. Cancelling stops the next charge; you keep the allowance until the end of the paid period, then return to the free tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial or a first-month discount?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — and no first-month discount either: the price you see is the price. The free tier has no quota, with 2x and 4x enlarging and watermark-free downloads on your own device."
             }
           }
         ]
