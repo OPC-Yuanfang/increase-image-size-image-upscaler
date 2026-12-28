@@ -1,12 +1,12 @@
 "use client";
 
 // The site's shared chrome: the header and the footer every page renders.
-// Design (owner brief): a sticky h-16 glass bar — cobalt gradient square logo
-// left, four text anchors centre, theme toggle and the cobalt "Start Upscaling"
-// button right. Footer: deep charcoal (bg-neutral-950), white text, a bold
-// two-line brand statement and three link columns (tool anchors / Free & Open
-// Access / legal pages). No social links, no template credit. Sign-in: the
-// AccountArea on the right carries the Sign in with Google control.
+// Design (approved direction, light-table studio): a sticky glass bar on the
+// daylight ground — print-red loupe mark and bold wordmark left, grouped nav
+// links centre, theme toggle and the print-red "Start Upscaling" button right;
+// no promotional banner. Footer: deep charcoal, white text, a bold two-line
+// brand statement and three link columns from config.footerGroups. No social
+// links, no template credit. Sign-in: the AccountArea on the right.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,14 +17,12 @@ import { AccountArea } from "@/components/AccountArea";
 export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
 
-// Four text anchors, the owner's count: three home-section anchors plus the
-// pricing page. Set here rather than read from config so the bar keeps the
-// brief's four items on every page.
+// Fallback nav (config.nav wins when it is set): the top pages a visitor needs.
 const NAV_ANCHORS: NavLink[] = [
-  { label: "How It Works", href: "/#how-to-use" },
-  { label: "Use Cases", href: "/#workbench" },
-  { label: "Why Choose", href: "/#why-here" },
+  { label: "Free Upscaler", href: "/free-image-upscaler/" },
+  { label: "How It Works", href: "/how-it-works/" },
   { label: "Pricing", href: "/pricing/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const FOOTER_COLUMNS: FooterGroup[] = [
@@ -136,9 +134,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <AccountArea />
           <ThemeToggle />
           {onHome ? (
-            <a className="run-link header-cta" href="#workbench">Start Upscaling <span aria-hidden="true">→</span></a>
+            <a className="run-link header-cta" href="#workbench">Start Upscaling</a>
           ) : (
-            <Link className="run-link header-cta" href="/#workbench">Start Upscaling <span aria-hidden="true">→</span></Link>
+            <Link className="run-link header-cta" href="/#workbench">Start Upscaling</Link>
           )}
         </div>
       </div>
@@ -184,21 +182,14 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   );
 }
 
-// The brand mark (owner brief): an optical viewfinder square with a cobalt
-// gradient fill and a pixel arrow enlarging toward the top-right corner.
+// The brand mark: the loupe — a print-red rounded square with a white lens
+// and handle, the design's one accent colour on the mark. Flat fills only.
 export function BrandMark() {
   return (
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false" className="brand-mark">
-      <defs>
-        <linearGradient id="brand-cobalt" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#2b6bf3" />
-          <stop offset="100%" stopColor="#1230b8" />
-        </linearGradient>
-      </defs>
-      <rect x="1" y="1" width="24" height="24" rx="6" fill="url(#brand-cobalt)" />
-      <rect x="6" y="6" width="9" height="9" rx="1.5" fill="none" stroke="#fff" strokeWidth="1.6" />
-      <path d="M14 12h6v6h-3v-3h-3Z" fill="#fff" />
-      <path d="M12 14l6-6m0 0h-4.2M18 8v4.2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <rect x="1" y="1" width="24" height="24" rx="6" fill="#d0342c" />
+      <circle cx="12" cy="11" r="5" fill="none" stroke="#fff" strokeWidth="1.8" />
+      <path d="M15.6 14.6 19 18" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }

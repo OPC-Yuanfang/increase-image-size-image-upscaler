@@ -8,7 +8,7 @@ import {
 } from "../capability-runtime";
 
 // The browser-upscale operation: decode the visitor's JPG/PNG/WebP and enlarge
-// it 2x / 4x / 8x / 16x with a real neural super-resolution model — an
+// it 2x / 4x / 8x with a real neural super-resolution model — an
 // open-source Real-ESRGAN v3 (WDN) x4 build in ONNX form, run in this tab by
 // onnxruntime-web. The runtime and the ~5 MB model are fetched from public
 // CDNs the first time a job runs (the browser caches both afterwards).
@@ -17,7 +17,7 @@ import {
 // model runs in overlapping tiles so its memory stays bounded however large
 // the image is. The multipliers map to model passes plus resampling: 2x = one
 // pass written back at 2x, 4x = one pass, 8x = one pass then a 2x resample of
-// the model's 4x output, 16x = two chained tiled passes. The result is
+// the model's 4x output, 8x = two chained passes. The result is
 // encoded as a lossless PNG. Everything runs in this tab: nothing is
 // uploaded. A job that would outgrow the device's memory is refused honestly
 // at the size check, never downscaled silently.
@@ -28,6 +28,47 @@ const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 /** Free input limit; UpscaleTool.tsx passes the same number as maxInputBytes. */
 const MAX_INPUT_BYTES = 20 * 1024 * 1024;
+
+/** A free visitor's pick over the tier's file limit still completes (pricing
+ * contract 1.3, mon-accept-3): this makes a compressed working copy of the
+ * same picture — same pixels first, fewer pixels only as the honest last
+ * resort — for the free lane to enlarge. The tool states the substitution
+ * beside the preview, so nothing is downscaled silently. Returns null when
+ * no honest copy under maxBytes could be made, and the caller refuses then. */
+export async function compressedWorkingCopy(file: File, maxBytes: number): Promise<Blob | null> {
+  if (typeof document === "undefined") return null;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const width = bitmap.width;
+    const height = bitmap.height;
+    const draw = (w: number, h: number, quality: number): Promise<Blob | null> => {
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return Promise.resolve(null);
+      // JPEG has no alpha; anything else flattens onto white so the copy
+      // never turns a transparent area black.
+      if (!/jpe?g/i.test(file.type)) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    };
+    for (const quality of [0.9, 0.8, 0.7]) {
+      const blob = await draw(width, height, quality);
+      if (blob && blob.size <= maxBytes) return blob;
+    }
+    for (const factor of [0.8, 0.6, 0.5]) {
+      const blob = await draw(Math.max(1, Math.round(width * factor)), Math.max(1, Math.round(height * factor)), 0.85);
+      if (blob && blob.size <= maxBytes) return blob;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 /** The canvas ceiling is measured, not assumed: some engines "allocate" a huge
  * canvas that cannot actually hold pixels (WebKit clamps it silently instead

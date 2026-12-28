@@ -1,8 +1,8 @@
 {
   "title": "Increase Image Size Image Upscaler — Free, No Sign-Up",
   "description": "Free image upscaler that runs in your browser: increase image size 2x or 4x with no sign-up and no upload. Paid plans add batch runs, 8x and larger files.",
-  "h1": "Image Upscaler — Increase Image Size in Your Browser",
-  "heroText": "Drop in a photo and this image upscaler increases its size 2x or 4x right in your browser. Nothing is uploaded, there is no sign-up and no limit on how many images you enlarge, and the result downloads watermark-free as PNG or JPG. Paid plans add batch runs, 8x and larger files — [see the plans](/pricing/). For the method behind the result, start with [how it works](/how-it-works/).",
+  "h1": "Increase Image Size with Image Upscaler — Free, Right in Your Browser",
+  "heroText": "Drop in a photo and this image upscaler increases its size 2x or 4x right in your browser. Nothing is uploaded, there is no sign-up and no monthly count, and the result downloads watermark-free as PNG or JPG. Paid plans add batch runs, 8x and larger files — [see the plans](/pricing/). For the method behind the result, start with [how it works](/how-it-works/).",
   "ctas": [
     {
       "label": "Enlarge an image free",
@@ -57,15 +57,15 @@
     {
       "id": "limits",
       "title": "Where the free tier ends",
-      "body": "Free stays single-image, 4x and 5 MB — already wider than most: [Bigjpg](https://bigjpg.com/) caps its free plan at 20 images a month (read 2026-12-28), and [ImgUpscaler](https://www.imgupscaler.com/pricing/) runs ads on its free tier (read 2026-12-28). Paid plans here remove those ceilings.",
+      "body": "Free stays single-image and 4x — already wider than most: [Bigjpg](https://bigjpg.com/) caps its free plan at 20 images a month (read 2026-12-28), and [ImgUpscaler](https://www.imgupscaler.com/pricing/) runs ads on its free tier (read 2026-12-28). Paid plans here remove those ceilings.",
       "items": [
         {
           "title": "Pro, $9 a month",
-          "body": "Batch up to 10 images per run, upscale to 8x, files to 25 MB, one ZIP download, priority spot in your device's processing queue."
+          "body": "Batches of up to 10 images per run, upscale to 8x, files up to 25 MB, priority in the processing queue, and one ZIP download."
         },
         {
           "title": "Studio, $19.90 a month",
-          "body": "Batch up to 40 images per run, files to 100 MB — scans and camera originals — top of the queue, and email support."
+          "body": "Batches of up to 40 images per run, files to 100 MB — scans and camera originals — the highest processing priority, and email support."
         }
       ]
     }
@@ -73,7 +73,7 @@
   "faq": [
     {
       "question": "Is it really free, with no account?",
-      "answer": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the model runs in your browser. Paid plans exist for batch work, 8x and files above 5 MB, not for the basics. The [free upscaler page](/free-image-upscaler/) lists exactly what that includes."
+      "answer": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the enlargement runs in your browser. Paid plans exist for batch work, 8x and bigger files, not for the basics. The [free upscaler page](/free-image-upscaler/) lists exactly what that includes."
     },
     {
       "question": "Does quality actually improve, or is it just stretched?",
@@ -143,7 +143,7 @@
             "name": "Is it really free, with no account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the model runs in your browser. Paid plans exist for batch work, 8x and files above 5 MB, not for the basics."
+              "text": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the enlargement runs in your browser. Paid plans exist for batch work, 8x and bigger files, not for the basics."
             }
           },
           {

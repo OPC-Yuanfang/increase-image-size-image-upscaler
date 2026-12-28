@@ -4,17 +4,18 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import FreeImageUpscalerPage from "./FreeImageUpscalerPage";
-import IncreaseImageResolutionPage from "./IncreaseImageResolutionPage";
+import HomePage from "./HomePage";
 import BabyGodImagePage from "./BabyGodImagePage";
 import AiBlogPostImagePage from "./AiBlogPostImagePage";
-import HowItWorksPage from "./HowItWorksPage";
-import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import FreeImageUpscalerPage from "./FreeImageUpscalerPage";
+import HowItWorksPage from "./HowItWorksPage";
+import IncreaseImageResolutionPage from "./IncreaseImageResolutionPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPolicyPage from "./RefundPolicyPage";
+import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -29,16 +30,17 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/free-image-upscaler/": FreeImageUpscalerPage,
-  "/increase-image-resolution/": IncreaseImageResolutionPage,
   "/ai-baby-god-image-generator/": BabyGodImagePage,
   "/ai-blog-post-image-generator/": AiBlogPostImagePage,
-  "/how-it-works/": HowItWorksPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/free-image-upscaler/": FreeImageUpscalerPage,
+  "/how-it-works/": HowItWorksPage,
+  "/increase-image-resolution/": IncreaseImageResolutionPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  "/refund/": RefundPage,
   "/terms/": TermsPage,
 };
 

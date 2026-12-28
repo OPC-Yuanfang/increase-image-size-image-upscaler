@@ -21,7 +21,7 @@ const primary = {
   // Tool: drop zone and file choice
   dropZoneLabel: "Drop an image here or choose a file",
   dropTitle: "Drop an image here",
-  dropHint: "JPG, PNG or WebP · up to 20MB",
+  dropHint: "JPG, PNG or WebP · up to 5 MB",
   chooseImage: "Choose image",
   changeImage: "Choose another image",
   selectedFile: "Selected: {name}",
@@ -32,7 +32,6 @@ const primary = {
   scale2x: "2x",
   scale4x: "4x",
   scale8x: "8x",
-  scale16x: "16x",
   chipLimit: "{scale} would give {w} × {h} px — more than this device holds. Using {max}, the largest that fits.",
   chipNoFit: "{scale} would give {w} × {h} px — more than this device holds. This image is too large to enlarge on this device.",
   readback: "{inW} × {inH} → {outW} × {outH} px",
@@ -57,41 +56,44 @@ const primary = {
   labOriginal: "Original · {w} × {h}",
   labEnlarged: "Enlarged · {w} × {h}",
   compareHandle: "Compare",
-  resultMeta: "Output {w} × {h} px · {size} PNG · no watermark",
-  downloadFree: "Download free",
-  // Download and batch are Pro benefits (owner request orq_r1n47kczk7): the
-  // free tool shows the result; the download control leads with the entry
-  // price the pricing page sells, never a bare price.
-  downloadPro: "Download result",
-  downloadProCta: "Get Pro to download — $7 first month, then $15/month",
+  resultMeta: "Output {w} × {h} px · {size} · no watermark",
+  // Both download formats are free on every tier (pricing contract 1.3:
+  // watermark-free PNG and JPG download included in Free $0). Batch
+  // upscaling and 8x stay paid.
+  downloadFree: "Download PNG",
+  downloadPng: "Download PNG",
+  downloadJpg: "Download JPG",
+  downloadPro: "Download",
+  downloadProCta: "Download",
   batchProNote: "Batch upscaling is a Pro benefit — the free tool enlarges one image at a time.",
-  seePro: "Need 100MB uploads and face enhancement? See Pro",
+  seePro: "Need 8x, batch and ZIP? Go Pro",
 
-  // Tool: result-moment Pro card (free-first launch: it links to /pricing/,
-  // never to checkout — checkout marks come back when payments connect)
+  // Tool: result-moment offer (pricing contract 1.3: Pro is the entry offer,
+  // no intro price — the free tier is the trial; Studio is the comparison)
   proCardKicker: "Pro",
-  proCardLine: "Bigger uploads, face enhancement, a faster queue.",
-  proCardCta: "Try Pro — first month $7",
-  proCardTerms: "Then $15 a month.",
+  proCardLine: "Batch 10 images with one ZIP download, files to 25 MB, 8x.",
+  proCardCta: "Go Pro — batch, ZIP & 8x",
+  proCardTerms: "$9 a month · $90 a year ($7.50 a month, save 17%) · cancel anytime",
   proCardAria: "About Pro",
   startOver: "Enlarge another image",
 
   // Tool: errors (honest states, each beside the control that caused it)
-  errTooLarge: "This file is over 20MB. Pro accepts uploads up to 100MB.",
+  errTooLarge: "This file is over {limit} MB. Make it smaller and try again.",
   errFormat: "That format is not supported. Use JPG, PNG or WebP.",
   errEmpty: "That file could not be read as an image. Try another file.",
-  errMemory: "This enlargement outgrew your device's memory at {scale}. Try a lower multiplier, or take this job to Pro's cloud, which handles big originals up to 4000×4000 px.",
+  errMemory: "This enlargement outgrew your device's memory at {scale}. Try a lower multiplier, or a smaller original.",
   errModel: "The Real-ESRGAN model could not be loaded right now. Nothing was changed — check your connection and try again.",
   errGeneric: "The enlargement failed before a result existed. Nothing was changed — try again.",
   errSampleFetch: "The sample photo could not be loaded right now. Check your connection and try again.",
   errRetry: "Try again",
 
-  // Paywall offers (offer copy comes from the pricing contract; these are the frames)
-  offerResultTitle: "Your result is ready — compare it here, or let Pro save it",
-  offerWaitTitle: "Big enlargement? Pro's cloud finishes this in about a minute",
-  offerLimitTitle: "This file is past the free upload limit",
-  freeSecondsLabel: "On your device",
-  paidSecondsLabel: "On Pro's cloud",
+  // Paywall offers (offer copy comes from the pricing contract 1.3; these
+  // are the frames: one card per moment, Pro as the entry offer, Studio as
+  // the comparison beside it)
+  offerResultTitle: "One image at a time on the free plan — Pro batches 10 and enlarges to 8x",
+  offerLimitTitle: "This file is past the free plan's 5 MB limit",
+  scaleLimitTitle: "8x enlargement is part of Pro",
+  batchLimitTitle: "Batch upscaling starts at Pro",
   // Contact form
   contactEmail: "Your email (for the reply)",
   contactMessage: "Your message",
@@ -107,25 +109,24 @@ const primary = {
   planFreeName: "Free",
   planFreeNote: "forever",
   freeCta: "Open the upscaler",
-  freeList1: "2x, 4x and 8x enlargement in your browser",
+  freeList1: "2x and 4x enlargement in your browser",
   freeList2: "No watermark",
-  freeList3: "Before-and-after comparison on the page",
-  freeList4: "No sign-up, no monthly count",
+  freeList3: "Download PNG or JPG, no sign-up",
+  freeList4: "As many single images as you need — files up to 5 MB",
   planProName: "Pro",
-  proPriceMonthly: "$7",
-  proPriceAnnual: "$13.25",
-  planPriceNoteMonthly: "first month",
-  planPriceNoteAnnual: "a month",
-  planProTermsMonthly: "Then $15 a month.",
-  planProTermsAnnual: "Save 12% — billed $159 yearly.",
-  proList1: "Cloud lane for big files and better faces",
-  proList2: "Face enhancement included",
-  proList3: "Priority queue",
-  // Downloads and batch are Pro benefits (owner request orq_r1n47kczk7).
-  proList4: "Download your results",
-  proList5: "Batch upscaling included",
-  proCta: "Get Pro — $7 first month, then $15/month",
-  proCtaAnnual: "Get Pro annual — $13.25/month, billed $159 yearly",
+  proPriceMonthly: "$9",
+  proPriceAnnual: "$7.50",
+  planPriceNoteMonthly: "a month",
+  planPriceNoteAnnual: "a month, billed $90 a year",
+  planProTermsMonthly: "Billed $9 a month · cancel anytime.",
+  planProTermsAnnual: "Save 17% — billed $90 yearly.",
+  proList1: "Upscale up to 8x",
+  proList2: "Batch up to 10 images, download one ZIP",
+  proList3: "Priority in your device's processing queue",
+  proList4: "Files up to 25 MB",
+  proList5: "Everything in the free tier — 2x/4x and free downloads",
+  proCta: "Get Pro — $9/month",
+  proCtaAnnual: "Get Pro yearly — $7.50/month, billed $90",
   // The refund/cancel line sits beside the offer itself (owner request
   // orq_r10fsph05y), with the same terms the refund policy page states.
   planProGuarantee: "Cancel anytime. Refund within 14 days if the allowance is unused.",
@@ -135,8 +136,35 @@ const primary = {
   // and the refund/question line the refund policy states. No counts, no
   // reviews, no timers.
   payMarks: "Card · Apple Pay · Google Pay · Link",
-  payTerms: "Then $15 a month · cancel anytime",
+  payTerms: "Cancel anytime",
   payRefund: "Refund within 14 days if the allowance is unused — questions through the contact form",
+
+  // 8x is the paid gate (pricing contract 1.3): the free tier enlarges 2x/4x
+  // without a monthly count; picking 8x without a plan offers Pro there.
+  scale8ProTag: "Pro",
+  scale8ProNote: "8x is part of Pro — the free tier enlarges to 4x, as many images as you need.",
+  sizeWorkaround: "Still free: make a copy under 5 MB and enlarge it at 2x or 4x, no account needed.",
+  sizeCopyNote: "Your original is {orig} MB — over the free tier's {limit} MB — so this free run enlarges a browser-compressed copy of it ({copy} MB). Pro takes originals up to 25 MB.",
+  batchWorkaround: "Keep it free: enlarge one image at a time — the free tier has no daily cap.",
+  planBadge: "{plan} · batch {n} images per run",
+
+  // Studio (the second paid tier in the pricing contract): its own price,
+  // terms and list, shown on the pricing page beside Pro.
+  planStudioName: "Studio",
+  studioPriceMonthly: "$19.90",
+  studioPriceAnnual: "$16.58",
+  planStudioTermsMonthly: "Billed $19.90 a month · cancel anytime.",
+  planStudioTermsAnnual: "Save 17% — billed $199 yearly.",
+  studioList1: "Batch up to 40 images per run",
+  studioList2: "Top priority in the processing queue",
+  studioList3: "Files up to 100 MB",
+  studioList4: "Email support",
+  studioList5: "Everything in Pro — 8x, ZIP and free downloads",
+  studioCta: "Get Studio — $19.90/month",
+  studioCtaAnnual: "Get Studio yearly — $16.58/month, billed $199",
+  studioCompare: "Studio $19.90/mo — 40 per batch, files to 100 MB, email support",
+  planNameFree: "Free",
+  planNamePro: "Pro",
 
   // Pricing page: guest-purchase recovery. A guest checkout grants the plan
   // to the checkout's customer email; signing in with that email claims it.
