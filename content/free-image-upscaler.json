@@ -1,232 +1,98 @@
 {
-  "title": "Free Image Upscaler — No Sign-Up, No Queue, In Your Browser",
-  "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
-  "dateModified": "2026-12-14",
-  "h1": "Free Image Upscaler: Enlarge Your Image Right Now, In Your Browser",
-  "heroText": "Yes — this upscaler is genuinely free, and it runs entirely in your browser. There is no sign-up and no queue: upload your image, pick a scale and compare the result, starting this second. Nothing you upload leaves your device, and saving the enlarged file is one Pro step away.",
+  "title": "Free Image Upscaler — Enlarge Photos Online, No Sign-Up",
+  "description": "Enlarge photos online without sign-up: 2x or 4x in your browser, nothing uploaded, no watermark, PNG or JPG download. The paid plan only adds batch, 8x and big files.",
+  "h1": "Free Image Upscaler — Enlarge Photos Without Sign-Up",
+  "heroText": "This page is the free preset of the image upscaler: one photo at a time, enlarged 2x or 4x in your browser, no account, no watermark, and the result downloads as PNG or JPG. The tool is above — drop a photo in and watch the before/after view.",
   "ctas": [
     {
-      "label": "Open the free upscaler",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "See Pro pricing",
-      "href": "/pricing/"
+      "label": "Compare the paid plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "anime-upscaler-tool",
-      "title": "Anime image upscaler: the tool, first",
-      "body": "Everything this page promises you can test right now, in the browser tool on the [home page](/). It runs an open-source upscaling model built for exactly the material anime is made of: pick 2x, 4x or 8x, and the enlargement happens on your own device — your file never leaves it, and there is no upload, no account and no watermark on the result. The before-and-after renders in the same view, so you judge an anime frame while the original sits beside it. Drop a frame in and read the rest of this page while it works: each section below says what to expect from one kind of anime image."
-    },
-    {
-      "id": "anime-best-images",
-      "title": "Which anime images suit this upscaler best",
-      "body": "The upscaler was built around crisp ink lines, flat colour fields and simple gradients — the properties most anime images are made of — so those are the images that come back sharpest. The harder half is photograph-like material: detailed scenery, textures and film grain enlarge smoothly but without the crisp-line effect, which is exactly why the comparison view exists — it shows you, on your own file, where the result holds and where it merely gets bigger.",
+      "id": "included",
+      "title": "What free includes",
+      "body": "The whole single-image job, at no cost and with no ceiling on how often you use it.",
       "items": [
         {
-          "title": "Cel-style frames and clean line art",
-          "body": "The strongest case. The model rebuilds the ink stroke and the flat fill beside it, so a soft screenshot can come back sharp at 2x or 4x. [Why anime frames soften, and what each style tolerates](/how-it-works/#anime-frames) is in the method guide."
+          "title": "2x and 4x enlargement",
+          "body": "2x for screens and store listings, 4x for printing or cropping, chosen per image."
         },
         {
-          "title": "Game art and character art",
-          "body": "Illustrations and character sheets enlarge cleanly; the places to check are small faces and dense detail, which the comparison slider puts one handle-move away."
+          "title": "Before/after comparison",
+          "body": "Check edges, text and faces against the original before you download anything."
         },
         {
-          "title": "Detailed scenery and photo backgrounds",
-          "body": "They gain size without falling apart, but do not expect the crisp-line effect there — judge them at the slider before you keep a result."
-        }
-      ],
-      "aside": {
-        "heading": "Quick picks",
-        "points": [
-          "Crisp ink lines and flat colour: the sharpest results — start at 2x or 4x.",
-          "Game and character art: enlarge cleanly; check small faces at the slider.",
-          "Scenery, texture and film grain: bigger, not the crisp-line effect.",
-          "Judge every result at the before-and-after slider before keeping it."
-        ]
-      }
-    },
-    {
-      "id": "how-to-upscale",
-      "title": "Enlarge an anime image in three steps",
-      "body": "The same flow as any image, with the choices that matter for anime frames called out. Every control below is one you will see in the live tool.",
-      "steps": [
-        {
-          "title": "Drop the frame in",
-          "body": "Drag the image onto the upload area or pick it from your device. The preview shows at once with its dimensions, and the file never leaves your device."
-        },
-        {
-          "title": "Pick 2x, 4x or 8x",
-          "body": "2x for a frame that is only slightly soft, 4x where most screenshots land, 8x for small sprites you want at poster size. The estimated output size shows beside the choice, so you can weigh the jump before you commit."
-        },
-        {
-          "title": "Compare before you keep it",
-          "body": "The before-and-after slider renders in place from your own file — nothing is watermarked and nothing saves until you decide. The checkpoints to slide across are the next section down."
+          "title": "Watermark-free download",
+          "body": "Save the result as PNG or JPG and use it however you like, commercial work included."
         }
       ]
     },
     {
-      "id": "anime-before-after",
-      "title": "Before and after, compared in place",
-      "body": "The comparison is not a posed stock pair — the tool renders it from your file, original and enlargement shown at the same on-screen size. That part matters more for anime than for photos: at the same size you are judging line crispness rather than dimensions, and a softened lash line or a doubled outline is visible the instant the handle crosses it. Three spots carry the verdict on anime art: the iris highlight and lash line, where hair strands cross, and the even weight of the dark outline. The [full comparison checklist](#compare-checks) — faces, text and edges — is one section down."
+      "id": "honest-limits",
+      "title": "Where free honestly stops",
+      "body": "Free takes files up to 5 MB, one image at a time, up to 4x. Past that — a batch of product shots, an 8x enlargement, a 100 MB scan — a paid plan is what removes the ceiling, and [the plans page](/pricing/) shows the two tiers. The enlargement itself runs in your browser on every tier, so nothing about your photo is uploaded either way."
     },
     {
-      "id": "anime-by-type",
-      "title": "What line art, screenshots and low-res character art each do",
-      "body": "One row per kind of anime image, so you can pick a scale with the right expectation before you start.",
-      "table": {
-        "caption": "How each anime image type enlarges",
-        "columns": ["Image type", "What the enlargement does", "Scale that suits it"],
-        "rows": [
-          { "cells": ["Clean line art", "The strongest case: edges rebuild as lines and flat fills stay flat, so 4x usually still reads hand-drawn", "2x–4x; 8x for poster size"] },
-          { "cells": ["Anime screenshots", "Compression mush around the lines is rebuilt; subtitles and small logos sharpen most at the lower scales", "2x–4x"] },
-          { "cells": ["Low-res character art and sprites", "Small sources take the largest jumps cleanly; detail the pixels never recorded cannot be recovered, so judge it at the slider", "4x–8x"] },
-          { "cells": ["Scenery and photo backgrounds", "Enlarges smoothly but without the crisp-line effect — compare before committing", "2x"] }
-        ]
-      }
-    },
-    {
-      "id": "anime-free-pro",
-      "title": "What free does — and what Pro adds",
-      "body": "The browser lane this page uses finishes a single anime image free: no account, no watermark, no monthly count, and enlarging a set just means repeating the three steps, one finished file at a time. Pro is the same site's cloud lane, built for what the browser cannot do — saving the enlarged file to your device, batching a whole set, larger inputs and a stronger model with face enhancement. The prices below are the plans as sold; the full terms are on the [pricing page](/pricing/).",
-      "table": {
-        "caption": "Free and Pro for anime work",
-        "columns": ["What changes", "Free (browser)", "Pro (cloud)"],
-        "rows": [
-          { "cells": ["Enlarging one image", "Yes — 2x to 8x, in your browser", "Yes — stronger model, face enhancement, priority queue"] },
-          { "cells": ["Saving the result to your device", "No — that is a Pro benefit", "Yes"] },
-          { "cells": ["Batch upscaling a set", "One at a time, no batch queue", "Yes"] },
-          { "cells": ["Input size", "Up to 20MB, limited by your device's memory", "Up to 100MB, up to 4000 × 4000"] },
-          { "cells": ["Monthly count", "None on your device", "120 cloud generations a month"] },
-          { "cells": ["Price", "Nothing", "$15 a month, or $159 a year (about $13.25 a month); the first month is $7 for new customers"] }
-        ]
-      }
-    },
-    {
-      "id": "anime-faq",
-      "title": "Anime upscaler questions",
-      "items": [
-        {
-          "title": "Which scale suits a 720p screenshot?",
-          "body": "2x if the frame is only slightly soft; 4x is where most screenshots land. The estimate beside the scale shows the output size before you commit, and the slider then shows whether the lines held."
-        },
-        {
-          "title": "Do the lines stay clean at 8x?",
-          "body": "8x suits small sprites and icons you want at poster size, but it cannot recover detail the pixels never recorded. For a soft frame, 2x to 4x usually reads sharper — comparing both at the slider takes seconds."
-        },
-        {
-          "title": "Is there a watermark on the result?",
-          "body": "No — nothing it shows carries a watermark."
-        },
-        {
-          "title": "Can I enlarge a whole set of art at once?",
-          "body": "The free tool processes one image at a time — there is no batch queue — so a set means repeating the three steps per image. Batch upscaling is one of the Pro cloud benefits."
-        },
-        {
-          "title": "Does it work on manga panels?",
-          "body": "Yes — black-and-white line art is the material the upscaler rebuilds best. With heavy screentone at very small sizes, check the slider before you settle on a scale."
-        }
-      ],
-      "aside": {
-        "heading": "The short answers",
-        "points": [
-          "720p screenshot: 4x is where most land.",
-          "8x: small sprites at poster size only.",
-          "Watermarks: none on any result.",
-          "A whole set at once: the Pro cloud lane."
-        ]
-      }
-    },
-    {
-      "id": "anime-try-now",
-      "title": "Try it now",
-      "body": "Nothing is needed but the image itself: [open the free upscaler](/), drop an anime frame in, pick a scale and slide the comparison. If the result convinces you, this page has done its job — and if a frame comes out softer than you hoped, [what to do when a result comes out blurry](/how-it-works/#common-problems) is in the method guide."
-    },
-    {
-      "id": "what-free-means",
-      "title": "What \"free\" actually means here",
-      "body": "Free tools usually hide a catch — a watermark, a daily limit, an account wall. This one has none of those. Use it as many times as you like: there is no monthly count and no account to create. Because the work happens on your own device, your image never travels to a server — the free tier sends nothing anywhere. The practical limit is your device's memory, which sets how large a file it can process. And one honest note: we don't promise a speed. Larger images take a friendly wait with visible progress, and you can keep the page open while it works."
-    },
-    {
-      "id": "before-and-after",
-      "title": "Before and after, on your own image",
-      "body": "Most pages that rank for this search show stock screenshots or paraphrase each other. This page does the opposite: instead of posing example pairs, it sends you to the tool itself, which renders the before-and-after from your own file — original and enlargement shown at the same on-screen size, so you judge sharpness at the edges, text and faces on an image you chose. [How to read that comparison](#compare-checks) is the section just below; [the tool itself](/) waits on the home page.",
-      "items": [
-        {
-          "title": "Compare the detail, not the size",
-          "body": "A comparison only means something at the same on-screen size — then you compare sharpness rather than dimensions, and a soft result is visible the moment the slider moves."
-        }
-      ],
-      "aside": {
-        "heading": "Same size, honest verdict",
-        "points": [
-          "Rendered from your own file, not a posed stock pair.",
-          "Original and enlargement shown at the same on-screen size.",
-          "A softened lash line or doubled outline shows the instant the handle crosses it."
-        ]
-      }
-    },
-    {
-      "id": "compare-checks",
-      "title": "How to compare before and after: faces, text and edges",
-      "body": "Once the before-and-after slider is open, three places tell you whether the enlargement holds. Run the handle across those spots — checking them is how to enlarge image without losing quality in the places people actually look.",
-      "items": [
-        {
-          "title": "Faces",
-          "body": "Eyes and teeth stay defined, with at most a little smoothing in the skin."
-        },
-        {
-          "title": "Text",
-          "body": "Small letters keep straight stems and closed counters instead of melting together."
-        },
-        {
-          "title": "Edges",
-          "body": "A clean diagonal or a product's outline stays a line, not a stair-step with a halo."
-        }
-      ],
-      "aside": {
-        "heading": "The three checkpoints",
-        "points": [
-          "Faces — eyes and teeth stay defined.",
-          "Text — straight stems and closed counters hold.",
-          "Edges — a clean line, not a stair-step with a halo."
-        ]
-      }
-    },
-    {
-      "id": "free-or-cloud",
-      "title": "When free is enough — and when the cloud lane helps",
-      "body": "The browser path handles most single photos well, and it is the right place to start. The moment to consider Pro comes right after a result: if the file you wanted to enlarge is too big for your device's memory, the enlargement came out softer than you hoped, or you would rather not wait, the cloud lane is built for exactly that. It takes larger files, runs stronger models (including face enhancement) and finishes faster through a priority queue. The plans and prices are laid out plainly on the pricing page."
-    },
-    {
-      "id": "keep-going",
-      "title": "Where to go next",
-      "body": "That is the whole free flow — a file, a scale, a comparison — and the tool waits at the top of this page. For the method behind the result rather than just the steps, [how image upscaling works](/how-it-works/) explains it one layer at a time: [the three routes to a larger image](/how-it-works/#three-routes), [why anime frames soften and what each style tolerates](/how-it-works/#anime-frames), [what to do when a result comes out blurry](/how-it-works/#common-problems), and [the real limits of upscaling](/how-it-works/#myths-and-limits). And if your question is the practical how-to — the steps that take an image from small to sharp — [how to increase image resolution](/increase-image-resolution/) walks through it right in your browser, with a real worked example. And when the image you want to enlarge is one you still have to create — a divine-style baby portrait made with an AI image tool — the [AI baby god image generator](/ai-baby-god-image-generator/) guide takes that picture from generation to a print-ready enlargement."
+      "id": "try-it",
+      "title": "Enlarge your first photo",
+      "body": "One line and one action: pick an image above and download the result."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free?",
-      "answer": "Yes. The browser upscaler costs nothing, and nothing it shows carries a watermark. The paid things on this site are the Pro benefits: saving results to your device, batch upscaling, and the optional cloud lane for larger files, stronger models and faster finishes."
+      "question": "Do I need to create an account for the free tier?",
+      "answer": "No. There is no sign-up anywhere in the free flow: open the page, drop in a photo, download the result. An account only exists for paid plans, where receipts and entitlements need one."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "Not for the free tool. You can upload, enlarge and compare without ever creating an account — sign-in only comes into play if you choose to buy Pro, and checkout handles it then."
+      "question": "Why is this upscaler free when others charge?",
+      "answer": "Because the enlargement runs on your device, an enlargement costs the site nothing per use — so single-image basics stay free. Competitors run their work on their servers and cap a free quota to cover that cost."
     },
     {
-      "question": "What file sizes and scales work?",
-      "answer": "You can enlarge from 2x to 8x. How large an image the free tool can process is set by your device's memory rather than by an artificial limit — a modern laptop or phone handles everyday photos without trouble. If a file is too big for your device, the cloud lane accepts larger inputs."
-    },
-    {
-      "question": "Is my image uploaded anywhere?",
-      "answer": "No — not on the free tier. The enlargement runs entirely in your browser, so the file never leaves your device at all. Only the paid cloud lane sends an image anywhere, and only when you choose it."
-    },
-    {
-      "question": "Does it work as an anime image upscaler?",
-      "answer": "Yes. Anime screenshots, game art and illustrations enlarge cleanly here, because Real-ESRGAN is especially good at the crisp edges and flat colour fields those images are made of. 2x or 4x suits a soft frame best, and the comparison view shows you the result before you commit — [the anime guide above](#anime-best-images) covers what each image type does."
+      "question": "Is the free result lower quality than the paid one?",
+      "answer": "No. A single 2x or 4x enlargement uses the same model on every tier. Paid plans add batch runs, 8x, larger files and ZIP download — not a better single image."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size Image Upscaler — Free",
+        "url": "https://imageupscaler.dev/free-image-upscaler/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free browser-based image enlarger: 2x or 4x, no sign-up, nothing uploaded, watermark-free download.",
+        "offers": {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to create an account for the free tier?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no sign-up anywhere in the free flow: open the page, drop in a photo, download the result. An account only exists for paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the free result lower quality than the paid one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A single 2x or 4x enlargement uses the same model on every tier. Paid plans add batch runs, 8x, larger files and ZIP download."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

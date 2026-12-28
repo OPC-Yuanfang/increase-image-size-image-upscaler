@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy — Increase Image Size Image Upscaler",
+  "description": "How imageupscaler.dev uses browser storage and cookies, what it does not track, and how to control cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "This policy explains what imageupscaler.dev stores in your browser and what it deliberately does not.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "The tool itself needs no cookies to work. Your picture is processed on your device and never sent to us, so there is no session to track and no account to remember. The site may use a small amount of local browser storage for practical purposes only: remembering that you have closed a notice, and keeping anonymous, aggregate counts of how many enlargements the site has run. This storage holds no personal information and no image data."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third-party cookies",
+      "body": "We run no advertising cookies and embed no third-party widgets that set them. If the payment provider is used when you buy a plan, its own cookie notice applies during checkout on its pages, governed by that provider's policy."
+    },
+    {
+      "id": "managing",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies and site data — look in your browser's privacy settings. Blocking storage will not stop the tool from working. Questions about this policy go through the form on our [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://imageupscaler.dev/cookies/"
+  }
+}

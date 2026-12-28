@@ -1,97 +1,234 @@
 {
-  "title": "How to Increase Image Resolution (No Uploads)",
-  "description": "Increase image resolution in your browser — no install, no upload. Pixels explained, three methods compared, and a real 2x example from our free tool.",
-  "h1": "How to Increase Image Resolution — Right in Your Browser",
-  "dateModified": "2026-12-15",
-  "heroText": "The fastest way to make an image higher resolution today is to run a browser-based upscaler on it — no software to install, no file sent to an unknown server. Our tool does exactly that: it runs on your own device, offers 2x, 4x and 8x, and shows you the before and after side by side before you keep anything. This page explains what resolution actually is, compares your three options, and walks through a real 2x enlargement made by the tool.",
+  "title": "How to Increase Image Resolution — Free Online Tool",
+  "description": "Learn how to increase image resolution step by step, then enlarge a photo 2x or 4x in your browser with a free image upscaler. No sign-up, no watermark, nothing uploaded.",
+  "h1": "How to Increase Image Resolution",
+  "heroText": "Image resolution is the count of pixels a picture is made of. Raising it means adding pixels, and this page shows the two honest ways to do it: start from a bigger original, or enlarge the file you already have with an upscaler that rebuilds detail instead of stretching it.",
   "ctas": [
     {
-      "label": "Increase the resolution now",
+      "label": "Enlarge an image now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See the free tier in detail",
-      "href": "/free-image-upscaler/"
+      "label": "See how it works",
+      "href": "/how-it-works/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "increase-resolution-now",
-      "title": "Increase the resolution right now",
-      "body": "Open the [upscaler on the home page](/), drop your image in, pick a scale and watch the enlargement happen — the whole thing runs on your device, so your file never leaves it and there is no account, no queue and no upload. If you want the short version of how the free tier works before you start, the [free upscaler page](/free-image-upscaler/) covers it. The rest of this page is for the reader who wants to understand what they are doing first: what resolution means, which of the three routes to a higher-resolution image suits your file, and an honest worked example."
+      "id": "answer",
+      "title": "The short answer",
+      "body": "You increase image resolution one of two ways: re-shoot or re-export the picture at a larger size, or run the file you already have through a super-resolution model that adds pixels while rebuilding edges and texture. For photos you already own, the second way is faster. The tool on our home page does it in your browser: pick 2x or 4x for free, no sign-up, and download a watermark-free result. Because the work happens on your device, the picture is never uploaded to a server. A 2x enlargement on a 1920×1080 frame produces 3840×2160 — true 4K dimensions — which is exactly what people mean by 4k image upscaling."
     },
     {
-      "id": "what-resolution-means",
-      "title": "What \"resolution\" actually means",
-      "body": "An image's resolution is its count of pixels — the width and height in picture elements, like 800 × 600. Inches and centimetres only appear when a pixel count meets a print size; on a screen, resolution is just how many pixels the file has to work with. Increasing resolution means adding pixels, and that raises the only question that matters: where do the new pixels come from? Simple stretching copies existing ones and produces blur. An upscaling model invents new pixels that fit the surrounding detail, which is why a 2x enlargement can look sharper than the same image stretched. Neither method recovers detail the original pixels never recorded — a 100-pixel-wide face cannot gain a new eyelash at any scale — so the honest goal is an enlargement that reads clean and sharp, not one that conjures information out of nothing. How our model differs from plain stretching is laid out in the [method guide](/how-it-works/)."
-    },
-    {
-      "id": "three-ways",
-      "title": "Three ways to increase a photo's resolution",
-      "body": "There are only three realistic routes from a low-resolution file to a higher-resolution one, and each has a plain trade-off.",
+      "id": "methods",
+      "title": "Three ways to raise resolution",
+      "body": "Each method fits a different situation. Pick by where the picture comes from and how sharp it needs to be.",
       "items": [
         {
-          "title": "Re-shoot or re-export the source",
-          "body": "The gold standard, when it exists. Going back to the original photo, screenshot or export and saving it at a higher setting produces real detail, not invented detail. The trade-off: it only works if the source still exists, and it does nothing for the compressed social image or the old scan you already have."
+          "title": "Use a browser upscaler",
+          "body": "The fastest route when you need to upscale image online with no software. Our tool runs an ESRGAN super-resolution model on your device, so a PNG screenshot, a JPG photo or an exported graphic is enlarged where it sits, in seconds, and the enlarged file downloads straight from the browser."
         },
         {
-          "title": "Install a desktop upscaler",
-          "body": "Desktop apps can be powerful, and they keep files local too. The trade-offs: you install software, learn an interface for a one-off job, and — as the section further down explains — large files can push an installed app past what your machine's GPU and memory can handle."
+          "title": "Start from the largest original you have",
+          "body": "No model can invent detail a source never contained. A photo re-exported from the camera's full-size file, or a scan made at 600 dpi instead of 150, gives the upscaler far more to work with than a thumbnail. Reach for the original first."
         },
         {
-          "title": "Use a browser tool",
-          "body": "Nothing to install and nothing to upload when the tool runs on-device. The trade-off: your device's memory sets the ceiling on file size, and the free browser lane finishes the job with a friendly wait rather than promising speed — that patience is exactly what the paid cloud lane sells when you need a larger or faster run."
+          "title": "Re-shoot or re-export at a higher size",
+          "body": "When you control the source — a product shot, a chart, a design export — raising the output size at the moment of creation beats any after-the-fact enlargement. Shoot in the highest quality setting your camera offers and export graphics at the largest size the layout needs."
+        }
+      ],
+      "table": {
+        "caption": "What other upscalers advertise, as read on their own pages on 28 Dec 2026",
+        "columns": [
+          "Tool",
+          "Max scale",
+          "Input and format limits",
+          "Runs where"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Bigjpg",
+              "Up to 16x",
+              "Quotas per account; sign-in required",
+              "Cloud server"
+            ],
+            "status": "working",
+            "recordKey": "bigjpg-limits",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://bigjpg.com/"
+          },
+          {
+            "cells": [
+              "Upscale.media",
+              "Up to 8x",
+              "At 4x, input capped at 2500×2500 px; png, jpeg, jpg, webp, heic",
+              "Cloud server"
+            ],
+            "status": "working",
+            "recordKey": "upscale-media-limits",
+            "evidenceRefs": [
+              "ev_010"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.upscale.media/"
+          },
+          {
+            "cells": [
+              "ImgUpscaler",
+              "2x or 4x",
+              "JPG, PNG, WebP and AVIF; batches of up to 8 images on paid plans",
+              "Cloud server"
+            ],
+            "status": "working",
+            "recordKey": "imgupscaler-limits",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://imgupscaler.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What enlargement cannot fix",
+      "body": "An upscaler adds pixels; it cannot undo every flaw. These are the real image upscaling limits to know before you spend time on a file.",
+      "items": [
+        {
+          "title": "Motion blur stays blurred",
+          "body": "A model rebuilds edges and texture from patterns it learned, but a shot that moved while it was taken has no sharp information to rebuild. Expect a cleaner version of a soft photo, not a sharp one."
+        },
+        {
+          "title": "Very small sources give soft edges",
+          "body": "A 100-pixel-wide thumbnail enlarged 4x fills 400 pixels, yet details that small are guesswork. Files under about 300 px wide improve least; anything from a camera or a phone screenshot enlarges far better."
+        },
+        {
+          "title": "Faces need care",
+          "body": "Enlarged portraits can smooth skin more than you want. Check faces at 100% zoom after enlarging, and keep the original if you need to re-run it differently."
         }
       ]
     },
     {
-      "id": "try-it-now",
-      "title": "Try it while you read",
-      "body": "The tool is on the [home page](/) and it works in three moves: drop the image in, pick a scale from 2x to 8x, and compare. It runs entirely in your browser, so nothing is uploaded — the enlargement happens on your own device, and the before-and-after slider renders right there from your file so you can judge the result before deciding to keep it. For larger files than your device's memory can comfortably handle, the site offers a cloud saving lane; that is what the tool itself offers, and its terms live on the [free upscaler page](/free-image-upscaler/) rather than here. Drop your image in now and keep reading — the rest of this page takes a few minutes, about the same as the run."
-    },
-    {
-      "id": "two-x-example",
-      "title": "A worked example: one small photo at 2x",
-      "body": "The before-and-after below is a real run produced by the live tool on the current build — not a posed or synthetic pair. The source is a small photo, enlarged at 2x, and the pair is shown at the same on-screen size so you are judging sharpness rather than dimensions.",
-      "items": [
+      "id": "tool-steps",
+      "title": "Enlarge a picture in four steps",
+      "body": "The whole job takes under a minute, and the file never leaves your device.",
+      "steps": [
         {
-          "title": "Before",
-          "body": "The original as it came: a soft small image where fine edges blur into their surroundings at viewing size."
+          "title": "Open the tool",
+          "body": "Go to the [free image upscaler](/) on the home page. There is no account to create and nothing to install."
         },
         {
-          "title": "After, at 2x",
-          "body": "The model's output at double the pixel count, compared at the same display size. Edges hold their shape, and the places to check are the ones worth checking on any enlargement: fine text, faces, and straight lines, where doubling artifacts would show first."
+          "title": "Choose your picture",
+          "body": "Pick the photo, PNG or graphic you want larger. The original stays where it is on your disk."
+        },
+        {
+          "title": "Pick 2x or 4x",
+          "body": "2x suits printing and screen backgrounds; 4x suits small crops and old scans. Paid plans raise the ceiling to 8x and add batches."
+        },
+        {
+          "title": "Download the result",
+          "body": "The enlarged picture appears beside the original and downloads watermark-free. Nothing was uploaded, so there is no copy on anyone's server to delete."
         }
       ]
     },
     {
-      "id": "desktop-limits",
-      "title": "Why installed upscalers choke on big files",
-      "body": "The honest contrast case for desktop software is hardware. A desktop upscaler runs its model on your machine's GPU and holds the working image in its memory, and both are finite: a large input multiplied several times over can exceed what the graphics card or RAM can carry, and the app stalls or refuses the file. This is general arithmetic, not a knock on any particular app — the same constraint is why our browser lane's file ceiling is your device's memory too. The difference is what happens at the limit: in a browser tool you hit the wall in seconds with nothing installed and nothing wasted, and the cloud lane exists for exactly those files. If you regularly enlarge very large sources, that is the honest reason to look past a desktop install — not speed, and not quality."
-    },
-    {
-      "id": "faq",
-      "title": "Questions about increasing image resolution",
-      "body": "",
-      "items": [
-        {
-          "title": "Is resolution the same as image size and quality?",
-          "body": "No. Resolution is the pixel count (width × height). File size is how many bytes the file occupies, which also depends on format and compression. Quality is how clean the image looks at its size — a high-resolution image can look bad if it is blurry, and a small one can look crisp. Upscaling changes resolution; whether quality improves is what the comparison slider lets you judge on your own file."
-        },
-        {
-          "title": "How far can I upscale an image?",
-          "body": "The tool offers up to 8x. How far is useful is a different question: small sources take large jumps cleanly, but no method recovers detail the original pixels never recorded, so the practical ceiling is where the result stops looking sharp — which the slider shows you in seconds, before you commit to a download."
-        },
-        {
-          "title": "Does this work on a phone?",
-          "body": "Yes — the tool runs in the mobile browser, since everything happens on your device rather than on a server queue. The ceiling on file size is your phone's memory, so very large inputs may do better on a desktop browser or in the cloud lane."
-        },
-        {
-          "title": "Is anything uploaded?",
-          "body": "No. The browser lane runs entirely on your own device — the file never leaves it. The only exception is the optional cloud saving lane for larger files, which is a separate, explicit choice the tool offers."
-        }
-      ]
+      "id": "try-it",
+      "title": "Try it on your own picture",
+      "body": "One minute, no sign-up."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Can I upscale PNG images with this tool?",
+      "answer": "Yes. A PNG goes through the same enlargement as any photo, in your browser, and the enlarged file downloads without a watermark. Flat-color graphics such as logos and screenshots usually upscale cleanly because their edges are sharp to begin with."
+    },
+    {
+      "question": "What is the difference between 2x and 4x?",
+      "answer": "The factor multiplies both width and height. A 1000×800 photo becomes 2000×1600 at 2x and 4000×3200 at 4x. Use 2x for prints and desktop backgrounds, 4x when you need a small crop to fill a large frame or a slide."
+    },
+    {
+      "question": "How large can I print a photo after a 4x enlargement?",
+      "answer": "Pixels set print size: at 300 dpi, 4x turns a 1200×1800 scan into 4800×7200 pixels, enough for a crisp 16×20 inch print. For posters viewed from a distance, 150 dpi is usually acceptable, which doubles those dimensions again."
+    },
+    {
+      "question": "Is my photo uploaded to a server?",
+      "answer": "No. The enlargement runs on your device inside the browser, so the file never leaves your computer. Nothing is stored, queued or reviewed anywhere else."
+    },
+    {
+      "question": "What does the paid plan add?",
+      "answer": "Free covers 2x and 4x on one image at a time. Paid plans raise the ceiling to 8x and process images in batches — 10 per job on Pro, 40 on Studio. Sizes and prices are on the [pricing page](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Increase Image Resolution",
+        "description": "Two honest ways to raise an image's resolution, and a browser tool that enlarges photos 2x or 4x for free.",
+        "author": {
+          "@type": "Organization",
+          "name": "Increase Image Size Image Upscaler"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size Image Upscaler"
+        },
+        "url": "https://imageupscaler.dev/increase-image-resolution/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I upscale PNG images with this tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A PNG goes through the same enlargement as any photo, in your browser, and the enlarged file downloads without a watermark."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between 2x and 4x?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The factor multiplies both width and height: a 1000×800 photo becomes 2000×1600 at 2x and 4000×3200 at 4x."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How large can I print a photo after a 4x enlargement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At 300 dpi, 4x turns a 1200×1800 scan into 4800×7200 pixels, enough for a crisp 16×20 inch print."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The enlargement runs on your device inside the browser, so the file never leaves your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the paid plan add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paid plans raise the ceiling to 8x and process images in batches — 10 per job on Pro, 40 on Studio."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

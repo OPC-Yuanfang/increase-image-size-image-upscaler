@@ -1,362 +1,563 @@
 {
-  "title": "Increase Image Size Image Upscaler",
-  "description": "Free image upscaler that runs in your browser: enlarge 2x–8x with no sign-up, no queue and no watermark, compare before and after, and download the full-size result free.",
+  "title": "Increase Image Size Image Upscaler — Free Online Image Upscaler",
+  "description": "Upscale images 2x or 4x right in your browser. No sign-up, images never uploaded, watermark-free downloads. Paid plans add 8x, batch and ZIP export.",
   "brandName": "Increase Image Size Image Upscaler",
-  "domain": "increase-image-size-image-upscaler.shipsite-preview.dev",
-  "contactEmail": "hello@imageupscaler.dev",
+  "domain": "imageupscaler.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "AI Image Upscaler Online Free — 8x, No Sign-Up",
-      "description": "Enlarge photos up to 8x free in your browser — no sign-up, nothing uploaded, before-and-after compare on the page.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Image Upscaler",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "9e0a56ff3b5b66b955f58a3ddf86dd02c8360d57f75e9505857a621df25e31dc",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:f95087848d78a44cb6b52c689edc0a8fb2cbcb6ea41a304bb7b0b0fe525ee643",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — Increase Image Size / Image Upscaler",
-      "description": "Free browser enlargement up to 8x, or Pro for bigger files, stronger AI and 120 cloud generations a month. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "98bbd879068f6c7d68d0a31049c4a88a9278a536f1f348b922ef316fd94a24ea",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:439ea736a118ddcbf7030c34e880ae891aab6f2b0a1618efe61a597f0658d793",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact — Increase Image Size / Image Upscaler",
-      "description": "Write to the site owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f662db00b9e6b0211a757f28ce748450dcaaac12939b6c85df763091de2cd8c3",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:d931a3579bec6103c99581e7b5c7cddd401ceeea887f4d69354f023e67edece4",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Increase Image Size / Image Upscaler",
-      "description": "Free jobs never leave your device. Pro uploads are deleted within 24 hours. What we collect, why, and how to exercise your CCPA and CPRA rights.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "cca1459b4d0b62502978767ab106f7af98630d35c2ec37a02e5c87beb12693e8",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:07c20885b2589b5d6f04399663877dec378daf8c8942d2351864fb4a35a8d4bf",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "legal-cookies",
-      "title": "Cookie Policy — Increase Image Size / Image Upscaler",
-      "description": "No tracking, analytics or advertising cookies are used: what the free tool keeps in your tab, what the payment provider sets at checkout, and how to clear it.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Increase Image Size / Image Upscaler",
-      "description": "The terms for using this upscaler: your rights to uploaded images, ownership of results, acceptable use, and the service as-is.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b68f4876cb7711b868fc20ea2d767eb6e5681f8d659b1bc3b136d642839cc45f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:56b45c15c650edd66f8674ee7fddaea47d6d9a5382ca27ed880c79da71187f83",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund and Cancel Policy — Increase Image Size Image Upscaler",
-      "description": "Cancel Pro anytime; the plan lasts to the end of the paid period. Wrong or failed charges are put right through the contact form.",
-      "index": false,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refund and Cancel Policy — Increase Image Size Image Upscaler",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund-policy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "32ba3b0ba71897d0bec8140939f3bc7caa7acd3ad71bd06d316117f4c1bfd550",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:1ed8aff11ac68d7dd4ee5614ca3f9545b1042227c490d7c6c45a61ea109bea55",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-05"
-    },
-    {
-      "path": "/free-image-upscaler/",
-      "contentKey": "free-image-upscaler",
-      "role": "guide",
-      "title": "Free Image Upscaler — No Sign-Up, No Queue, In Your Browser",
-      "description": "Upscale an image online free, right in your browser — no account, no queue. A short 3-step guide, real before/after examples, and the tool to try right now.",
-      "index": true,
-      "navLabel": "Free Upscaler",
-      "lastModified": "2026-12-06",
-      "canonical": "/free-image-upscaler/"
-    },
-    {
-      "path": "/how-it-works/",
-      "contentKey": "how-it-works",
-      "role": "guide",
-      "title": "How Image Upscaling Works — AI vs. Simple Stretching",
-      "description": "Learn how AI image upscaling works, why it beats simple stretching, and try it yourself in your browser — Real-ESRGAN runs on your device, no upload.",
-      "index": true,
-      "navLabel": "How It Works",
-      "lastModified": "2026-12-11",
-      "canonical": "/how-it-works/"
-    },
-    {
-      "path": "/increase-image-resolution/",
-      "contentKey": "increase-image-resolution",
-      "role": "guide",
-      "title": "How to Increase Image Resolution (No Uploads)",
-      "description": "Increase image resolution in your browser — no install, no upload. Pixels explained, three methods compared, and a real 2x example from our free tool.",
-      "index": true,
-      "navLabel": "Increase Image Resolution",
-      "lastModified": "2026-12-15",
-      "canonical": "/increase-image-resolution/"
-    },
-    {
-      "path": "/ai-baby-god-image-generator/",
-      "contentKey": "ai-baby-god-image-generator",
-      "role": "tool_adjacent",
-      "title": "AI Baby God Image Generator: Enlarge to Poster Size",
-      "description": "How AI baby god image generators work, and how to enlarge your divine-style baby image up to 8x in the browser — free to start, no sign-up needed.",
-      "index": true,
-      "navLabel": "Baby god images",
-      "lastModified": "2026-12-26",
-      "canonical": "/ai-baby-god-image-generator/"
-    },
-    {
-      "path": "/ai-blog-post-image-generator/",
-      "contentKey": "ai-blog-post-image-generator",
-      "role": "guide",
-      "title": "AI Blog Post Image Generator: Blog-Ready Results",
-      "description": "Generate blog images with any AI image generator, then make them crisp at full blog width: upscale the output 2x–8x in your browser, no sign-up.",
-      "index": true,
-      "navLabel": "AI blog post images",
-      "lastModified": "2026-12-27",
-      "canonical": "/ai-blog-post-image-generator/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Increase Image Size Image Upscaler — Free, No Sign-Up",
+    "description": "Free image upscaler that runs in your browser: increase image size 2x or 4x with no sign-up and no upload. Paid plans add batch runs, 8x and larger files.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Image Upscaler",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "7b07887344eefb9c91df9eb83e40bcb9f16701c8490eb170f486a94c45ff8317",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d296050af5f5d8148c29613d71ce57d9b2b01e6705266b1ed0f55032d5fe2599",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Increase Image Size Image Upscaler Pricing & Plans",
+    "description": "Free 2x/4x upscaling with no sign-up. Pro at $9 a month adds batch, 8x and ZIP download; Studio at $19.90 adds 40-image batches and 100 MB files. Yearly saves 17%.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "00cda77c70259f71de157b7fe9f9f73fcc465da776a113d6d81dda49d27db9f9",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:e5b3076e09cdeee7760bce0bcc229b08ba5ec587331b9cda8e8d0f8382fc2498",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/increase-image-resolution/",
+    "contentKey": "increase-image-resolution",
+    "title": "How to Increase Image Resolution — Free Online Tool",
+    "description": "Learn how to increase image resolution step by step, then enlarge a photo 2x or 4x in your browser with a free image upscaler. No sign-up, no watermark, nothing uploaded.",
+    "index": true,
+    "canonical": "/increase-image-resolution/",
+    "navLabel": "Resolution",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/increase-image-resolution/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "44daa20b3c0fc04e5c9174bc1ada37d01898f794de3f20945ac89ea63df36954",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5a6f5e91c5e5c879362eb7f9c50145686334d004030feb095c12598f5a48f2be",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — Support for Image Upscaler",
+    "description": "Write to Increase Image Size Image Upscaler about a result that looks wrong, a missing feature, a billing question or a privacy request. Messages go to the site's owner.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3e991e0ca36283a9759382b30644074f06975165314ce5553bdf76e6adeab837",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c16af3547b73bf52a3c173cf37c44684bf47117e17e62f189d3b814aba8b79d3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy",
+    "description": "What Increase Image Size Image Upscaler processes: the images you enlarge never leave your browser. Account email and payment details are held by their providers.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "230748d77abccbc963af89dc2b25db634c383408e1d51867251a2f7c7d2db0ee",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:644656c57d7268565c6a7ed3467df3dc2cf43a336a2c43e7b0c1300d576e231f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use",
+    "description": "Terms for using Increase Image Size Image Upscaler: acceptable use, the warranty boundary, liability limits, termination and the site's independence from the brands it names.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "229507b85cd40c275c6ae8828dd2dd0b9b7243f7f29ecd65d729f62e00c5d916",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e5159cea8d5cee293e1074b06709b0a9ed5ecf7ea30e4d76b46ac04231a5ae98",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/free-image-upscaler/",
+    "contentKey": "free-image-upscaler",
+    "title": "Free Image Upscaler — Enlarge Photos Online, No Sign-Up",
+    "description": "Enlarge photos online without sign-up: 2x or 4x in your browser, nothing uploaded, no watermark, PNG or JPG download. The paid plan only adds batch, 8x and big files.",
+    "index": true,
+    "canonical": "/free-image-upscaler/",
+    "navLabel": "Free Upscaler",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/free-image-upscaler/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e4b66b584547fb799c4b61764b3d4b6497bed0246789c1c299f1df9f4d8ca82f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:234286985ff13e1061b80cde087e65a0d5f02382ae585336314655f37d30142a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/how-it-works/",
+    "contentKey": "how-it-works",
+    "title": "How It Works — Browser-Based Image Upscaling",
+    "description": "See how the tool upscales images online: an ESRGAN model rebuilds detail in your browser, your photo never leaves your device, and results download watermark-free.",
+    "index": true,
+    "canonical": "/how-it-works/",
+    "navLabel": "How It Works",
+    "role": "feature",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-it-works/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "245308b09fdebe2324738a20bb607145f5927ce8471302a5d10ad09755d5de77",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b90afbabea967702726a3a9d77fa8d8af3f73a43573a2ff8b6b95186e4171d93",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Increase Image Size Image Upscaler",
+    "description": "How imageupscaler.dev uses browser storage and cookies, what it does not track, and how to control cookies in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "76e522228e5fe34290fb2bc0bd210d77b6062c816bf75395ffc9ef9dfe54680c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:af29f238314379810652b226c391c0963e700b740d8295e50ec91230573e36d9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund & Cancellation Policy — Increase Image Size Image Upscaler",
+    "description": "How to cancel your Increase Image Size Image Upscaler plan and request a refund. Written in plain words, no small print.",
+    "index": true,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "581ed67144eed7b38f0bebb3d15e9d5808c79c4cf20a575abac1d9d200effa4b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:27b4fca26ffeaa76aefe7c2fa07435478b1706aabf8ced36d1f1cd2fb4e459bb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/ai-baby-god-image-generator/",
+    "contentKey": "upscale-old-photos",
+    "title": "Upscale Old Baby Photos Free Online — Enlarge Childhood Pictures",
+    "description": "Turn a blurry scan or a small childhood print into a bigger, clearer picture. Free, online, no sign-up, and it runs in your browser.",
+    "index": true,
+    "canonical": "/ai-baby-god-image-generator/",
+    "navLabel": "Old Photos",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/ai-baby-god-image-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "39597248328bbb60e8ca17ce134418f4772137d7d087955ac63a45f86e9bed5d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c4242e25b8da4d00dd1f60276d6b78689ab64c707ecde120583b4aecc28807f3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/ai-blog-post-image-generator/",
+    "contentKey": "upscale-blog-images",
+    "title": "Upscale Images for Blog Posts Free — Enlarge Blog Pictures Online",
+    "description": "Make blog images big enough for full-width layouts and retina screens. Free online enlarger, no sign-up, runs in your browser.",
+    "index": true,
+    "canonical": "/ai-blog-post-image-generator/",
+    "navLabel": "Blog Images",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/ai-blog-post-image-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7babc6a7d2b59fa10cc872dd3bd7dbd063049f258603b816a211f116631eb55d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:405aa0ab8a26a77f9e1ec96279896e12103d3823e94e7bdca76d2f94a9fa8684",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Request a Refund",
+    "description": "Ask for a refund of an Increase Image Size Image Upscaler plan in three steps, through the site's own contact form.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Request a Refund",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a841def0f94154351c29d8f58079bfd1513f7d7406df2c9a7fd494fafb634955",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:016708c2afc5d943326db4293c79515888a6d0a06e40894654ea3493fc40cb84",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
   "nav": [
-    {
-      "label": "How It Works",
-      "href": "/#how-to-use"
-    },
-    {
-      "label": "Use Cases",
-      "href": "/#workbench"
-    },
-    {
-      "label": "Why Choose",
-      "href": "/#why-here"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Image Upscaler",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Free Upscaler",
+        "href": "/free-image-upscaler/"
+      },
+      {
+        "label": "How It Works",
+        "href": "/how-it-works/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#fafbfd",
-    "surface": "#ffffff",
-    "text": "#0f141b",
-    "accent": "#005fd0",
-    "font": "'Inter', 'Segoe UI', sans-serif"
-  },
+  "background": "#f2f3f2",
+  "surface": "#ffffff",
+  "text": "#1e2430",
+  "accent": "#d0342c",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One content edge for header, sections and footer; the first",
-    "navigationModel": "Slim header: brand mark and wordmark left, three links group",
-    "heroComposition": "Display headline top-left on the charcoal-teal field with on",
-    "radiusFamily": "One 14px family for cards and the tool card; nested controls",
-    "buttonGeometry": "Filled rounded rectangles, 48px minimum height; exactly one",
-    "surfaceTreatment": "Cards are flat fills one tone step off the charcoal-teal gro",
-    "backgroundTexture": "None — flat committed ground; the only texture is the tool's",
-    "dataDisplay": "Pixel dimensions and file sizes set in the body face with ta",
-    "iconLanguage": "Sparse 2px-stroke line marks in the palette ink, only where",
-    "sectionSequence": [
-      "tool-first-screen",
-      "how-to-enlarge-an-image",
-      "what-free-and-pro-each-do",
-      "why-this-one-finishes-the-job",
-      "your-photo-stays-yours",
-      "faq",
-      "closing-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the progress bar fills under a stage word while the upscale",
-      "the result (loupe and its metadata row) enters with a 250ms",
-      "controls answer presses with visible fill changes: hover dee"
-    ],
-    "typeScale": 1.38,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#fafbfd",
-      "surface": "#ffffff",
-      "text": "#0f141b",
-      "accent": "#005fd0",
-      "secondary": "#4d555f",
-      "font": "'Inter', 'Segoe UI', sans-serif",
-      "headingFont": "'Inter', 'Segoe UI', sans-serif"
+  "layoutArchetype": "A single central workbench column: one bounded white tool ca",
+  "navigationModel": "Slim header: mark and wordmark left, five grouped links righ",
+  "heroComposition": "One compact display line reading as the tool's name, left-al",
+  "radiusFamily": "One 14px family for cards and the tool card; nested controls",
+  "buttonGeometry": "Filled rounded rectangles, 48px minimum height, exactly one",
+  "surfaceTreatment": "Flat white surfaces and one-tone-step #e9eae8 blocks on the",
+  "backgroundTexture": "None — a flat daylight-studio ground; the only texture is th",
+  "dataDisplay": "All dimensions, sizes and percentages in Spline Sans Mono ta",
+  "iconLanguage": "Sparse 2px-stroke line marks in the ink colour, drawn only w",
+  "sectionSequence": [
+    "tool",
+    "how-to",
+    "limits",
+    "closing-action"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the red split handle dragging live across the result",
+    "a 200ms fade-rise as the result lands",
+    "a named-stage progress bar while a big job runs"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#f2f3f2",
+    "surface": "#ffffff",
+    "text": "#1e2430",
+    "accent": "#d0342c",
+    "secondary": "#3d4854",
+    "gradient": {
+      "angle": 150,
+      "from": "#eedcda",
+      "to": "#e8bab7"
     },
-    "variantDefaults": {
-      "hero": "Display headline on the committed charcoal-teal field, one l",
-      "tool": "One bounded light-table card holding the whole loop; the lou",
-      "cards": "Flat tone-step panels, headings at text size, no icon tiles",
-      "upload": "Bordered drop zone with a visible edge at 3:1 (2px #6f95a6 o",
-      "button": "Filled rounded rectangle, 48-56px, one amber primary per scr",
-      "input": "Surface-coloured box with a 1px #6f95a6 edge (3:1 against it",
-      "select": "Same family as inputs with appearance:none and a drawn caret",
-      "media": "Rounded 14px quiet photograph, dimmed one step into the grou"
-    },
-    "aestheticDirection": "darkroom light table — deep charcoal-teal, safelight amber,",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0.06,
-      "motion": {
-        "duration": 0.9,
-        "distance": 1,
-        "ease": "cubic-bezier(0.2, 0.7, 0.2, 1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Your photo, four times the pixels.",
-      "lede": "Enlarge a photo up to 8x in your browser — free, no sign-up, and nothing is uploaded."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Onest',system-ui,sans-serif",
+    "headingFont": "'Onest',system-ui,sans-serif"
   },
+  "variantDefaults": {
+    "hero": "One compact display line on the committed ground, left-align",
+    "cards": "Flat tone-step blocks, headings at text size, no icon tiles.",
+    "media": "Photographs as quiet rounded frames dimmed one step toward t",
+    "tool": "One bounded white workbench card holding the whole loop; sta",
+    "upload": "The upload area: a 2px dashed #8b9090 drop zone on surface-a",
+    "primaryButton": "The primary button (PrimaryAction): one print-red #d0342c fi",
+    "quietLink": "Underlined ink text link, 24px+ hit area; hover turns the te",
+    "secondaryButton": "The secondary button: white fill, 2px #8b9090 edge, ink labe",
+    "input": "The text input: white fill, 1.5px #8b9090 edge, 10px inner r",
+    "select": "The select joins the input family: appearance none, surface-",
+    "slider": "The slider: a visible 6px track with a 3:1 #8b9090 edge, a 2"
+  },
+  "aestheticDirection": "light-table studio",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Four times the pixels, still yours alone.",
+    "lede": "Enlarge a photo 2x or 4x right in your browser — no sign-up, no upload, no watermark."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact title line reading as the tool's name, nothing e",
+            "emphasis": "lead",
+            "span": 12
+          }
+        ]
+      },
+      {
+        "type": "tool",
+        "variant": "one bounded white workbench card holding the whole loop: dro",
+        "source": "tool",
+        "span": 12,
+        "collapse": "stack",
+        "capability": "image-upscale",
+        "motion": "the split handle drags live; the result enters with a short"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plainly numbered steps at text size, no ornament numerals",
+                "source": "how-to"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "flat tone-step blocks, one per honest limit, headings at tex",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing action in the tool's own verb linking to #tool"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -364,137 +565,32 @@
           "type": "nav"
         },
         {
-          "type": "group",
-          "variant": "the light-table field: the whole first screen sits on the de",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "display headline top-left, one lede sentence, no imagery beh",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "one wide light-table card holding the whole loop: drop zone",
-              "capability": "browser-upscale",
-              "motion": "the working state fills one progress bar under a stage word"
-            }
-          ]
+          "type": "hero",
+          "variant": "short headline with the monthly/annual billing toggle beside",
+          "emphasis": "lead"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "four plainly numbered steps at text size",
-                  "source": "how-to-use"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "quiet rounded photograph of hands over an old photograph, on",
-                  "source": "how-to-use"
-                }
-              ]
-            }
-          ]
+          "type": "cards",
+          "variant": "three plan cards side by side at 1440, Free quieter, Pro hig",
+          "source": "plans",
+          "span": 12
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "three flat tone-step panels: free, Pro, the honest boundary",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
+          "type": "table",
+          "variant": "surface-filled rows grouped under small headings, recommende",
+          "source": "comparison",
+          "span": 12
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "three short item blocks with the sourced competitor facts",
-                  "source": "why-here"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "laptop photograph as a tall quiet column with caption",
-                  "source": "why-here"
-                }
-              ]
-            }
-          ]
+          "type": "faq",
+          "variant": "collapsed question list, first answer expanded",
+          "source": "faq",
+          "span": 12
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "short reading column",
-                  "source": "privacy-note"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "phone gallery photograph, rounded, quiet",
-                  "source": "privacy-note"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "faq",
-              "variant": "one question list, first answer expanded"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one action in the tool's own verb, Upscale an image now, lin",
-              "source": "closing"
-            }
-          ]
+          "type": "actions",
+          "variant": "one closing action back to the tool",
+          "source": "cta"
         },
         {
           "type": "footer"
@@ -502,865 +598,1205 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline with the billing toggle beside it",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three plan cards side by side, Pro highlighted, intro $7 as",
-                    "source": "plans"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "stack of printed photographs, quiet column with caption",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "dataGrid",
-            "variant": "one row per real difference, mobilePresentation cards",
-            "source": "comparison",
-            "motion": "none"
-          },
-          {
-            "type": "prose",
-            "source": "trust"
-          },
-          {
-            "type": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "form",
-                    "capability": "contact-form",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "select",
-                        "label": "What is it about",
-                        "name": "subject",
-                        "required": true,
-                        "options": [
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]",
-                          "[object Object]"
-                        ]
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "quiet photograph beside the form",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "what to include, as short items",
-                    "source": "what-to-write"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "not-handled"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "plain blocks, one per data category",
-            "source": "data"
-          },
-          {
-            "type": "prose",
-            "source": "rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "source": "use"
-          },
-          {
-            "type": "prose",
-            "source": "related"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cancel"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "group",
-            "variant": "the light-table field: the whole first screen sits on the de",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "display headline top-left, one lede sentence, no imagery beh",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "one wide light-table card holding the whole loop: drop zone",
-                "capability": "browser-upscale",
-                "motion": "the working state fills one progress bar under a stage word"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "four plainly numbered steps at text size",
-                    "source": "how-to-use"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "quiet rounded photograph of hands over an old photograph, on",
-                    "source": "how-to-use"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three flat tone-step panels: free, Pro, the honest boundary",
-                    "source": "limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "three short item blocks with the sourced competitor facts",
-                    "source": "why-here"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "laptop photograph as a tall quiet column with caption",
-                    "source": "why-here"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "short reading column",
-                    "source": "privacy-note"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "phone gallery photograph, rounded, quiet",
-                    "source": "privacy-note"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "faq",
-                "variant": "one question list, first answer expanded"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "actions",
-                "variant": "one action in the tool's own verb, Upscale an image now, lin",
-                "source": "closing"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "what not to write about, quiet beside the form",
+                  "source": "not-covered"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "response",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "capabilities": [
-    {
-      "id": "browser-upscale",
-      "title": "Enlarge an image in your browser",
-      "summary": "Decode the visitor's JPG, PNG or WebP, upscale it 2x, 4x or 8x on their own device, and return the enlarged PNG with a before/after comparison.",
-      "operation": "file-transform",
-      "params": {
-        "targetMimeType": "image/png",
-        "targetExtension": "png",
-        "maxInputBytes": 20971520,
-        "acceptMimeTypes": [
-          "image/png",
-          "image/jpeg",
-          "image/webp"
-        ]
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The free job never leaves the visitor's device; only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing.",
-      "inputs": [
+  "/free-image-upscaler/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "image",
-          "kind": "file",
-          "label": "Choose image",
-          "required": true,
-          "accept": [
-            "image/png",
-            "image/jpeg",
-            "image/webp"
-          ]
+          "type": "nav"
         },
         {
-          "id": "scale",
-          "kind": "select",
-          "label": "Enlarge by",
-          "required": true,
-          "options": [
-            {
-              "value": "2",
-              "label": "2x"
-            },
-            {
-              "value": "4",
-              "label": "4x"
-            },
-            {
-              "value": "8",
-              "label": "8x"
-            }
-          ]
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "file",
-          "label": "Enlarged image",
-          "downloadName": "{name}-upscaled.png",
-          "mimeType": "image/png"
-        }
-      ],
-      "states": {
-        "idle": "Drop zone with a visible edge, a Choose image button, scale chips at 2x and a qu",
-        "working": "One progress bar with the stage named in words — reading your image, upscaling,",
-        "success": "The enlarged image shown large in a draggable before/after loupe, output dimensi",
-        "error": "An explicit inline error naming what failed — unsupported format, or the image outgrew this device's memory with an hone",
-        "empty": "No result area is drawn before there is a result; sample thumbnails below the card load a demo only when pressed."
-      },
-      "validation": [
-        {
-          "id": "max-bytes",
-          "rule": "file must be 20MB or smaller",
-          "message": "This file is over 20MB. Pro accepts uploads up to 100MB."
+          "type": "hero",
+          "emphasis": "lead"
         },
         {
-          "id": "accepted-format",
-          "rule": "file must be JPG, PNG or WebP",
-          "message": "That format is not supported. Use JPG, PNG or WebP."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20971520,
-        "notes": "Free path is bounded by the visitor's device memory; when a job outgrows it the tool says so and suggests a lower multiplier or Pro, never a silent downscale."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete",
-        "export"
-      ]
-    },
-    {
-      "id": "contact-form",
-      "title": "Message the site owner",
-      "summary": "Collect a contact message through the site's working form and confirm it was sent.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Messages go to the site owner only; the email given is used to reply.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
+          "type": "tool",
+          "variant": "the same workbench card preset for the free path, the promis",
+          "source": "included",
+          "span": 12,
+          "capability": "image-upscale"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "subject",
-          "kind": "select",
-          "label": "What is it about",
-          "required": true,
-          "options": [
+          "type": "row",
+          "children": [
             {
-              "value": "result",
-              "label": "A result that looks wrong"
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "flat tone-step blocks stating where free ends",
+                  "source": "honest-limits"
+                }
+              ]
             },
             {
-              "value": "billing",
-              "label": "A billing question"
-            },
-            {
-              "value": "privacy",
-              "label": "A privacy or deletion request"
-            },
-            {
-              "value": "other",
-              "label": "Something else"
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph dimmed one step, one-line caption",
+                  "source": "honest-limits"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
+          "type": "actions",
+          "variant": "one action in the tool's own verb linking to #tool",
+          "source": "try-it"
+        },
         {
-          "kind": "text",
-          "label": "Sent confirmation"
+          "type": "footer"
         }
-      ],
-      "states": {
-        "idle": "Empty fields with visible edges and a Send message button.",
-        "working": "The button shows Sending while the form submits.",
-        "success": "An inline success line saying the message was sent and when to expect a reply.",
-        "error": "An inline error naming what to fix.",
-        "empty": "The form renders with all labels and the send action visible."
-      },
-      "validation": [
-        {
-          "id": "need-email",
-          "rule": "email must be a valid address",
-          "message": "We need a working email address to reply."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "No card numbers, ever."
-      },
-      "telemetry": [
-        "contact-submit"
       ]
     }
-  ],
-  "toolSpecs": [],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
+  },
+  "/increase-image-resolution/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "the direct answer first, comfortable measure",
+                  "source": "answer"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph with a one-line caption",
+                  "source": "methods"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "worked steps at text size",
+          "source": "methods",
+          "span": 12
+        },
+        {
+          "type": "cards",
+          "variant": "flat tone-step blocks",
+          "source": "limits",
+          "span": 12
+        },
+        {
+          "type": "steps",
+          "variant": "the steps inside this site's tool, plainly numbered",
+          "source": "tool-steps",
+          "span": 12
+        },
+        {
+          "type": "actions",
+          "variant": "one action in the tool's own verb linking to #tool",
+          "source": "try-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-it-works/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "privacy"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph, one-line caption",
+                  "source": "privacy"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "how the browser-side enlargement actually works, named plain",
+                  "source": "model"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph, one-line caption",
+                  "source": "model"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "plainly numbered steps",
+          "source": "steps",
+          "span": 12
+        },
+        {
+          "type": "cards",
+          "variant": "flat tone-step blocks",
+          "source": "limits",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/ai-baby-god-image-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "the workbench card, preset for a scan; the use case proven b",
+          "source": "why-blurry",
+          "span": 12,
+          "capability": "image-upscale"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-fixes"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph with a split-caption line, one-line",
+                  "source": "before-after"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "flat tone-step blocks on print sizes",
+          "source": "printing",
+          "span": 12
+        },
+        {
+          "type": "actions",
+          "variant": "honest limits stated, then one action in the tool's own verb",
+          "source": "limits"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/ai-blog-post-image-generator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "the workbench card, preset for blog header sizes",
+          "source": "blog-sizes",
+          "span": 12,
+          "capability": "image-upscale"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works-here"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "quiet rounded photograph, one-line caption",
+                  "source": "many-images"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "flat tone-step blocks",
+          "source": "limits",
+          "span": 12
+        },
+        {
+          "type": "actions",
+          "variant": "one action in the tool's own verb linking to #tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "data",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "cookies",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "rights",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "use",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "warranty",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "termination",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "independence",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "third-parties",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "managing",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cancel",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "refunds",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "steps",
+          "variant": "three plainly numbered steps",
+          "source": "how-to-ask",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "before-you-ask",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact title line reading as the tool's name, nothing e",
+              "emphasis": "lead",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "variant": "one bounded white workbench card holding the whole loop: dro",
+          "source": "tool",
+          "span": 12,
+          "collapse": "stack",
+          "capability": "image-upscale",
+          "motion": "the split handle drags live; the result enters with a short"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plainly numbered steps at text size, no ornament numerals",
+                  "source": "how-to"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "flat tone-step blocks, one per honest limit, headings at tex",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action in the tool's own verb linking to #tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "image-upscale",
+    "title": "Image Upscaler",
+    "jtbd": "Increases a visitor's image to 2x or 4x (paid: up to 8x) its original size in the visitor's browser using an ESRGAN super-resolution model, producing a watermark-free downloadable result without the image ever being uploaded to a server.",
+    "inputs": [
+      {
+        "id": "image",
+        "kind": "file",
+        "label": "Pick an image up to 5 MB",
+        "required": true
+      },
+      {
+        "id": "scale",
+        "kind": "select",
+        "label": "Scale",
+        "required": true,
+        "options": [
+          {
+            "value": "2x",
+            "label": "2x"
+          },
+          {
+            "value": "4x",
+            "label": "4x"
+          },
+          {
+            "value": "8x",
+            "label": "8x"
+          }
+        ]
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
-  },
+    "output": {
+      "label": "Enlarged image",
+      "description": "The enlarged image shown as a before/after split view of the visitor's own input and result, with Download PNG and Download JPG buttons."
+    },
+    "acceptance": [
+      {
+        "id": "upscale-2x",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "800x600"
+          },
+          {
+            "kind": "not-contains",
+            "value": "watermark"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "sample.png",
+            "mimeType": "image/png",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "oversize-rejected",
+        "given": {
+          "scale": "2x"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "5 MB"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "image": {
+            "name": "big.png",
+            "mimeType": "image/png",
+            "base64": "c2FtcGxlIHRleHQ="
+          }
+        }
+      },
+      {
+        "id": "scale-8x-paid",
+        "given": {
+          "scale": "8x"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Pro"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "download-formats",
+        "given": {
+          "scale": "4x"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Download PNG"
+          },
+          {
+            "kind": "contains",
+            "value": "Download JPG"
+          }
+        ]
+      },
+      {
+        "id": "progress-visible",
+        "given": {
+          "scale": "4x"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "stage"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "All processing runs on the visitor's device; the server holds zero user images."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Increases a visitor's image to 2x or 4x (paid: up to 8x) its original size in the visitor's browser using an ESRGAN super-resolution model, producing a watermark-free downloadable result without the image ever being uploaded to a server."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "b6258e9b5edd5f3bfef0e1396d470aed0001152c2db095271d7f6c34cabae698",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b5e33fecfcdd8056a6deed3b4231119fb1cee53c829492b88469916c3767cb79",
   "assetPlan": [
-    {
-      "path": "/images/hero-lighttable.png",
-      "subject": "A photographer's light table in a dim room, photographic slides and prints laid out on the glowing dark surface",
-      "purpose": "",
-      "alt": "Photographic slides and prints arranged on a glowing light table in a dim room",
-      "source": "https://images.pexels.com/photos/34064707/pexels-photo-34064707.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/vintage-camera-and-slide-film-on-wooden-table-34064707/",
-      "license": "pexels-license",
-      "attribution": "Marta Nogueira via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a wide quiet band beside the how-to steps, dimmed into the charcoal-teal field so the page's brightest object remains the tool; a thin amber edge on one"
-    },
-    {
-      "path": "/images/old-photo-hands.png",
-      "subject": "Hands holding an old faded family photograph",
-      "purpose": "",
-      "alt": "Hands holding an old faded family photograph",
-      "source": "https://images.pexels.com/photos/10948905/pexels-photo-10948905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/old-photograph-in-hands-10948905/",
-      "license": "pexels-license",
-      "attribution": "Антон Жук via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-to-use",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Rounded-corner quiet column beside the steps, caption underneath, slightly dimmed into the ground",
-      "shape": "4:5 portrait crop"
-    },
-    {
-      "path": "/images/laptop-photo-screen.png",
-      "subject": "A laptop on a desk showing a photo being edited, in a dim room",
-      "purpose": "",
-      "alt": "A laptop in a dim room showing a photograph being edited",
-      "source": "https://images.pexels.com/photos/30143553/pexels-photo-30143553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-reviewing-photos-on-laptop-in-dark-room-30143553/",
-      "license": "pexels-license",
-      "attribution": "Necip Duman via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-here",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Tall quiet column to the right of the why-here text, one-line caption"
-    },
-    {
-      "path": "/images/phone-photo-gallery.png",
-      "subject": "A hand holding a smartphone showing a gallery of photos",
-      "purpose": "",
-      "alt": "A hand holding a smartphone showing a photo gallery",
-      "source": "https://images.pexels.com/photos/4549416/pexels-photo-4549416.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
-      "license": "pexels-license",
-      "attribution": "Plann via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "limits",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Rounded quiet image closing the limits row, caption underneath"
-    },
-    {
-      "path": "/images/prints-stack.png",
-      "subject": "A small stack of printed photographs on a dark table",
-      "purpose": "",
-      "alt": "A small stack of printed photographs on a dark table",
-      "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
-      "license": "pexels-license",
-      "attribution": "PNW Production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Narrow sticky column beside the plan cards, dimmed one step into the ground",
-      "shape": "square crop"
-    },
-    {
-      "path": "/images/writing-note-laptop.png",
-      "subject": "Hands typing on a laptop at a plain desk",
-      "purpose": "",
-      "alt": "Hands typing on a laptop at a plain desk",
-      "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
-      "license": "pexels-license",
-      "attribution": "Christina Morillo via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Quiet rounded image above the what-to-write list"
-    },
-    {
-      "path": "/images/entities/cmp-runs.svg",
-      "subject": "Runs",
-      "purpose": "",
-      "alt": "Runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-runs",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-generations.svg",
-      "subject": "Monthly generations",
-      "purpose": "",
-      "alt": "Monthly generations",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-generations",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-upload.svg",
-      "subject": "Upload size",
-      "purpose": "",
-      "alt": "Upload size",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-upload",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-input.svg",
-      "subject": "Input pixels",
-      "purpose": "",
-      "alt": "Input pixels",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-input",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-face.svg",
-      "subject": "Face enhancement",
-      "purpose": "",
-      "alt": "Face enhancement",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-face",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-queue.svg",
-      "subject": "Queue",
-      "purpose": "",
-      "alt": "Queue",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-queue",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#10202a;--surface:#17313d;--surface2:#1d3d4b;--text:#eaf2f4;--muted:#a9c3c6;--accent:#ffc258;--ink:#10202a;--radius:14px;--radius-inner:8px;--container:1200px;--step-1:44px;--step-2:30px;--step-3:21px;--step-4:16px;--step-5:13.5px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px}html{background:var(--background);color:var(--text);font-family:Inter,'Segoe UI',sans-serif;font-size:16px;line-height:1.6}body{margin:0;max-width:var(--container);margin-inline:auto;padding:0 24px}h1,h2,h3,.lead{text-wrap:balance;font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-weight:700;letter-spacing:-0.01em;margin:0}p{text-wrap:pretty;margin:0}a{color:var(--accent)}a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.brand{display:flex;align-items:center;gap:10px;font-family:'Hanken Grotesk';font-weight:700;font-size:17px;color:var(--text);text-decoration:none}nav.links{display:flex;gap:28px}nav.links a{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 2px}nav.links a:hover{color:var(--text)}.toolcard{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:28px}.drop{background:var(--surface2);border:2px solid #6f95a6;border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;transition:border-color 150ms cubic-bezier(.2,.7,.2,1),background 150ms}.drop.over,.drop:hover{border-color:#ffc258;background:#22485a}.choose{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-inner);font:600 16px Inter;padding:12px 22px;cursor:pointer;min-height:48px}.choose:hover{background:rgba(255,194,88,.12)}.choose:active{background:rgba(255,194,88,.22)}.chip{min-height:52px;border:2px solid #6f95a6;border-radius:var(--radius-inner);background:transparent;color:var(--text);font:600 18px 'Hanken Grotesk';cursor:pointer;transition:120ms}.chip:hover{border-color:#8fb3c2;color:#ffc258}.chip:active{background:rgba(255,194,88,.24)}.chip[aria-pressed=\"true\"]{border-color:#ffc258;background:rgba(255,194,88,.14);color:#ffc258}.run{min-height:56px;border-radius:var(--radius-inner);border:0;font:700 18px 'Hanken Grotesk';cursor:pointer;background:#ffc258;color:var(--ink);transition:background 120ms}.run:hover{background:#ffcb6e}.run:active{background:#e8ab3f}.run[aria-disabled=\"true\"]{background:#57656f;color:#c3d2d6;cursor:not-allowed}.readback{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}.readback b{color:var(--text);font-weight:600}.progress .track{height:10px;border-radius:999px;background:#0e2430;overflow:hidden}.progress .fill{height:100%;background:var(--accent);transition:width 400ms cubic-bezier(.2,.7,.2,1)}.loupe{position:relative;border-radius:var(--radius-inner);overflow:hidden;min-height:300px}.loupe img{width:100%;height:100%;object-fit:cover;display:block}.loupe .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.loupe .bar{position:absolute;top:0;bottom:0;width:4px;background:var(--accent);transform:translateX(-2px);cursor:ew-resize}.loupe .handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--ink);font:700 15px 'Hanken Grotesk';border-radius:999px;padding:8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:ew-resize}.loupe .lab{position:absolute;top:10px;font-size:13px;color:var(--text);background:rgba(12,25,34,.72);border-radius:999px;padding:4px 12px}.loupe .lab.orig{left:10px}.loupe .lab.up{right:10px}[data-state=\"result\"] .loupe,[data-state=\"result\"] .resultmeta{animation:rise 250ms cubic-bezier(.2,.7,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}section{padding:var(--space-5) 0}.cols{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}h2{font-size:30px;margin-bottom:18px}.steps{list-style:none;padding:0;margin:0}.steps li{padding:14px 0;font-size:16px;color:var(--muted)}.steps li b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}figure{margin:0}figure img{width:100%;border-radius:var(--radius);display:block}figcaption{margin-top:10px;font-size:13.5px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card{background:var(--surface);border-radius:var(--radius);padding:24px}.card h3{font:700 18px 'Hanken Grotesk';margin:0 0 8px}.card p{font-size:15px;color:var(--muted)}footer{padding:32px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px;color:var(--muted)}footer h4{font:600 14px Inter;color:var(--text);margin:0 0 10px}footer a{display:block;color:var(--muted);text-decoration:none;padding:5px 0}footer a:hover{color:var(--text)}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}[data-state=\"result\"] .loupe,[data-state=\"result\"] .resultmeta{animation:none;opacity:1;transform:none}}@media (max-width:900px){.toolcard{grid-template-columns:1fr;padding:20px}.cols{grid-template-columns:1fr;gap:32px}.cards{grid-template-columns:1fr}footer{grid-template-columns:1fr}}@media (max-width:430px){body{padding:0 16px}.hero h1{font-size:32px}.lead{font-size:16px}.chips{gap:8px}.chip{min-height:48px;font-size:16px}}",
+  {
+    "path": "/images/hero-lighttable.png",
+    "subject": "Photographic slide mounts and a vintage film camera on a dark wooden bench",
+    "purpose": "",
+    "alt": "Slide film mounts and a vintage camera lying on a dark wooden table",
+    "source": "https://images.pexels.com/photos/34064707/pexels-photo-34064707.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/vintage-camera-and-slide-film-on-wooden-table-34064707/",
+    "license": "pexels-license",
+    "attribution": "Marta Nogueira via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/how-it-works/",
+    "sectionId": "model",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame dimmed one step into the ground, one-line caption under it",
+    "caption": "Enlargement has always been about the print: the bench where photographs are inspected before they are made bigger."
+  },
+  {
+    "path": "/images/laptop-photo-screen.png",
+    "subject": "A person reviewing photos on a laptop in a dark room",
+    "purpose": "",
+    "alt": "A laptop screen showing a photo gallery in a dark room",
+    "source": "https://images.pexels.com/photos/30143553/pexels-photo-30143553.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-reviewing-photos-on-laptop-in-dark-room-30143553/",
+    "license": "pexels-license",
+    "attribution": "Necip Duman via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/how-it-works/",
+    "sectionId": "privacy",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame beside the privacy prose, dimmed one step",
+    "caption": "Your picture stays where it is: on your screen, on your machine."
+  },
+  {
+    "path": "/images/old-photo-hands.png",
+    "subject": "Two hands holding a creased, faded vintage photograph",
+    "purpose": "",
+    "alt": "Hands holding a creased old family photograph",
+    "source": "https://images.pexels.com/photos/10948905/pexels-photo-10948905.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/old-photograph-in-hands-10948905/",
+    "license": "pexels-license",
+    "attribution": "Антон Жук via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/ai-baby-god-image-generator/",
+    "sectionId": "before-after",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame with a split-caption line marking it as the before state",
+    "caption": "A scan like this — small, creased, faded — is the input the enlargement works on."
+  },
+  {
+    "path": "/images/phone-photo-gallery.png",
+    "subject": "A hand holding a smartphone showing a gallery grid",
+    "purpose": "",
+    "alt": "A hand holding a phone showing a gallery of photos",
+    "source": "https://images.pexels.com/photos/4549416/pexels-photo-4549416.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
+    "license": "pexels-license",
+    "attribution": "Plann via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/free-image-upscaler/",
+    "sectionId": "honest-limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame beside the limits blocks"
+  },
+  {
+    "path": "/images/prints-stack.png",
+    "subject": "A person holding a stack of printed photographs over a light table",
+    "purpose": "",
+    "alt": "Printed photographs held over a light table",
+    "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
+    "license": "pexels-license",
+    "attribution": "PNW Production via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/increase-image-resolution/",
+    "sectionId": "methods",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame beside the answer prose",
+    "caption": "Resolution only matters once the image is used: printed, placed, published."
+  },
+  {
+    "path": "/images/writing-note-laptop.png",
+    "subject": "Hands typing on a laptop at a bright window desk",
+    "purpose": "",
+    "alt": "Hands typing on a laptop at a desk by a window",
+    "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+    "license": "pexels-license",
+    "attribution": "Christina Morillo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/ai-blog-post-image-generator/",
+    "sectionId": "many-images",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet rounded frame, kept black-and-white as supplied, beside the many-images prose"
+  },
+  {
+    "path": "/images/entities/batch-images-per-run.svg",
+    "subject": "Batch images per run",
+    "purpose": "",
+    "alt": "Batch images per run",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch images per run",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/maximum-scale.svg",
+    "subject": "Maximum scale",
+    "purpose": "",
+    "alt": "Maximum scale",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Maximum scale",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/maximum-file-size.svg",
+    "subject": "Maximum file size",
+    "purpose": "",
+    "alt": "Maximum file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Maximum file size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/zip-download.svg",
+    "subject": "ZIP download",
+    "purpose": "",
+    "alt": "ZIP download",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ZIP download",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/queue-priority.svg",
+    "subject": "Queue priority",
+    "purpose": "",
+    "alt": "Queue priority",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Queue priority",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/email-support.svg",
+    "subject": "Email support",
+    "purpose": "",
+    "alt": "Email support",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Email support",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/bigjpg-limits.svg",
+    "subject": "Bigjpg",
+    "purpose": "",
+    "alt": "Bigjpg",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "bigjpg-limits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/upscale-media-limits.svg",
+    "subject": "Upscale.media",
+    "purpose": "",
+    "alt": "Upscale.media",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "upscale-media-limits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/imgupscaler-limits.svg",
+    "subject": "ImgUpscaler",
+    "purpose": "",
+    "alt": "ImgUpscaler",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "imgupscaler-limits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/baby-print-2x.svg",
+    "subject": "2x",
+    "purpose": "",
+    "alt": "2x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "baby-print-2x",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/baby-print-4x.svg",
+    "subject": "4x",
+    "purpose": "",
+    "alt": "4x",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "baby-print-4x",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/baby-print-8x.svg",
+    "subject": "8x (paid plans)",
+    "purpose": "",
+    "alt": "8x (paid plans)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "baby-print-8x",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/blog-slot-header.svg",
+    "subject": "Full-width header",
+    "purpose": "",
+    "alt": "Full-width header",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "blog-slot-header",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/blog-slot-illustration.svg",
+    "subject": "In-post illustration",
+    "purpose": "",
+    "alt": "In-post illustration",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "blog-slot-illustration",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/blog-slot-social.svg",
+    "subject": "Social share card",
+    "purpose": "",
+    "alt": "Social share card",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "blog-slot-social",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f2f3f2;--surface:#ffffff;--surface-alt:#e9eae8;--text:#1e2430;--text-quiet:#4c545e;--accent:#d0342c;--on-accent:#ffffff;--secondary:#3d4854;--line:#c9cbcb;--radius:14px;--radius-inner:10px;--font-display:'Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'Spline Sans Mono',ui-monospace,monospace}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.015em;line-height:1.15;text-wrap:balance}.ss-tool{background:var(--surface);border-radius:var(--radius);box-shadow:0 10px 30px rgba(30,36,48,.10)}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-inner);background:var(--surface-alt)} .ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:#fdeeed}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);min-height:48px;font-weight:600}.ss-primary:hover{background:#b92b24}.ss-primary:active{transform:scale(.97)}.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}.ss-secondary{background:var(--surface);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-inner);min-height:48px}.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}a:focus-visible,button:focus-visible,.ss-drop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.split-line{width:3px;background:var(--accent)}.ss-tool [data-dimension]{font-family:var(--font-mono);font-variant-numeric:tabular-nums}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "browser-upscale",
-      "contact-form"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "image-upscale"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap"],
   "ogImage": "/images/hero-lighttable.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Image Upscaler",
-          "href": "/"
-        },
-        {
-          "label": "How It Works",
-          "href": "/how-it-works/"
-        },
-        {
-          "label": "AI blog post images",
-          "href": "/ai-blog-post-image-generator/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund and Cancel Policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Free enlargement runs on your own device; only a Pro cloud upload is stored, and it is deleted within 24 hours of processing. This site is independent and not affiliated with EZGIF, iLoveIMG, Nero AI, Bigjpg or Upscayl.",
-  "analyticsTags": {
-    "ga4": "G-RCLMFFSV2R",
-    "clarity": "zr3z2ojmiq",
-    "cloudflare": "b0f0f3ade4064c2e80be9603d80a7ea5",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "imageupscaler.dev"
-    }
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Image Upscaler",
+        "href": "/"
+      },
+      {
+        "label": "Free Upscaler",
+        "href": "/free-image-upscaler/"
+      },
+      {
+        "label": "Old Photos",
+        "href": "/ai-baby-god-image-generator/"
+      },
+      {
+        "label": "Blog Images",
+        "href": "/ai-blog-post-image-generator/"
+      },
+      {
+        "label": "How It Works",
+        "href": "/how-it-works/"
+      },
+      {
+        "label": "Resolution Guide",
+        "href": "/increase-image-resolution/"
+      }
+    ]
+  },
+  {
+    "title": "Plans & Support",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Request a Refund",
+        "href": "/refund/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "Increase Image Size Image Upscaler is an independent site and is not affiliated with Bigjpg, ImgUpscaler or Upscale.media. Free enlargement runs entirely in your browser; results depend on your source image."
 }

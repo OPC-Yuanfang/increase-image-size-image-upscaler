@@ -1,0 +1,169 @@
+{
+  "title": "Upscale Images for Blog Posts Free — Enlarge Blog Pictures Online",
+  "description": "Make blog images big enough for full-width layouts and retina screens. Free online enlarger, no sign-up, runs in your browser.",
+  "h1": "Upscale Images for Blog Posts",
+  "heroText": "Your blog theme is wider than the picture you have, so the header looks soft and the post looks cheap. Drop the image in and enlarge it 2x or 4x, right here in the browser, free, with no sign-up. Increase image resolution on the files your post actually needs and keep the page looking sharp.",
+  "ctas": [
+    {
+      "label": "Enlarge my blog image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to increase image resolution",
+      "href": "/increase-image-resolution/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "blog-sizes",
+      "title": "What size a blog image needs",
+      "body": "Modern blog themes render content around 800 pixels wide and full-width headers at twice that, and retina screens draw every pixel twice. A 600 pixel screenshot stretched to a 1,200 pixel column is why your header looks blurry: the file does not have the pixels, so the browser invents them badly.",
+      "table": {
+        "caption": "Common blog image slots and a working target size",
+        "columns": [
+          "Blog image slot",
+          "Working target",
+          "Scale that gets you there"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Full-width header",
+              "1,600 to 2,400 px",
+              "2x or 4x from a small screenshot"
+            ],
+            "status": "working",
+            "recordKey": "blog-slot-header",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "In-post illustration",
+              "1,200 to 1,600 px",
+              "2x from a 600 to 800 px source"
+            ],
+            "status": "working",
+            "recordKey": "blog-slot-illustration",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Social share card",
+              "1,200 by 630 px",
+              "2x, then crop in your editor"
+            ],
+            "status": "working",
+            "recordKey": "blog-slot-social",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "how-it-works-here",
+      "title": "Enlarging without losing the post",
+      "body": "The model behind this tool is [ESRGAN](https://github.com/xinntao/ESRGAN), an open-source super-resolution network that runs on your own machine, so a draft screenshot, a client's product shot or licensed stock never leaves your computer. Enlarge, download the watermark-free result, and drop it into the post where the old file was.",
+      "items": [
+        {
+          "title": "Illustrations and art work too",
+          "body": "Diagrams, line art and anime-style images upscale cleanly, which matters if your blog uses drawn covers rather than photos."
+        },
+        {
+          "title": "Before after comparison",
+          "body": "Open the result beside the original at the same on-screen size before you publish; eyes, text and edges are where the difference shows."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where the honest limit sits",
+      "body": "Enlarging recovers edges and texture, not information the file never contained. A screenshot with illegible 6-pixel UI text will be bigger but still hard to read; a heavily compressed JPEG stays slightly blocky at any scale. For best results feed the tool the largest file you have, and treat the enlargement as the last step, after cropping.",
+      "items": [
+        {
+          "title": "Best source wins",
+          "body": "An original at 800 px beats a screenshot of the same image at 600 px, every time."
+        }
+      ]
+    },
+    {
+      "id": "many-images",
+      "title": "A whole post of images",
+      "body": "One or two pictures a post is free work. When you are refreshing an archive of fifty posts and need batch enlarging or 8x, the paid plans cover it; the plans page has the current limits and prices."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this image enlarger free for blog work?",
+      "answer": "Yes for single images: the tool runs free in your browser with no sign-up and downloads without a watermark, at 2x or 4x. Batch enlarging many files at once belongs to the paid plans."
+    },
+    {
+      "question": "Which format should I publish?",
+      "answer": "PNG for screenshots and line art, where sharp edges matter; JPEG for photographs, where the smaller file helps page speed. Enlarge first, then export the format you publish in."
+    },
+    {
+      "question": "Does upscaling help Google image search rankings?",
+      "answer": "Enlarging itself is not a ranking trick. What helps is serving images large enough for the layout, with descriptive alt text and fast-loading files; this tool fixes only the size and sharpness part."
+    },
+    {
+      "question": "Will my images be uploaded anywhere?",
+      "answer": "No. The enlargement runs in your browser, so draft screenshots and client material stay on your machine and are never sent to a server."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Increase Image Size Image Upscaler",
+        "url": "https://imageupscaler.dev/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this image enlarger free for blog work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for single images: the tool runs free in your browser with no sign-up and downloads without a watermark, at 2x or 4x. Batch enlarging belongs to the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which format should I publish?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PNG for screenshots and line art, JPEG for photographs. Enlarge first, then export the format you publish in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does upscaling help Google image search rankings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enlarging itself is not a ranking trick; serving layout-appropriate images with alt text helps. This tool fixes the size and sharpness part."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my images be uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The enlargement runs in your browser, so files stay on your machine."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

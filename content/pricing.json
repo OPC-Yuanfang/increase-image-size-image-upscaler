@@ -1,38 +1,12 @@
 {
-  "title": "Pricing — Increase Image Size / Image Upscaler",
-  "description": "Free browser enlargement up to 8x, or Pro for bigger files, stronger AI and 120 cloud generations a month. Cancel anytime.",
-  "h1": "Pricing",
-  "heroText": "The free path finishes most jobs on your own device, and Pro exists for the ones that need a bigger file, a stronger model or more speed. New customers get a first-month offer, shown on the Pro card below. Not sure you need a plan? Enlarging an image costs nothing on the free browser path — see the [free image upscaler](/free-image-upscaler/) guide.",
+  "title": "Increase Image Size Image Upscaler Pricing & Plans",
+  "description": "Free 2x/4x upscaling with no sign-up. Pro at $9 a month adds batch, 8x and ZIP download; Studio at $19.90 adds 40-image batches and 100 MB files. Yearly saves 17%.",
+  "h1": "Pricing for the image enlarger",
+  "heroText": "Plans for whoever enlarges images often — creators, small sellers and stores. The free tier keeps the single-image basics; the paid tiers add batch runs, bigger files and 8x. Prices below show monthly billing; yearly costs less.",
   "ctas": [
     {
-      "label": "Get Pro — $7 first month, then $15/month",
-      "href": "/api/pay/checkout?plan=pro",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "waffo"
-    },
-    {
-      "label": "Get Pro annual — $13.25/month, billed $159 yearly",
-      "href": "/api/pay/checkout?plan=pro-annual",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "waffo"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Refund Policy",
-      "href": "/refund-policy/",
-      "primary": false
-    },
-    {
-      "label": "Home",
-      "href": "/",
+      "label": "Start with the free upscaler",
+      "href": "/free-image-upscaler/",
       "primary": false
     }
   ],
@@ -40,163 +14,217 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "",
+      "body": "Every tier, monthly or yearly, runs on your own device — nothing is uploaded on any plan.",
       "items": [
         {
-          "title": "Free",
-          "body": "For most single photos: the whole enlargement range runs in your browser, with a before-and-after comparison on the page. Nothing to install, no account, no monthly count."
+          "title": "Free — $0",
+          "body": "Enlarge one image at a time to 2x or 4x, no sign-up, no watermark, files up to 5 MB, PNG or JPG download, before/after view. The basics stay free permanently."
         },
         {
-          "title": "Pro monthly",
-          "body": "Everything the Pro card above lists — billed month to month. Cancel anytime; the refund terms sit beside the Pro card."
+          "title": "Pro — $9 a month",
+          "body": "For creators who enlarge a few images a week: batch up to 10 images, upscale to 8x, files up to 25 MB, all results in one ZIP download, priority spot in your device's processing queue."
         },
         {
-          "title": "Pro annual",
-          "body": "Everything in Pro at a lower rate over the year: one payment covers twelve months. Choose it with the Annual option beside the Pro card above."
+          "title": "Pro yearly — $7.50 a month",
+          "body": "Same Pro entitlements, billed $90 once a year. Save 17% against monthly billing."
+        },
+        {
+          "title": "Studio — $19.90 a month",
+          "body": "For store owners and heavy batches: up to 40 images per run, files up to 100 MB — scans and camera originals — top of the queue on your device, and email support."
+        },
+        {
+          "title": "Studio yearly — $16.58 a month",
+          "body": "Same Studio entitlements, billed $199 once a year. Save 17% against monthly billing."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What differs",
-      "body": "One row per difference, so the choice is quick.",
+      "title": "What differs between the tiers",
+      "body": "One row per difference; everything else is the same on every tier.",
       "table": {
-        "caption": "Free compared with Pro",
+        "caption": "Free, Pro and Studio side by side",
         "columns": [
           "Free",
-          "Pro"
+          "Pro",
+          "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Runs",
-              "In your browser",
-              "In the cloud"
+              "Batch images per run",
+              "1",
+              "10"
             ],
             "status": "working",
-            "recordKey": "cmp-runs",
-            "observedAt": "2026-12-05"
+            "observedAt": "2026-12-28"
           },
           {
             "cells": [
-              "Monthly generations",
-              "No monthly count on your device",
-              "120 a month"
+              "Maximum scale",
+              "4x",
+              "8x"
             ],
             "status": "working",
-            "recordKey": "cmp-generations",
-            "observedAt": "2026-12-05"
+            "observedAt": "2026-12-28"
           },
           {
             "cells": [
-              "Upload size",
-              "Up to 20MB",
-              "Up to 100MB"
+              "Maximum file size",
+              "5 MB",
+              "25 MB"
             ],
             "status": "working",
-            "recordKey": "cmp-upload",
-            "observedAt": "2026-12-05"
+            "observedAt": "2026-12-28"
           },
           {
             "cells": [
-              "Input pixels",
-              "Limited by your device's memory",
-              "Up to 4000 × 4000"
-            ],
-            "status": "working",
-            "recordKey": "cmp-input",
-            "observedAt": "2026-12-05"
-          },
-          {
-            "cells": [
-              "Face enhancement",
-              "No",
+              "ZIP download",
+              "—",
               "Yes"
             ],
             "status": "working",
-            "recordKey": "cmp-face",
-            "observedAt": "2026-12-05"
+            "observedAt": "2026-12-28"
           },
           {
             "cells": [
-              "Queue",
-              "None, it starts at once",
-              "Priority queue"
+              "Queue priority",
+              "—",
+              "Priority"
             ],
             "status": "working",
-            "recordKey": "cmp-queue",
-            "observedAt": "2026-12-05"
+            "observedAt": "2026-12-28"
           },
           {
             "cells": [
-              "Save the result to your device",
-              "No — that is a Pro benefit",
-              "Yes"
+              "Email support",
+              "—",
+              "—"
             ],
             "status": "working",
-            "recordKey": "cmp-download",
-            "observedAt": "2026-12-11"
-          },
-          {
-            "cells": [
-              "Batch upscaling",
-              "No",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-batch",
-            "observedAt": "2026-12-11"
+            "observedAt": "2026-12-28"
           }
         ],
-        "lastCheckedAt": "2026-12-05"
+        "lastCheckedAt": "2026-12-28"
       }
     },
     {
-      "id": "trust",
-      "title": "Secure checkout",
-      "body": "Payments are taken by Waffo, a hosted payment provider: card details never touch this site's servers. Cancel anytime from the billing portal (the Manage subscription control below); the refund terms are in the FAQ below."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The questions buyers ask before checkout. Refund details live on the [refund and cancellation policy](/refund-policy/) page."
+    },
+    {
+      "id": "cta",
+      "title": "Start free, upgrade when the batches grow",
+      "body": "Try the [free upscaler](/free-image-upscaler/) first — no account, nothing uploaded. Cards and wallet methods are handled by the hosted checkout at payment; card details never reach this site."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to buy Pro?",
-      "answer": "No. Sign-in comes with buying: checkout creates your account as part of the purchase, so there is nothing to register beforehand."
+      "question": "How does billing work?",
+      "answer": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time."
     },
     {
-      "question": "How do I cancel Pro?",
-      "answer": "Open the billing portal — the Manage subscription control on this page, just below the plan cards (your account menu has the same control) — and cancel there. The plan stays active until the end of the period you have paid for; after that nothing renews and nothing is charged again."
-    },
-    {
-      "question": "Do unused generations roll over?",
-      "answer": "No. The month's cloud generations are for that month, and the count resets at the start of the next billing cycle."
+      "question": "What happens if I cancel?",
+      "answer": "Your batch, 8x, large-file and ZIP features stay active until the end of the period you already paid for, then the plan returns to the free tier. The free single-image enlargement never changes."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "If a charge went wrong or the service did not work for you, write to us through the contact form within 14 days of the charge and we will refund it if the allowance that charge covers is still unused. Cancelling stops all future charges."
+      "answer": "Refunds follow the [refund and cancellation policy](/refund-policy/): request one through the [contact page](/contact/) with the email on the purchase and roughly when you paid. The hosted checkout states any tax before payment."
     },
     {
-      "question": "What happens when the month's generations run out?",
-      "answer": "The site tells you plainly that the month's allowance is used. You can wait for the next cycle or go back to the free browser path, which still works as always."
+      "question": "Which payment methods work?",
+      "answer": "Cards and the wallet methods the hosted checkout offers, such as Apple Pay and Google Pay. Card details are handled by the payment provider and never reach this site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Increase Image Size Image Upscaler Pro",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://imageupscaler.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://imageupscaler.dev/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size Image Upscaler",
+        "url": "https://imageupscaler.dev/pricing/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
         "offers": [
           {
             "@type": "Offer",
-            "price": "15.00",
-            "priceCurrency": "USD",
-            "name": "Pro monthly"
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "price": "159.00",
+            "name": "Pro",
+            "price": "9.00",
             "priceCurrency": "USD",
-            "name": "Pro yearly"
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "90.00",
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "19.90",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "199.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "199.00",
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
           }
         ]
       },
@@ -205,10 +233,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I cancel Pro?",
+            "name": "How does billing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from the billing portal — the Manage subscription control on the pricing page (your account menu has the same control) — and the plan stays active until the end of the paid period."
+              "text": "Monthly plans renew on the same day each month; yearly plans renew once a year. The checkout page shows the exact amount and renewal terms before you pay, and you can cancel at any time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your batch, 8x, large-file and ZIP features stay active until the end of the period you already paid for, then the plan returns to the free tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund and cancellation policy: request one through the contact page with the email on the purchase and roughly when you paid."
             }
           }
         ]
