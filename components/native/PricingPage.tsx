@@ -35,7 +35,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <h3>At a glance</h3>
               <ul className="point-list">
                 <li>Free: 2x and 4x in your browser, no sign-up, one image per run, downloads included</li>
-                <li>Pro: 8x, batch 10 and ZIP, files up to 25 MB — $9 a month or $90 a year</li>
+                <li>Pro: 8x, batch 10 and ZIP, files up to 25 MB — $9 a month (yearly billing below)</li>
                 <li>Studio: batch 40, files up to 100 MB, top priority — $19.90 a month or $199 a year</li>
               </ul>
             </aside>
