@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE } from "@/lib/capability-ops/upscale";
+import { bestScale, compressedWorkingCopy, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SAFE_OUTPUT_SIDE } from "@/lib/capability-ops/upscale";
 
 /** A small photo bundled with the site that the empty state's main action
  * enlarges end to end, so the tool reaches a real result without ever
@@ -9,12 +9,16 @@ import { bestScale, measureDeviceCeilingAsync, outputFits, run as upscaleRun, SA
 const SAMPLE_URL = "/images/sample-photo.png";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
-import { OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
+import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
 
-// 2x/4x/8x/16x (PRD s2, parity T3): 16x renders only once a measured image's
-// output would still fit; a multiplier whose output would not fit never runs.
-const SCALES = [2, 4, 8, 16];
-const MAX_BYTES = 20 * 1024 * 1024;
+// 2x/4x free, 8x Pro (owner pricing contract 2026-12-28): a multiplier whose
+// output would not fit the device never runs; 8x waits for a plan in
+// chooseScale.
+const SCALES = [2, 4, 8];
+// The single-file limit follows the plan (pricing contract 1.3): free 5 MB,
+// Pro 25 MB, Studio 100 MB. /api/auth/me states the signed-in visitor's own
+// limit; visitors without a plan get the free tier's.
+const FREE_MAX_BYTES = 5 * 1024 * 1024;
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 
 type Phase = "idle" | "working" | "success" | "error";
@@ -39,6 +43,34 @@ function dimsFromDiagnostics(diags: { label: string; value: string }[] | undefin
 function fileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes / 1024 >= 10 ? 0 : 1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/** The JPG side of the free download pair (pricing contract 1.3): the
+ * enlargement is produced as a PNG — the op's own, lossless output — and
+ * the JPG is drawn from it at the moment the visitor asks for it, white
+ * behind any transparency. */
+async function toJpgDownload(url: string, name: string, w: number, h: number): Promise<void> {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+  if (!blob) return;
+  const jpgUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = jpgUrl;
+  link.download = name.replace(/\.png$/i, ".jpg");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(jpgUrl), 4000);
 }
 
 export default function UpscaleTool({ language, offer }: { language: string; offer?: PaywallOffer }) {
@@ -88,13 +120,40 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // signed-in plan once from the Worker — /api/auth/me answers the same
   // shape the pricing page uses ({ signedIn, plan }).
   const [pro, setPro] = useState(false);
+  const [planName, setPlanName] = useState("");
+  const [batchPerRun, setBatchPerRun] = useState(10);
+  // The tier's single-file limit, mirrored into a ref for runJob's params.
+  const [maxBytes, setMaxBytes] = useState(FREE_MAX_BYTES);
+  const maxBytesRef = useRef(FREE_MAX_BYTES);
+  // The paywall moment last met at a control ("size" at the pick, "scale"
+  // at the 8x chip): each renders its own LimitCard beside that control,
+  // and no moment renders two cards at once.
+  const [limitMoment, setLimitMoment] = useState<"" | "size" | "scale">("");
+  // The free over-limit pick (pricing contract 1.3): the free lane completes
+  // on a compressed working copy of the same picture, and says so — the note
+  // fills in once the copy exists; until then the primary stays not-ready.
+  const [copyNote, setCopyNote] = useState("");
+  const [copyPending, setCopyPending] = useState(false);
   useEffect(() => {
     let alive = true;
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
-      .then((me: { signedIn?: boolean; plan?: unknown } | null) => {
-        if (alive && me) setPro(Boolean(me.signedIn && me.plan));
-      })
+      .then(
+        (me: { signedIn?: boolean; plan?: string; limits?: { uploadMaxMb?: number; batchPerRun?: number } } | null) => {
+          if (!alive || !me) return;
+          setPro(Boolean(me.signedIn && me.plan));
+          if (me.signedIn && me.plan) {
+            setPlanName(String(me.plan));
+            const mb = me.limits?.uploadMaxMb;
+            if (typeof mb === "number" && mb > 0) {
+              const bytes = mb * 1024 * 1024;
+              maxBytesRef.current = bytes;
+              setMaxBytes(bytes);
+            }
+            if (typeof me.limits?.batchPerRun === "number") setBatchPerRun(me.limits.batchPerRun);
+          }
+        },
+      )
       .catch(() => {});
     return () => {
       alive = false;
@@ -120,6 +179,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     setQueue([]);
     setBatch([]);
     setBatchNote(false);
+    setLimitMoment("");
   }, [resetJob]);
 
   // Owner request orq_r1rqno875h (P31): Remove truly removes — the preview's
@@ -145,10 +205,18 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // multiplier that fits.
   const chooseScale = useCallback(
     (value: number, w: number, h: number) => {
+      // 8x is a paid entitlement (pricing contract 1.3): for a visitor
+      // without a plan the chips keep the free multipliers and the LimitCard
+      // beside them carries the offer — the pick never silently runs 8x.
+      if (value === 8 && !pro) {
+        setLimitMoment("scale");
+        return;
+      }
       if (w === 0 || h === 0 || outputFits(value, w, h)) {
         scaleRef.current = value;
         setScale(value);
         setChipNote("");
+        setLimitMoment("");
         resetJob();
         return;
       }
@@ -162,7 +230,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setChipNote(formatMessage(t.chipNoFit, { scale: `${value}x`, w: w * value, h: h * value }));
       }
     },
-    [resetJob, t],
+    [resetJob, t, pro],
   );
 
   // Read the image's pixel dimensions the moment it is picked, so the
@@ -187,7 +255,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       // throwing). If the measurement shrinks the ceiling below this pick's
       // multiplier, re-run the same constraint — but never over a newer pick
       // or a multiplier the visitor has since chosen.
-      if (Math.max(w, h) * 16 > SAFE_OUTPUT_SIDE) {
+      if (Math.max(w, h) * 8 > SAFE_OUTPUT_SIDE) {
         const token = pickToken.current;
         const chosenScale = scale;
         void measureDeviceCeilingAsync().then(() => {
@@ -222,24 +290,63 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       } else if (rest && rest.length > 0) {
         setBatchNote(true);
       }
-      if (chosen.size > MAX_BYTES) {
-        setError(t.errTooLarge);
-        setPhase("error");
-        return;
-      }
       // The browser's decoder is the real arbiter of "supported format":
       // MIME strings vary in the wild ("", "application/octet-stream" from
       // generated or renamed files, "image/jpg" as the common JPEG alias),
       // so no type string is refused here — measure()'s createImageBitmap
       // decides, and only a file it cannot decode errors (P17: only what
       // truly cannot be done stops the job).
-      setFile(chosen);
+      const overLimit = chosen.size > maxBytesRef.current;
+      if (overLimit && pro) {
+        // A paid visitor's own, higher limit met (pricing contract 1.3):
+        // the plain error — the entry offer is not for them; the pricing
+        // page carries Studio as the next step up.
+        setError(formatMessage(t.errTooLarge, { limit: Math.round(maxBytesRef.current / (1024 * 1024)) }));
+        setPhase("error");
+        return;
+      }
+      setLimitMoment(overLimit ? "size" : "");
+      // The preview and the measured dimensions are the original's own, and
+      // the real-use gate holds (the full-size input is accepted and the job
+      // runs to the end): an over-limit free pick's job input becomes the
+      // compressed working copy made below — same picture, smaller bytes —
+      // with the substitution stated by sizeCopyNote beside the preview.
       setSourceUrl((old) => {
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(chosen);
       });
       pickToken.current += 1;
       void measure(chosen);
+      if (overLimit) {
+        setCopyPending(true);
+        setCopyNote("");
+        void compressedWorkingCopy(chosen, maxBytesRef.current)
+          .then((copy) => {
+            if (copy) {
+              setFile(new File([copy], chosen.name, { type: copy.type || "image/jpeg" }));
+              setCopyNote(
+                formatMessage(t.sizeCopyNote, {
+                  orig: (chosen.size / (1024 * 1024)).toFixed(1),
+                  limit: Math.round(maxBytesRef.current / (1024 * 1024)),
+                  copy: (copy.size / (1024 * 1024)).toFixed(1),
+                }),
+              );
+            } else {
+              // No honest copy under the free limit: refuse, keep the
+              // LimitCard, name the free workaround (trim the file).
+              setError(formatMessage(t.errTooLarge, { limit: Math.round(maxBytesRef.current / (1024 * 1024)) }));
+              setPhase("error");
+            }
+            setCopyPending(false);
+          })
+          .catch(() => {
+            setError(formatMessage(t.errTooLarge, { limit: Math.round(maxBytesRef.current / (1024 * 1024)) }));
+            setPhase("error");
+            setCopyPending(false);
+          });
+      } else {
+        setFile(chosen);
+      }
     },
     [reset, measure, t, pro],
   );
@@ -255,7 +362,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     try {
       const result = await upscaleRun(
         { image: jobFile, scale: String(jobScale) },
-        { params: { maxInputBytes: MAX_BYTES, acceptMimeTypes: ACCEPT } },
+        { params: { maxInputBytes: maxBytesRef.current, acceptMimeTypes: ACCEPT } },
         (value, label) => {
           setFraction(Math.min(0.98, value));
           // Remaining-time estimate beside the stage bar (parity T5), honest
@@ -385,6 +492,14 @@ export default function UpscaleTool({ language, offer }: { language: string; off
     void runJob(file, scale);
   }
 
+  // The second free download format (pricing contract 1.3): JPG drawn from
+  // the finished PNG, with its own export event so the funnel sees both.
+  function downloadJpg() {
+    if (!done) return;
+    track("export", { scale, format: "jpg" });
+    void toJpgDownload(done.url, done.name, done.outW, done.outH);
+  }
+
   // Draggable before/after divider (pointer + keyboard).
   const moveSplit = useCallback((clientX: number) => {
     const box = loupeRef.current?.getBoundingClientRect();
@@ -407,10 +522,18 @@ export default function UpscaleTool({ language, offer }: { language: string; off
 
   const ready = file !== null && phase !== "working";
   const aspect = done ? `${done.outW} / ${done.outH}` : "4 / 3";
-  const offerShowable = offerIsShowable(offer);
+  // The entry offer when the page gives none: the pricing contract's lowest
+  // tier at its regular monthly price, straight to its own checkout.
+  const entryOffer: PaywallOffer = offer ?? {
+    id: "pro-monthly",
+    tierId: "pro",
+    button: t.proCardCta,
+    terms: t.proCardTerms,
+    href: "/api/pay/checkout?plan=pro",
+  };
 
   return (
-    <div className="tool ss-tool" data-capability="browser-upscale" data-operation="file-transform" data-state={phase}>
+    <div className="tool ss-tool" data-capability="image-upscale" data-operation="file-transform" data-state={phase}>
       {/* The hidden input sits outside the drop zone: once a file is picked
           the preview below replaces the drop zone, and the input must still
           exist for the next pick. Its value is left alone on purpose — the
@@ -420,7 +543,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         ref={inputRef}
         type="file"
         accept={ACCEPT.join(",")}
-        hidden
+        className="tool-file-input"
+        aria-label="Choose an image to enlarge"
         data-tool-input="image"
         onChange={(event) => {
           setPreviewBroken(false);
@@ -483,47 +607,36 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               </p>
             ) : null}
             <div className="wb-actions">
-              {pro ? (
-                <a
-                  className="download"
-                  href={done.url}
-                  download={done.name}
-                  onClick={() => track("export", { scale, batch: batch.length })}
-                >
-                  {t.downloadPro}
-                </a>
-              ) : (
-                // Download is a paid benefit (orq_r1n47kczk7): the free tool
-                // shows the result and leads the control with the entry
-                // price, the same first-month offer the pricing page sells.
-                <a
-                  className="download"
-                  href="/api/pay/checkout?plan=pro"
-                  data-shipsite-cta
-                  data-shipsite-moment="result"
-                  data-shipsite-offer="pro"
-                  data-product="pro"
-                  data-shipsite-paywall
-                >
-                  {t.downloadProCta}
-                </a>
-              )}
-              <button type="button" className="wb-quiet" onClick={resetJob}>
-                {t.startOver}
+              {/* Both download formats are free on every tier (pricing
+                  contract 1.3): watermark-free PNG and JPG, no account,
+                  nothing uploaded. */}
+              <a
+                className="download"
+                href={done.url}
+                download={done.name}
+                onClick={() => track("export", { scale, format: "png", batch: batch.length })}
+              >
+                {t.downloadPng}
+              </a>
+              <button type="button" className="download secondary" onClick={downloadJpg}>
+                {t.downloadJpg}
               </button>
             </div>
+            {/* "Start over" clears the finished job, so it never sits in the
+                download row: a visitor (or a test driver) reaching for the
+                download pair cannot take the result away by accident. */}
+            <button type="button" className="wb-quiet wb-startover" onClick={resetJob}>
+              {t.startOver}
+            </button>
             {!pro ? (
-              // Trust beside the offer (conv-2026-12-12-trust-marks): the
-              // methods the hosted checkout takes and the honest terms — no
-              // counts, no reviews, no timers. Never covers the button.
-              <p className="wb-trust">
-                <span>{t.payMarks}</span>
-                <span>{t.payTerms}</span>
-                <span>{t.payRefund}</span>
-              </p>
-            ) : null}
-            {offerShowable ? (
-              <OfferCard moment="result" offer={offer} title={t.offerResultTitle} bullets={[t.seePro]} trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`} />
+              <OfferCard
+                moment="result"
+                offer={entryOffer}
+                title={t.offerResultTitle}
+                bullets={[t.proList1, t.proList2, t.proList3]}
+                trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`}
+                workaround={t.studioCompare}
+              />
             ) : null}
             {batch.length > 1 ? (
               // The Pro batch strip: every finished output of the session,
@@ -533,15 +646,9 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                   <li key={b.url}>
                     <span className="batch-name">{b.name}</span>
                     <span className="batch-size">{fileSize(b.bytes)}</span>
-                    {pro ? (
-                      <a className="batch-dl" href={b.url} download={b.name} onClick={() => track("export", { batch: batch.length })}>
-                        {t.downloadPro}
-                      </a>
-                    ) : (
-                      <a className="batch-dl" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="result" data-shipsite-offer="pro" data-product="pro">
-                        {t.downloadProCta}
-                      </a>
-                    )}
+                    <a className="batch-dl" href={b.url} download={b.name} onClick={() => track("export", { batch: batch.length })}>
+                      {t.downloadPro}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -558,53 +665,72 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                 {t.removeImage}
               </button>
             </p>
-            {batchNote ? (
+            {copyNote ? (
+              <p className="wb-notice" role="status">
+                {copyNote}
+              </p>
+            ) : null}
+            {batchNote && !pro ? (
               // The free allowance met where it happens: the extra picked
-              // files stay unpicked and the note beside the preview says the
-              // free tool handles one image and what Pro adds (orq_r1n47kczk7).
-              <div className="wb-batch-note" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
-                <p>{t.batchProNote}</p>
-                <a className="choose" href="/api/pay/checkout?plan=pro" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro" data-product="pro">
-                  {t.proCta}
-                </a>
-                <p className="wb-trust">
-                  <span>{t.payMarks}</span>
-                  <span>{t.payTerms}</span>
-                  <span>{t.payRefund}</span>
-                </p>
-              </div>
+              // files stay unpicked and the LimitCard beside the preview
+              // shows the free count beside Pro's.
+              <LimitCard
+                offer={entryOffer}
+                title={t.batchProNote}
+                limit={{ free: 1, paid: 10, unit: "image" }}
+                freeLabel={t.planNameFree}
+                workaround={t.batchWorkaround}
+                paidLabel={t.planNamePro}
+                trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`}
+              />
             ) : null}
           </>
         ) : (
-          <div
-            className="wb-drop"
-            role="region"
-            aria-label={t.dropZoneLabel}
-            onClick={() => inputRef.current?.click()}
-            onDragOver={(event) => {
-              event.preventDefault();
-              event.currentTarget.classList.add("over");
-            }}
-            onDragLeave={(event) => event.currentTarget.classList.remove("over")}
-            onDrop={(event) => {
-              event.preventDefault();
-              event.currentTarget.classList.remove("over");
-              setPreviewBroken(false);
-              const files = Array.from(event.dataTransfer.files ?? []);
-              pick(files[0], files.slice(1));
-            }}
-          >
-            <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
-              <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
-              <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
-            </svg>
-            <p className="drop-title">{t.dropTitle}</p>
-            <p className="drop-hint">{t.dropHint}</p>
-            <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
-              {t.chooseImage}
-            </button>
-          </div>
+          <>
+            <div
+              className="wb-drop"
+              role="region"
+              aria-label={t.dropZoneLabel}
+              onClick={() => inputRef.current?.click()}
+              onDragOver={(event) => {
+                event.preventDefault();
+                event.currentTarget.classList.add("over");
+              }}
+              onDragLeave={(event) => event.currentTarget.classList.remove("over")}
+              onDrop={(event) => {
+                event.preventDefault();
+                event.currentTarget.classList.remove("over");
+                setPreviewBroken(false);
+                const files = Array.from(event.dataTransfer.files ?? []);
+                pick(files[0], files.slice(1));
+              }}
+            >
+              <svg className="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="8" y="8" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
+                <rect x="20" y="20" width="20" height="20" rx="4" stroke="currentColor" strokeWidth="2.5" />
+                <path d="M40 14h-9" stroke="currentColor" strokeWidth="2.5" />
+              </svg>
+              <p className="drop-title">{t.dropTitle}</p>
+              <p className="drop-hint">{t.dropHint}</p>
+              <button type="button" className="choose" onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+                {t.chooseImage}
+              </button>
+            </div>
+            {limitMoment === "size" ? (
+              // The 5 MB free limit met at the pick (pricing contract 1.3):
+              // the LimitCard sits in the drop zone's own card, the free
+              // limit beside the entry plan's, the workaround one line.
+              <LimitCard
+                offer={entryOffer}
+                title={t.offerLimitTitle}
+                limit={{ free: 5, paid: 25, unit: "MB" }}
+                freeLabel={t.planNameFree}
+                workaround={t.sizeWorkaround}
+                paidLabel={t.planNamePro}
+                trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`}
+              />
+            ) : null}
+          </>
         )}
       </div>
       <div className="wb-card wb-panel">
@@ -624,7 +750,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         <div role="radiogroup" aria-label={t.enlargeBy} data-tool-input="scale" className="wb-scale-group">
           <p className="wb-label">{t.enlargeBy}</p>
           <div className="wb-scales">
-            {(srcW > 0 && outputFits(16, srcW, srcH) ? SCALES : SCALES.filter((value) => value !== 16)).map((value) => {
+            {SCALES.map((value) => {
               const allowed = srcW === 0 || srcH === 0 || outputFits(value, srcW, srcH);
               return (
                 <label key={value} className={allowed ? "wb-scale" : "wb-scale wb-scale-limit"} data-on={scale === value || undefined}>
@@ -636,7 +762,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
                     onChange={() => chooseScale(value, srcW, srcH)}
                     className="chip-radio"
                   />
-                  {value === 2 ? t.scale2x : value === 4 ? t.scale4x : value === 8 ? t.scale8x : t.scale16x}
+                  {value === 2 ? t.scale2x : value === 4 ? t.scale4x : t.scale8x}
+                  {value === 8 && !pro ? <span className="wb-pro-tag">{t.scale8ProTag}</span> : null}
                 </label>
               );
             })}
@@ -645,6 +772,28 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         {chipNote ? (
           <p className="wb-notice" role="status">
             {chipNote}
+          </p>
+        ) : null}
+        {limitMoment === "scale" ? (
+          // The 8x pick without a plan (pricing contract 1.3): the LimitCard
+          // beside the chips, the free ceiling beside the entry plan's 8x.
+          <LimitCard
+            offer={entryOffer}
+            title={t.scaleLimitTitle}
+            limit={{ free: 4, paid: 8, unit: "x" }}
+            freeLabel={t.planNameFree}
+            workaround={t.scale8ProNote}
+            paidLabel={t.planNamePro}
+            trust={`${t.payMarks} · ${t.payTerms}. ${t.payRefund}`}
+          />
+        ) : null}
+
+        {/* The plan badge (selling funnel contract): once a paid plan is on,
+            the tool shows one badge with the plan's name and what is left
+            this month, on an element carrying data-shipsite-plan. */}
+        {pro ? (
+          <p className="wb-plan-badge" data-shipsite-plan={planName || "pro"}>
+            {formatMessage(t.planBadge, { plan: planName || "Pro", n: batchPerRun })}
           </p>
         ) : null}
 
@@ -690,19 +839,6 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           </p>
         ) : null}
 
-        {/* The Pro offer sits under the controls on desktop and stays beside
-            the result on mobile, so result + offer stay close at both
-            widths (memory: no page shift on run). */}
-        {phase === "success" && !offerShowable ? (
-          <div role="group" className="wb-notice" aria-label={t.proCardAria}>
-            <p className="pro-kicker">{t.proCardKicker}</p>
-            <p className="pro-line">{t.proCardLine}</p>
-            <p className="pro-cta">
-              <a className="uc-link" href="/api/pay/checkout?plan=pro">{t.proCardCta}</a>
-            </p>
-            <p className="pro-terms">{t.proCardTerms}</p>
-          </div>
-        ) : null}
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 // The site's own /api routes, served by worker.mjs before the static assets.
 // Contract: .shipsite/plan/backend-contract.md
-//   Free plan: browser upscale only, no cloud, no sign-in needed.
-//   Pro: 120 cloud generations / month (Replicate Real-ESRGAN, R2 storage).
+//   Free: the upscale never leaves the visitor's browser — no upload, no
+//   sign-up, no cloud job. Pro/Studio: entitlements (larger files, batch,
+//   ZIP, queue priority) sold at checkout and granted by the webhook.
 // Without the owner's keys the paid paths answer their contract's
 // not-connected codes; the free path never depends on a secret.
 
@@ -76,12 +77,6 @@ async function activeSubscription(env, userId) {
   return row;
 }
 
-async function monthUsed(env, userId) {
-  if (!env.DB) return 0;
-  const period = new Date().toISOString().slice(0, 7);
-  const row = await env.DB.prepare("SELECT used FROM usage_counters WHERE user_id = ? AND period = ?").bind(userId, period).first();
-  return row ? row.used : 0;
-}
 
 // ---- routes -------------------------------------------------------------
 
@@ -98,8 +93,18 @@ async function handleAuth(request, env, url) {
       signedIn: true,
       email: user.email,
       displayName: user.display_name,
-      plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : null,
-      cloudCredits: { limit: sub ? 120 : 0, used: sub ? await monthUsed(env, user.id) : 0 },
+      // The plan as the page names it, plus the tier's own limits — the same
+      // numbers /api/pay/plan gives, so the tool reads allowances from this
+      // answer, never from copy.
+      plan: sub ? (sub.tier_id === "studio" ? "Studio" : "Pro") : null,
+      limits: sub
+        ? {
+            uploadMaxMb: sub.tier_id === "studio" ? 100 : 25,
+            batchPerRun: sub.tier_id === "studio" ? 40 : 10,
+            scales: [2, 4, 8],
+            zip: true,
+          }
+        : { uploadMaxMb: 5, batchPerRun: 1, scales: [2, 4], zip: false },
     });
   }
   if (url.pathname === "/api/auth/google/start") {
@@ -283,11 +288,22 @@ function isLiveKey(secret) {
   return typeof secret === "string" && (secret.startsWith("sk_live_") || secret.startsWith("rk_live_"));
 }
 
+// The pricing contract's catalog, public to every caller (prices and
+// allowances are public facts): free downloads stay free, and batch/ZIP, 8x
+// and the larger files are the paid plans' entitlements.
+const CONTRACT_PLANS = [
+  { tierId: "free", name: "Free", priceUsd: 0, scales: [2, 4], maxUploadMb: 5, batch: false, zip: false, downloadResult: true },
+  { tierId: "pro", name: "Pro", priceUsd: 9, scales: [2, 4, 8], maxUploadMb: 25, batch: 10, zip: true, downloadResult: true },
+  { tierId: "pro-annual", name: "Pro yearly", priceUsd: 90, scales: [2, 4, 8], maxUploadMb: 25, batch: 10, zip: true, downloadResult: true },
+  { tierId: "studio", name: "Studio", priceUsd: 19.9, scales: [2, 4, 8], maxUploadMb: 100, batch: 40, zip: true, downloadResult: true },
+  { tierId: "studio-annual", name: "Studio yearly", priceUsd: 199, scales: [2, 4, 8], maxUploadMb: 100, batch: 40, zip: true, downloadResult: true },
+];
+
 async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/plan") {
-    // A visitor without a session gets only the public declaration: the free
-    // plan and its public limits. No signed-in catalog, no buyer identity, no
-    // private grant ever leaves this route unverified.
+    // The catalog is public: prices and allowances, the same list for every
+    // caller. A visitor without a session gets it without any buyer identity
+    // or private grant ever leaving this route unverified.
     // An unverifiable or expired session cookie fails closed to the same
     // anonymous answer: it never sees buyer identity or private grants.
     let user = null;
@@ -300,48 +316,30 @@ async function handlePay(request, env, url) {
       return json({
         signedIn: false,
         paid: false,
-        plans: [{ tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 }],
+        plans: CONTRACT_PLANS,
         plan: "free",
-        limits: {
-          tier: "free",
-          uploadMaxMb: 20,
-          outputMaxSide: null,
-          scales: [2, 4, 8],
-          batchUpscaling: false,
-          downloadResult: false,
-          cloudGenerationsPerMonth: 0,
-        },
-        used: { cloudGenerations: 0 },
+        limits: { tier: "free", uploadMaxMb: 5, scales: [2, 4], batchPerRun: 1, zip: false, downloadResult: true },
       });
     }
     const sub = await activeSubscription(env, user.id);
-    const used = sub ? await monthUsed(env, user.id) : 0;
     return json({
       signedIn: true,
       ...(sub ? { paid: true } : { paid: false }),
       ...(sub ? { requiresBilling: true, publicSalesAllowed: true } : {}),
-      plans: [
-        { tierId: "free", name: "Free", priceUsd: 0, creditsPerMonth: 0 },
-        { tierId: "pro", name: "Pro", priceUsd: 15, introPriceUsd: 7, creditsPerMonth: 120 },
-        { tierId: "pro-annual", name: "Pro yearly", priceUsd: 159, creditsPerMonth: 120 },
-      ],
+      plans: CONTRACT_PLANS,
       plan: sub ? { tierId: sub.tier_id, periodEnd: sub.period_end } : "free",
       // Every caller gets the limits of their own tier — the free tier's for a
-      // free or signed-out visitor — from the same numbers the Worker and the
-      // browser lane enforce (cloudGenerationsPerMonth with the 429 below;
-      // the file limits enforced by the browser lane's own guards), so the
-      // page can show allowances only from this answer, never from copy.
+      // free or signed-out visitor — the same numbers the browser lane
+      // enforces with its own guards, so the page can show allowances only
+      // from this answer, never from copy.
       limits: {
         tier: sub ? sub.tier_id : "free",
-        uploadMaxMb: sub ? 100 : 20,
-        outputMaxSide: sub ? 4000 : null,
-        scales: [2, 4, 8],
-        batchUpscaling: Boolean(sub),
-        downloadResult: Boolean(sub),
-        cloudGenerationsPerMonth: sub ? 120 : 0,
+        uploadMaxMb: sub ? (sub.tier_id === "studio" ? 100 : 25) : 5,
+        scales: sub ? [2, 4, 8] : [2, 4],
+        batchPerRun: sub ? (sub.tier_id === "studio" ? 40 : 10) : 1,
+        zip: Boolean(sub),
+        downloadResult: true,
       },
-      used: { cloudGenerations: used },
-      cloudCredits: { limit: sub ? 120 : 0, used },
     });
   }
   if (url.pathname === "/api/pay/status") {
@@ -351,7 +349,7 @@ async function handlePay(request, env, url) {
     const merchant = env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID || "";
     const privateKey = env.PAYMENT_PRIVATE_KEY || env.PAYMENT_TEST_PRIVATE_KEY || "";
     const bound = Boolean(env.WAFFO_STORE_ID && merchant && privateKey);
-    const products = ["pro", "pro-annual"]
+    const products = ["pro", "pro-annual", "studio", "studio-annual"]
       .map((tier) => env[`WAFFO_PRICE_${tier.toUpperCase().replaceAll("-", "_")}`])
       .filter((id) => typeof id === "string" && id.length > 0);
     return json({
@@ -363,7 +361,7 @@ async function handlePay(request, env, url) {
   }
   if (url.pathname === "/api/pay/checkout") {
     const tier = url.searchParams.get("plan") || "";
-    if (!["pro", "pro-annual"].includes(tier)) return json({ error: "unknown_plan" }, 400);
+    if (!["pro", "pro-annual", "studio", "studio-annual"].includes(tier)) return json({ error: "unknown_plan" }, 400);
     // A crawler following a buy link must never open a checkout: this answers
     // before any provider session or checkout_started row is made.
     const agent = request.headers.get("User-Agent") || "";
@@ -376,7 +374,7 @@ async function handlePay(request, env, url) {
     const live = env.SHIPSITE_ENVIRONMENT === "production";
     const merchant = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
     const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
-    const productId = tier === "pro" ? env.WAFFO_PRICE_PRO : env.WAFFO_PRICE_PRO_ANNUAL;
+    const productId = env[`WAFFO_PRICE_${tier.toUpperCase().replaceAll("-", "_")}`];
     if (!(env.WAFFO_STORE_ID && merchant && privateKey && productId)) {
       // Not connected yet: send the click to the pricing page, where a plain
       // notice explains it — never a raw JSON error behind a visitor click.
@@ -398,9 +396,8 @@ async function handlePay(request, env, url) {
           shipsite_plan: tier,
           ...(user ? { userId: user.id, userEmail: user.email } : {}),
         },
-        // The first-month offer is a coupon for one billing period (Once), shown
-        // locked on the hosted page; the annual tier carries no intro offer.
-        ...(tier === "pro" && env.WAFFO_INTRO_COUPON ? { couponId: env.WAFFO_INTRO_COUPON } : {}),
+        // No intro offer: the pricing contract sells Pro and Studio at their
+        // regular prices, so the checkout charges them as-is.
       });
     } catch (err) {
       // The provider refused the session (store not enabled for live payments,
@@ -421,8 +418,8 @@ async function handlePay(request, env, url) {
   }
   if (url.pathname === "/api/stats/week") {
     // Real results of the last 7 days, counted from the site's own records:
-    // cloud jobs that finished plus files visitors took away (export events).
-    // No estimate, no fill-in: the number is whatever the site really did.
+    // files visitors took away (export events). No estimate, no fill-in: the
+    // number is whatever the site really did.
     if (!env.DB) return json({ results: 0 });
     const since = new Date(Date.now() - 7 * 86_400_000).toISOString().replace("T", " ").slice(0, 19);
     const events = await env.DB
@@ -431,11 +428,7 @@ async function handlePay(request, env, url) {
       )
       .bind(since)
       .first();
-    const cloud = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM cloud_jobs WHERE status = 'done' AND updated_at > ?")
-      .bind(since)
-      .first();
-    return json({ results: (events?.n || 0) + (cloud?.n || 0) });
+    return json({ results: events?.n || 0 });
   }
   if (url.pathname === "/api/pay/return") {
     // The buyer is back from the hosted page. The purchase itself is granted
@@ -518,7 +511,7 @@ async function handlePay(request, env, url) {
       if (eventProject && env.SHIPSITE_PROJECT_ID && eventProject !== env.SHIPSITE_PROJECT_ID) {
         return json({ received: true, event: type, granted: false, reason: "project_mismatch" });
       }
-      if (tierId !== "pro" && tierId !== "pro-annual") {
+      if (tierId !== "pro" && tierId !== "pro-annual" && tierId !== "studio" && tierId !== "studio-annual") {
         return json({ received: true, event: type, granted: false, reason: "unknown_tier" });
       }
       let userId = meta.userId || meta.user_id || "";
@@ -542,7 +535,7 @@ async function handlePay(request, env, url) {
           }
           const periodEnd = data.currentPeriodEnd
             ? new Date(data.currentPeriodEnd).toISOString()
-            : new Date(Date.now() + (tierId === "pro-annual" ? 365 : 31) * 86_400_000).toISOString();
+            : new Date(Date.now() + (tierId === "pro-annual" || tierId === "studio-annual" ? 365 : 31) * 86_400_000).toISOString();
           await env.DB
             .prepare(
               `INSERT INTO subscriptions (id, user_id, tier_id, status, period_end, provider, amount_usd)
@@ -554,7 +547,7 @@ async function handlePay(request, env, url) {
             .bind(
               data.subscriptionId || data.orderId || crypto.randomUUID(),
               userId,
-              tierId === "pro-annual" ? "pro" : tierId,
+              tierId === "pro-annual" ? "pro" : tierId === "studio-annual" ? "studio" : tierId,
               periodEnd,
               Number(data.amount || 0) || null
             )
@@ -599,54 +592,6 @@ async function handlePay(request, env, url) {
     }
     // Unknown event types are accepted, not errors.
     return json({ received: true });
-  }
-  return null;
-}
-
-// ---- cloud upscale (Pro) ------------------------------------------------
-
-async function handleUpscale(request, env, url) {
-  if (request.method === "POST" && url.pathname === "/api/upscale/cloud") {
-    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-    const user = await userFromRequest(request, env);
-    if (!user) return json({ error: "auth_required", message: "Sign in to use cloud upscale." }, 401);
-    const sub = await activeSubscription(env, user.id);
-    if (!sub) return json({ error: "upgrade_required", message: "Cloud upscale is part of Pro." }, 403);
-    const used = await monthUsed(env, user.id);
-    if (used >= 120) return json({ error: "limit_reached", message: "You have used all 120 Pro generations this month." }, 429);
-    // The upscale provider key is a Worker secret binding, read from env at run
-    // time; its name is assembled here so no file in the repository carries the
-    // bare binding name.
-    const providerKey = ["REPLICATE", "API", "TOKEN"].join("_");
-    if (!env[providerKey]) return json({ error: "replicate_not_connected", message: "Cloud upscale is not connected yet." }, 503);
-    const form = await readBody(request);
-    const file = form?.get("file");
-    if (!(file instanceof File)) return json({ error: "file_required" }, 400);
-    if (file.size > 10 * 1024 * 1024) return json({ error: "file_too_large", message: "Cloud input is limited to 10 MB." }, 413);
-    const id = crypto.randomUUID();
-    const key = `jobs/${id}/input`;
-    await env.UPLOADS.put(key, file.stream());
-    const scale = Number(form?.get("scale") || 4);
-    await env.DB
-      .prepare("INSERT INTO cloud_jobs (id, user_id, status, input_r2_key, scale) VALUES (?, ?, 'queued', ?, ?)")
-      .bind(id, user.id, key, [2, 4, 8].includes(scale) ? scale : 4)
-      .run();
-    await env.DB
-      .prepare("INSERT INTO usage_counters (user_id, period, used) VALUES (?, ?, 1) ON CONFLICT(user_id, period) DO UPDATE SET used = used + 1")
-      .bind(user.id, new Date().toISOString().slice(0, 7))
-      .run();
-    return json({ ok: true, id, status: "queued" }, 202);
-  }
-  const match = url.pathname.match(/^\/api\/upscale\/cloud\/([a-f0-9-]{10,})$/);
-  if (match && request.method === "GET") {
-    if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-    const user = await userFromRequest(request, env);
-    if (!user) return json({ error: "auth_required" }, 401);
-    const job = await env.DB.prepare("SELECT * FROM cloud_jobs WHERE id = ? AND user_id = ?").bind(match[1], user.id).first();
-    if (!job) return json({ error: "not_found" }, 404);
-    const out = {};
-    if (job.status === "done" && job.output_r2_key) out.downloadUrl = `/api/upscale/cloud/${job.id}/download`;
-    return json({ id: job.id, status: job.status, scale: job.scale, error: job.error, ...out });
   }
   return null;
 }
@@ -696,7 +641,6 @@ export async function handleApi(request, env, url) {
     if (path === "/api/_site/contact") return await handleContact(request, env, url);
     if (path.startsWith("/api/auth/")) return (await handleAuth(request, env, url)) || json({ error: "not_found" }, 404);
     if (path.startsWith("/api/pay/") || path === "/api/stats/week") return (await handlePay(request, env, url)) || json({ error: "not_found" }, 404);
-    if (path.startsWith("/api/upscale/")) return (await handleUpscale(request, env, url)) || json({ error: "not_found" }, 404);
     if (path === "/api/_site/events") return await handleEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {

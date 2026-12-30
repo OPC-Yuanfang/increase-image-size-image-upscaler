@@ -25,21 +25,21 @@ export function CheckoutNotice() {
       {billing === "signin" ? (
         <>
           To manage or cancel your subscription, first sign in with the Google account that
-          bought Pro, then open the Manage subscription control below the plan cards.
+          bought the plan, then open the Manage subscription control below the plan cards.
         </>
       ) : billing === "manage" ? (
         <>
           You are signed in. The Manage subscription control below the plan cards opens the
           billing portal for the Google account you are using, where the plan can be changed or
-          cancelled; the plan then stays active until the end of the paid period. If no Pro plan
+          cancelled; the plan then stays active until the end of the paid period. If no paid plan
           is attached to this account yet, <a href="/contact/">leave a note</a> with the email
           address on the receipt and we will find it.
         </>
       ) : (
         <>
-          Online checkout is not connected yet, so paid plans cannot be bought right now. The
+          Online checkout could not start just now — this is on our side, not your card's. The
           free upscaler works in full, and you can{" "}
-          <a href="/contact/">leave a note</a> and we will tell you when Pro opens.
+          <a href="/contact/">leave a note</a> and we will sort it out.
         </>
       )}
     </p>

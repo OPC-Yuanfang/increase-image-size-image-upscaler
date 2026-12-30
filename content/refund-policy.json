@@ -1,30 +1,63 @@
 {
-  "title": "Refund Policy — Increase Image Size Image Upscaler",
-  "description": "Refund Policy for Increase Image Size Image Upscaler: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Increase Image Size Image Upscaler. Practices change only after this page is updated.",
+  "title": "Refund & Cancellation Policy — Increase Image Size Image Upscaler",
+  "description": "How to cancel your Increase Image Size Image Upscaler plan and request a refund. Written in plain words, no small print.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cloud-subscription-cancellation",
-      "title": "Cloud Subscription Cancellation",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask at [hello@imageupscaler.dev](mailto:hello@imageupscaler.dev) or through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "cancel",
+      "title": "Cancelling",
+      "body": "You can cancel a paid plan whenever you want, from your account settings or by writing to us. Cancelling stops the next charge. Your plan keeps working until the end of the period you already paid for, and after that the site returns to the free tool.",
+      "items": [
+        {
+          "title": "Monthly plans",
+          "body": "Cancel before the next renewal date and nothing is charged again. You keep the plan's limits until the paid month ends."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "Cancel stops the renewal a year out. The plan stays active for the months already paid."
+        }
+      ]
     },
     {
-      "id": "refund-eligibility-window",
-      "title": "Refund Eligibility Window",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask at [hello@imageupscaler.dev](mailto:hello@imageupscaler.dev) or through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge went out in error, or a paid plan never did what this site says it does, write to us through the form on the contact page and we will review the refund. Tell us the email address the plan is on, the date of the charge, and what went wrong, so we can find it and fix it quickly.",
+      "items": [
+        {
+          "title": "What helps us review fast",
+          "body": "The account email, the amount and date, and one line on why the plan did not work for you."
+        },
+        {
+          "title": "If you already cancelled",
+          "body": "A renewal that charged after you cancelled is refunded once we can see the cancellation, so cancel before the renewal date shown in your account."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel my subscription?",
+      "answer": "From your account settings, or by writing through the form on the contact page. Cancellation stops the next charge and the plan runs until the end of the period you paid for."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "question": "Will I get my money back?",
+      "answer": "Charges made in error, or charges for a plan that did not do what this site promises, are refunded once we can match them to your account. Write through the contact form with the account email, the charge date and what went wrong."
+    },
+    {
+      "question": "What happens to my plan when I cancel?",
+      "answer": "It stays active until the paid period ends, then the tool returns to its free limits. Nothing you made is deleted."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-05"
+    "name": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size Image Upscaler",
+      "url": "https://imageupscaler.dev/"
+    }
   }
 }

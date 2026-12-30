@@ -7,12 +7,21 @@
     "/images/prints-stack.png",
     "/images/vision-manifest.json",
     "/images/writing-note-laptop.png",
-    "/images/entities/cmp-runs.svg",
-    "/images/entities/cmp-generations.svg",
-    "/images/entities/cmp-upload.svg",
-    "/images/entities/cmp-input.svg",
-    "/images/entities/cmp-face.svg",
-    "/images/entities/cmp-queue.svg"
+    "/images/entities/batch-images-per-run.svg",
+    "/images/entities/maximum-scale.svg",
+    "/images/entities/maximum-file-size.svg",
+    "/images/entities/zip-download.svg",
+    "/images/entities/queue-priority.svg",
+    "/images/entities/email-support.svg",
+    "/images/entities/bigjpg-limits.svg",
+    "/images/entities/upscale-media-limits.svg",
+    "/images/entities/imgupscaler-limits.svg",
+    "/images/entities/baby-print-2x.svg",
+    "/images/entities/baby-print-4x.svg",
+    "/images/entities/baby-print-8x.svg",
+    "/images/entities/blog-slot-header.svg",
+    "/images/entities/blog-slot-illustration.svg",
+    "/images/entities/blog-slot-social.svg"
   ],
   "missing": []
 }

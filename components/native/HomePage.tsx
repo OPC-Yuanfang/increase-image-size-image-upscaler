@@ -1,164 +1,105 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { SectionBody, Prose, WithLinks, type SectionsProps } from "./Sections";
+import { Cards, Closing, HeroTool, Points, Section, inline } from "@/components/Layout";
 import UpscaleTool from "./UpscaleTool";
-import { Infinity as InfinityIcon, Zap, Wand2, Stamp, ShieldCheck, Unlock } from "lucide-react";
+import { WithLinks } from "./Sections";
 import type { NativeRouteProps } from "./registry";
 
-// Why Choose (orq_r14ix4wx1l): one linear cobalt icon per advantage card,
-// same icon-card style as the rest of the site.
-const WHY_ICONS = [InfinityIcon, Zap, Wand2, Stamp, ShieldCheck, Unlock];
-
-// Home: the tool is the first screen — headline, one lead sentence, then the
-// working tool per the approved comp. Sections below answer the questions in
-// the approved copy's order.
+// The home page (approved drawing): one compact h1 line, then the tool — the
+// whole first screen, one bounded white workbench card — with the short
+// answer right under it. Below: the tool's own section, the numbered how-to,
+// the honest limits, the FAQ, and one closing action back to the tool.
+// Nothing sits above the tool but the h1: no banner, no extra upload, no
+// autoplay. The tool itself carries a bundled-sample path, so a visitor can
+// watch a real enlargement land without choosing a file first.
 export default function HomePage({ content, config }: NativeRouteProps) {
-  const heroSentences = (content.heroText ?? "").split(/(?<=\.)\s+/);
-  const lede = heroSentences[0] ?? "";
-  const heroRest = heroSentences.slice(1).join(" ");
-  const sectionsProps: SectionsProps = { sections: content.sections ?? [] };
-  const closingSection = content.sections?.find((s) => s.id === "closing");
-  const ctaLabel = content.ctas?.[0]?.label ?? "Upscale an image now";
-  const sections = (content.sections ?? []).filter((s) => s.id !== "closing");
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader config={config} />
       <main id="main">
-        <section className="toolband" id="workbench" aria-label="Image upscaler">
-          <div className="hero">
-            <h1>{content.h1}</h1>
-            <Prose text={lede} className="lead" />
-          </div>
-          <UpscaleTool language={config.language ?? "en"} />
-        </section>
-        {heroRest ? (
-          <Prose text={heroRest} className="section-lede" />
-        ) : null}
-        {content.sections?.length ? (
-          sections.map((section) => (
-            <section
-              key={section.id}
-              className={section.id === "why-here" ? "section tinted" : "section"}
-              id={section.id}
-              aria-labelledby={`h-${section.id}`}
-            >
-              <h2 id={`h-${section.id}`}>{section.title}</h2>
-              <SectionBody
-                {...sectionsProps}
-                single={section}
-                iconCards={section.id === "why-here" ? WHY_ICONS : undefined}
-                midFigure={
-                  section.id === "how-to-use" ? (
-                    <figure className="scale-figure">
-                      <svg
-                        viewBox="0 0 760 220"
-                        role="img"
-                        aria-label="One pass in the browser: the same pixels read back 8× larger, drawn from the tool's own readback values."
-                      >
-                        <g fill="none" style={{ stroke: "color-mix(in srgb, var(--muted) 45%, transparent)" }} strokeWidth="2">
-                          {Array.from({ length: 16 }).map((_, i) => (
-                            <rect key={`s${i}`} x={20 + (i % 4) * 26} y={40 + Math.floor(i / 4) * 26} width="26" height="26" rx="2" />
-                          ))}
-                          {Array.from({ length: 64 }).map((_, i) => (
-                            <rect key={`b${i}`} x={330 + (i % 8) * 50} y={20 + Math.floor(i / 8) * 44} width="50" height="44" rx="3" style={{ stroke: "var(--line)" }} />
-                          ))}
-                        </g>
-                        <path d="M250 100h56m0 0-14-10m14 10-14 10" style={{ stroke: "var(--accent)" }} strokeWidth="3" />
-                        <text x="55" y="180" style={{ fill: "var(--muted)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="17">800 × 600</text>
-                        <text x="270" y="70" style={{ fill: "var(--accent)" }} fontSize="20" fontWeight="700">×8</text>
-                        <text x="500" y="212" style={{ fill: "var(--muted)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="17">6400 × 4800</text>
-                      </svg>
-                      <figcaption>One pass in the browser: the same pixels read back 8× larger.</figcaption>
-                    </figure>
-                  ) : section.id === "limits" ? (
-                    <figure className="scale-figure">
-                      <svg
-                        viewBox="0 0 760 210"
-                        role="img"
-                        aria-label="Free plan limits beside the Pro cloud lane: 20 MB uploads and no monthly count in the browser; 100 MB uploads, 4000 by 4000 output and 120 cloud generations a month on Pro."
-                      >
-                        <text x="20" y="26" style={{ fill: "var(--text)" }} fontSize="18" fontWeight="600">Upload size</text>
-                        <rect x="20" y="40" width="72" height="26" rx="4" style={{ fill: "color-mix(in srgb, var(--muted) 35%, transparent)" }} />
-                        <text x="100" y="59" style={{ fill: "var(--muted)" }} fontSize="16">Free · 20 MB</text>
-                        <rect x="20" y="76" width="360" height="26" rx="4" style={{ fill: "var(--accent)" }} />
-                        <text x="390" y="95" style={{ fill: "var(--text)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 100 MB</text>
-                        <text x="20" y="140" style={{ fill: "var(--text)" }} fontSize="18" fontWeight="600">Cloud generations</text>
-                        <rect x="20" y="152" width="216" height="26" rx="4" style={{ fill: "var(--accent)" }} />
-                        <text x="246" y="171" style={{ fill: "var(--muted)", fontFamily: "var(--mono)", fontVariantNumeric: "tabular-nums" }} fontSize="16">Pro · 120 a month · output up to 4000 × 4000</text>
-                      </svg>
-                      <figcaption>The two lanes side by side: the browser lane has no monthly count; the cloud lane lifts the upload and output limits.</figcaption>
-                    </figure>
-                  ) : null
-                }
-              />
-            </section>
-          ))
-        ) : null}
-        {content.faq?.length ? (
-          <section className="section" id="faq" aria-labelledby="h-faq">
-            <h2 id="h-faq">Frequently asked questions</h2>
-            <div className="table-wrap">
-              <table className="size-table">
-                <caption>What 2x, 4x and 8x do to a picture</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Original</th>
-                    <th scope="col">2x</th>
-                    <th scope="col">4x</th>
-                    <th scope="col">8x</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">800 × 600</th>
-                    <td>1600 × 1200</td>
-                    <td>3200 × 2400</td>
-                    <td>6400 × 4800</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">500 × 400</th>
-                    <td>1000 × 800</td>
-                    <td>2000 × 1600</td>
-                    <td>4000 × 3200</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">240 × 160</th>
-                    <td>480 × 320</td>
-                    <td>960 × 640</td>
-                    <td>1920 × 1280</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <HeroTool id="tool" title={content.h1} intro={content.heroText}>
+          <UpscaleTool language={config.language || "en"} />
+        </HeroTool>
+        {sections.map((section) => (
+          <Section
+            key={section.id}
+            // The tool's own anchor (#tool) belongs to the first screen; the
+            // draft section about it renders without a duplicate id.
+            id={section.id === "tool" ? undefined : section.id}
+            title={section.title}
+            lead={section.body}
+            aside={
+              section.id === "tool" ? (
+                <figure className="pay-flow">
+                  <svg
+                    viewBox="0 0 720 170"
+                    role="img"
+                    aria-label="The same 800 by 600 pixel photo at three scales: 800 by 600 as given, 1600 by 1200 at 2x, 3200 by 2400 at 4x — enlarged on the device and saved as PNG or JPG."
+                  >
+                    <g fill="none" strokeWidth="2">
+                      <rect x="16" y="70" width="40" height="30" rx="4" style={{ stroke: "var(--line)", fill: "var(--surface)" }} />
+                      <rect x="150" y="52" width="80" height="60" rx="4" style={{ stroke: "var(--accent)", fill: "var(--surface)" }} />
+                      <rect x="324" y="28" width="160" height="120" rx="4" style={{ stroke: "var(--accent)", strokeWidth: "2.5", fill: "var(--surface)" }} />
+                      <path d="M60 85h82m0 0-10-7m10 7-10 7" style={{ stroke: "var(--muted)" }} strokeWidth="2" />
+                      <path d="M234 88h82m0 0-10-7m10 7-10 7" style={{ stroke: "var(--accent)" }} strokeWidth="2.5" />
+                      <path d="M492 88h74m0 0-10-7m10 7-10 7" style={{ stroke: "var(--muted)" }} strokeWidth="2" />
+                      <rect x="574" y="66" width="132" height="44" rx="10" style={{ stroke: "var(--line)", strokeDasharray: "5 5", fill: "var(--surface)" }} />
+                    </g>
+                    <text x="36" y="118" textAnchor="middle" style={{ fill: "var(--muted)" }} fontFamily="var(--mono)" fontSize="12">800×600</text>
+                    <text x="190" y="130" textAnchor="middle" style={{ fill: "var(--accent)" }} fontFamily="var(--mono)" fontSize="13">1600×1200 · 2x</text>
+                    <text x="404" y="166" textAnchor="middle" style={{ fill: "var(--accent)" }} fontFamily="var(--mono)" fontSize="13">3200×2400 · 4x</text>
+                    <text x="640" y="84" textAnchor="middle" style={{ fill: "var(--text)" }} fontSize="13" fontWeight="600">PNG or JPG</text>
+                    <text x="640" y="101" textAnchor="middle" style={{ fill: "var(--muted)" }} fontSize="12">on your device</text>
+                  </svg>
+                  <figcaption>One photo, three scales: the pixels you give, then 2x and 4x — the model fills in edges and texture on your device, and the finished file saves as PNG or JPG.</figcaption>
+                </figure>
+              ) : undefined
+            }
+          >
+            {section.steps?.length ? (
+              <Points ordered items={section.steps.map((step) => ({ title: step.title, text: step.body }))} />
+            ) : null}
+            {section.items?.length ? (
+              <Cards>
+                {section.items.map((item, index) => (
+                  <article className="ss-card" key={item.title ?? index}>
+                    <h3>{item.title}</h3>
+                    <p>{inline(item.body)}</p>
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        ))}
+        {faq.length ? (
+          <Section id="faq" title="Frequently asked questions">
             <div className="faq-list">
-              {content.faq.map((item, i) => (
-                <details key={i}>
-                  <summary>{item.question}</summary>
-                  <WithLinks text={item.answer} />
+              {faq.map((entry) => (
+                <details key={entry.question}>
+                  <summary>{entry.question}</summary>
+                  <WithLinks text={entry.answer} />
                 </details>
               ))}
             </div>
-          </section>
+          </Section>
         ) : null}
-        <section className="section closing" id={closingSection?.id}>
-          <div className="closing-card">
-            <h2>{closingSection?.title ?? ctaLabel}</h2>
-            {closingSection?.body ? <p>{closingSection.body}</p> : null}
-            <a href="#workbench" className="header-cta">
-              {ctaLabel}
-            </a>
-            {content.dateModified ? (
-              <p className="updated-note">
-                Last updated{" "}
-                <time dateTime={content.dateModified}>
-                  {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
-                </time>
-              </p>
-            ) : null}
-          </div>
-        </section>
+        <Closing
+          id="start"
+          title="Enlarge your image now"
+          line="Pick a photo, choose 2x or 4x, and download the finished file — nothing leaves your device."
+          action={
+            <>
+              <a className="ss-primary" href="#tool">Enlarge an image now</a>
+              <span className="closing-links">
+                {(content.ctas ?? []).map((cta) => (
+                  <a key={cta.href} className="quiet-link" href={cta.href}>{cta.label}</a>
+                ))}
+              </span>
+            </>
+          }
+        />
       </main>
       <SiteFooter config={config} />
     </>

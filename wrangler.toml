@@ -23,12 +23,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-40242229-2b6-increase-image.shipsite-preview
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_40242229-2b6"
 WAFFO_STORE_ID = "STO_03D0ZfCNzeI5ZRS2xDn8A4"
-WAFFO_PRICE_PRO = "PROD_4IAiiJAHDYtKYC3KoYBdoD"
-WAFFO_PRICE_PRO_ANNUAL = "PROD_5PxB6kPCtevqxijfFGv6nx"
-# Live coupon (first month $7 on monthly Pro). CPN_2dLRt… is the TEST-mode
-# coupon; coupon ids are environment-scoped, so production must charge with
-# the live id the store issued for the same PRO-INTRO7 offer.
-WAFFO_INTRO_COUPON = "CPN_4JpVNCFmuN4UsQEyPvjTqX"
+WAFFO_PRICE_PRO = "PROD_7co1jhDPs8Y7kMSzjZzWoA"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_3inFJacSyZMJsbhzuETDOS"
+WAFFO_PRICE_STUDIO = "PROD_6JSLjxZbqA8aJzNoRfxIOJ"
+WAFFO_PRICE_STUDIO_ANNUAL = "PROD_4TEC4j3gpSpxQq10CSSC5a"
 
 [env.preview]
 name = "shipsite-site-prj-40242229-2b6-increase-image-preview"
@@ -51,9 +49,10 @@ NEXT_PUBLIC_SITE_URL = "https://prj-40242229-2b6-increase-image.shipsite-preview
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_40242229-2b6"
 WAFFO_STORE_ID = "STO_03D0ZfCNzeI5ZRS2xDn8A4"
-WAFFO_PRICE_PRO = "PROD_4IAiiJAHDYtKYC3KoYBdoD"
-WAFFO_PRICE_PRO_ANNUAL = "PROD_5PxB6kPCtevqxijfFGv6nx"
-WAFFO_INTRO_COUPON = "CPN_2dLRtwha3OPMPnXRHl0cTO"
+WAFFO_PRICE_PRO = "PROD_7co1jhDPs8Y7kMSzjZzWoA"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_3inFJacSyZMJsbhzuETDOS"
+WAFFO_PRICE_STUDIO = "PROD_6JSLjxZbqA8aJzNoRfxIOJ"
+WAFFO_PRICE_STUDIO_ANNUAL = "PROD_4TEC4j3gpSpxQq10CSSC5a"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -85,9 +84,10 @@ NEXT_PUBLIC_SITE_URL = "https://imageupscaler.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_40242229-2b6"
 WAFFO_STORE_ID = "STO_03D0ZfCNzeI5ZRS2xDn8A4"
-WAFFO_PRICE_PRO = "PROD_4IAiiJAHDYtKYC3KoYBdoD"
-WAFFO_PRICE_PRO_ANNUAL = "PROD_5PxB6kPCtevqxijfFGv6nx"
-WAFFO_INTRO_COUPON = "CPN_4JpVNCFmuN4UsQEyPvjTqX"
+WAFFO_PRICE_PRO = "PROD_7co1jhDPs8Y7kMSzjZzWoA"
+WAFFO_PRICE_PRO_ANNUAL = "PROD_3inFJacSyZMJsbhzuETDOS"
+WAFFO_PRICE_STUDIO = "PROD_6JSLjxZbqA8aJzNoRfxIOJ"
+WAFFO_PRICE_STUDIO_ANNUAL = "PROD_4TEC4j3gpSpxQq10CSSC5a"
 
 [[env.production.d1_databases]]
 binding = "DB"

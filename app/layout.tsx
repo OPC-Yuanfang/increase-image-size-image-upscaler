@@ -16,6 +16,8 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // No wrapper element here: children render <html>/<body>. The font variables
+  // go on <html> in PageRenderer via fontVariables.
   return (
     <>
       <AnalyticsTags />

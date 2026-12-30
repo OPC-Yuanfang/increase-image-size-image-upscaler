@@ -1,0 +1,194 @@
+{
+  "title": "Upscale Old Baby Photos Free Online — Enlarge Childhood Pictures",
+  "description": "Turn a blurry scan or a small childhood print into a bigger, clearer picture. Free, online, no sign-up, and it runs in your browser.",
+  "h1": "Upscale Old Baby Photos",
+  "heroText": "That photo is blurry because the original print is small, not because the picture is bad. Drop it in and this tool enlarges it 2x or 4x in your browser, so the picture never leaves your device. No sign-up, and the enlarged download carries no watermark.",
+  "ctas": [
+    {
+      "label": "Enlarge an old photo now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how browser upscaling works",
+      "href": "/how-it-works/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-blurry",
+      "title": "Why old photos blur",
+      "body": "Prints from the film years were tiny: a standard print is about 2 inches tall, and a scanner or phone camera saves it at that size forever. Stretching it with ordinary resizing just makes the blur bigger, because each pixel gets multiplied without any new detail being guessed.",
+      "items": [
+        {
+          "title": "Small source, big wall",
+          "body": "A 600 by 800 pixel scan fills a phone screen fine and looks soft on anything larger."
+        },
+        {
+          "title": "Resize vs rebuild",
+          "body": "A plain resize spreads existing pixels. Super resolution builds in edges and texture the small file never had."
+        }
+      ]
+    },
+    {
+      "id": "how-it-fixes",
+      "title": "How AI super resolution helps",
+      "body": "This site runs [ESRGAN](https://github.com/xinntao/ESRGAN), an open-source super-resolution model, on your own device, so the childhood photo is processed locally and never uploaded. It reads the picture, predicts the fine detail a small print lost, and redraws the image at four times the pixel count with faces, eyes and knitwear coming back into focus.",
+      "items": [
+        {
+          "title": "Detail it can recover",
+          "body": "Edges, hair strands, fabric texture and eye definition, when the source scan is not too damaged."
+        },
+        {
+          "title": "Detail it cannot invent",
+          "body": "A face that is out of focus in the original stays soft. Enlarging sharpens what is there; it does not replace it."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Check it with a before after comparison",
+      "body": "Enlarge the photo, then put the original beside the result before you print anything. The comparison is your proof: if the eyes and the outline of the face look clearly better, the enlargement did its job; if the source was too blurry to begin with, you will see that immediately and save the paper.",
+      "items": [
+        {
+          "title": "A quick test routine",
+          "body": "Enlarge at 4x, view both versions at the same size on screen, and look at eyes and edges first."
+        },
+        {
+          "title": "When 2x beats 4x",
+          "body": "A very small or damaged scan often gives a cleaner print at 2x than a strained 4x."
+        }
+      ]
+    },
+    {
+      "id": "printing",
+      "title": "What you can print with the result",
+      "body": "The enlargement is a bigger file, so the size you can print grows with the scale you pick. These numbers use a common scan size and count 300 pixels per inch, the usual print standard.",
+      "table": {
+        "caption": "Print size you can expect from a 600 by 800 pixel scan",
+        "columns": [
+          "Scale",
+          "Resulting file",
+          "Print size at 300 ppi"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "2x",
+              "1,200 by 1,600 px",
+              "4 x 5 inch"
+            ],
+            "status": "working",
+            "recordKey": "baby-print-2x",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "4x",
+              "2,400 by 3,200 px",
+              "8 x 10 inch"
+            ],
+            "status": "working",
+            "recordKey": "baby-print-4x",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "8x (paid plans)",
+              "4,800 by 6,400 px",
+              "16 x 20 inch"
+            ],
+            "status": "working",
+            "recordKey": "baby-print-8x",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What this does not do",
+      "body": "An upscaler is not a restoration studio. It enlarges and sharpens one photo at a time, in your browser, and it cannot repair cracks, missing corners or water stains, colourise black-and-white pictures, or identify and rebuild faces from other photos. For damaged originals, enlarge what survives and accept the marks: they are part of the picture's age.",
+      "items": [
+        {
+          "title": "Not a photo editor",
+          "body": "No cropping, colour correction or retouching; use your normal editor before or after."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this free, and do I need an account?",
+      "answer": "The tool on the home page is free to use, needs no sign-up, and runs in your browser, so your family photos are never uploaded. The free tool enlarges 2x or 4x; the paid plans add 8x and batch enlarging for a whole album."
+    },
+    {
+      "question": "What should I scan my old prints at?",
+      "answer": "Scan at 300 dpi or higher if the scanner offers it. A cleaner, denser scan gives the model more to work from, and the enlargement keeps that quality instead of magnifying scanner noise."
+    },
+    {
+      "question": "Will it fix a torn or stained photo?",
+      "answer": "No. The tool enlarges and sharpens; it does not repair damage, remove stains or rebuild missing areas. Those need a restoration editor, which is a different job."
+    },
+    {
+      "question": "Can I upscale a picture of a drawing or anime-style art of my child?",
+      "answer": "Yes. The same model handles illustrations and anime art well, and you can upscale anime art and line drawings to 2x or 4x the same way as photographs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Increase Image Size Image Upscaler",
+        "url": "https://imageupscaler.dev/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this free, and do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool is free to use, needs no sign-up, and runs in your browser, so your family photos are never uploaded. The free tool enlarges 2x or 4x; the paid plans add 8x and batch enlarging for a whole album."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I scan my old prints at?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scan at 300 dpi or higher if the scanner offers it. A cleaner scan gives the model more to work from."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it fix a torn or stained photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool enlarges and sharpens; it does not repair damage or rebuild missing areas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upscale a drawing or anime-style art?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The same model handles illustrations and anime art, at 2x or 4x like photographs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

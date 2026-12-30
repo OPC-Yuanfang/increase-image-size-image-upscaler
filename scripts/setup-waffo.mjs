@@ -1,6 +1,8 @@
-// Sets up this site's Waffo catalog: one product per tier (pro $15/mo, pro-annual
-// $159/yr) tagged shipsite_project_id / shipsite_tier_id, plus the $7-first-month
-// intro coupon (USD 8.00 off, one billing period) for the Pro tier.
+// Sets up this site's Waffo catalog: one product per contract tier (pro $9/mo,
+// pro-annual $90/yr, studio $19.90/mo, studio-annual $199/yr) tagged
+// shipsite_project_id / shipsite_tier_id, then archives (inactive) any other
+// product of this project in the store — prices left by an earlier contract —
+// and deactivates the old intro coupon. No intro offer in contract 1.3.
 // Reuses what matches instead of recreating: products are matched on
 // billingPeriod + USD amount within this project's store.
 import { WaffoPancake } from "@waffo/pancake-ts";
@@ -39,15 +41,29 @@ const TIERS = [
     tier: "pro",
     name: "Increase Image Size Pro — Monthly",
     billingPeriod: "monthly",
-    amount: "15.00",
-    description: "Unlimited enlargements, batch upscaling, full-size downloads",
+    amount: "9.00",
+    description: "Batch of 10 with ZIP download, up to 8x, files up to 25 MB, priority in the queue",
   },
   {
     tier: "pro-annual",
     name: "Increase Image Size Pro — Annual",
     billingPeriod: "yearly",
-    amount: "159.00",
-    description: "Unlimited enlargements, batch upscaling, full-size downloads, billed yearly",
+    amount: "90.00",
+    description: "Everything in Pro monthly, billed once a year ($7.50 a month equivalent)",
+  },
+  {
+    tier: "studio",
+    name: "Increase Image Size Studio — Monthly",
+    billingPeriod: "monthly",
+    amount: "19.90",
+    description: "Batch of 40, files up to 100 MB, up to 8x, top of the queue, email support",
+  },
+  {
+    tier: "studio-annual",
+    name: "Increase Image Size Studio — Annual",
+    billingPeriod: "yearly",
+    amount: "199.00",
+    description: "Everything in Studio monthly, billed once a year ($16.58 a month equivalent)",
   },
 ];
 
@@ -70,7 +86,7 @@ for (const t of TIERS) {
     (p) =>
       p.billingPeriod === t.billingPeriod &&
       (p.prices ?? []).some(
-        (pr) => pr.currency === "USD" && String(pr.priceInfo?.amount) === t.amount,
+        (pr) => pr.currency === "USD" && Number(pr.priceInfo?.amount) === Number(t.amount),
       ),
   );
   if (!match) {
@@ -96,32 +112,38 @@ for (const t of TIERS) {
   results[t.tier] = match.id;
 }
 
-// Intro offer: $7 first month on Pro = USD 8.00 off the first billing period.
-// One billing period only (duration once); a promotion code with a per-customer
-// limit of 1 is the new-customer restriction for identified buyers.
-let couponId = env.WAFFO_INTRO_COUPON || "";
-if (!couponId) {
-  const code = "PRO-INTRO7";
-  try {
-    const { coupon } = await client.coupons.create(
-      {
-        storeId,
-        name: "Pro first month $7",
-        code,
-        discount: { type: "fixed_amount", amountOff: { USD: "8.00" } },
-        duration: "once",
-        productIds: [results.pro],
-        promotionCodes: [{ code: "PRO-NEW", restrictions: { perCustomerLimit: 1 } }],
-      },
-      { idempotencyKey: `${project}-pro-intro7` },
-    );
-    couponId = coupon.id;
-    console.log(`created coupon ${code}: ${coupon.id}`);
-  } catch (err) {
-    console.log(`coupon create failed: ${err.message ?? err}`);
+// Archive pass: a product of this project in the store that no contract tier
+// matches (prices left by an earlier contract) is set inactive so nobody can
+// still buy it. Prices are compared as numbers.
+const contract = new Set(TIERS.map((t) => `${t.billingPeriod}:USD:${Number(t.amount)}`));
+for (const p of products) {
+  let meta = p.metadata ?? {};
+  if (typeof meta === "string") {
+    try { meta = JSON.parse(meta); } catch { meta = {}; }
   }
-} else {
-  console.log(`reused coupon ${couponId}`);
+  const price = (p.prices ?? []).find((pr) => pr.currency === "USD");
+  const key = price ? `${p.billingPeriod}:USD:${Number(price.priceInfo?.amount)}` : "";
+  const ours =
+    meta.shipsite_project_id === project || String(p.name || "").startsWith("Increase Image Size");
+  if (!ours || (key && contract.has(key)) || p.status === "inactive") continue;
+  try {
+    await client.subscriptionProducts.updateStatus({ id: p.id, status: "inactive" });
+    console.log(`archived ${p.name}: ${p.id}`);
+  } catch (err) {
+    console.log(`archive failed for ${p.id}: ${err.message ?? err}`);
+  }
+}
+
+// The pricing contract has no intro offer: deactivate any intro coupon this
+// project still carries (permanent; its promotion codes are released too).
+const couponId = env.WAFFO_INTRO_COUPON || "";
+if (couponId) {
+  try {
+    await client.coupons.deactivate({ id: couponId });
+    console.log(`deactivated intro coupon ${couponId}`);
+  } catch (err) {
+    console.log(`coupon deactivate skipped: ${err.message ?? err}`);
+  }
 }
 
 console.log(
@@ -131,11 +153,11 @@ console.log(
     storeId,
     project,
     products: results,
-    couponId,
     wrangler: {
       WAFFO_PRICE_PRO: results.pro,
       WAFFO_PRICE_PRO_ANNUAL: results["pro-annual"],
-      WAFFO_INTRO_COUPON: couponId,
+      WAFFO_PRICE_STUDIO: results.studio,
+      WAFFO_PRICE_STUDIO_ANNUAL: results["studio-annual"],
     },
   }),
 );

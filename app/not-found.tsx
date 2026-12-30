@@ -4,6 +4,7 @@ import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
 import "./frame.css";
 import "./globals.css";
+import { fontVariables } from "./font-variables";
 
 // Why this file exists at all.
 //
@@ -71,14 +72,13 @@ export default function NotFound() {
   const links = siteConfig.nav.filter((item) => item.href !== "/").slice(0, 8);
   const groups = (siteConfig.footerGroups ?? []).filter((group) => group.links?.length);
   return (
-    <html lang={language}>
+    <html lang={language} className={fontVariables}>
       <head>
         <meta charSet="utf-8" />
         <title>{`${copy.title} — ${siteConfig.brandName}`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* A 404 is never indexable; links on it still are. */}
         <meta name="robots" content="noindex, follow" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         {/* Next serializes this tree into every page's React data, so the
             recipe is linked as the same cached file PageRenderer links
             (Beat Maker, 2026-11-18). The page's look is the site's; its

@@ -1,6 +1,6 @@
-// The site's own visual recipe slot. The Optical Cobalt redesign moved every
-// rule into app/globals.css (the Tailwind v4 theme + the site's styles), so
-// this sheet is deliberately empty: PageRenderer links nothing when it is
-// falsy, and the old amber token sheet must never come back — it redefined
-// :root, body, headings and the tool's controls against the approved palette.
-export const recipeStyles: string = "";
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#f2f3f2;--surface:#ffffff;--surface-alt:#e9eae8;--text:#1e2430;--text-quiet:#4c545e;--accent:#d0342c;--on-accent:#ffffff;--secondary:#3d4854;--line:#c9cbcb;--radius:14px;--radius-inner:10px;--font-display:'Onest',system-ui,sans-serif;--font-body:'Onest',system-ui,sans-serif;--font-mono:'Spline Sans Mono',ui-monospace,monospace}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.015em;line-height:1.15;text-wrap:balance}.ss-tool{background:var(--surface);border-radius:var(--radius);box-shadow:0 10px 30px rgba(30,36,48,.10)}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-inner);background:var(--surface-alt)} .ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:#fdeeed}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);min-height:48px;font-weight:600}.ss-primary:hover{background:#b92b24}.ss-primary:active{transform:scale(.97)}.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}.ss-secondary{background:var(--surface);border:2px solid var(--line);color:var(--text);border-radius:var(--radius-inner);min-height:48px}.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}a:focus-visible,button:focus-visible,.ss-drop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.split-line{width:3px;background:var(--accent)}.ss-tool [data-dimension]{font-family:var(--font-mono);font-variant-numeric:tabular-nums}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}";

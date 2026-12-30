@@ -1,197 +1,91 @@
 {
-  "title": "Increase Image Size / Image Upscaler — AI Image Upscaler Online Free, up to 8x",
-  "dateModified": "2026-12-12",
-  "description": "Enlarge a photo up to 8x right in your browser. Free, no sign-up, nothing is uploaded — compare the result on the page, and Pro saves it.",
-  "h1": "AI Image Upscaler Online Free",
-  "heroText": "Drop in a small photo and get a bigger, sharper version of it without leaving this page. The upscaling runs on your own device, so nothing is uploaded, there is no sign-up and no queue, and you compare the result before and after right here. You choose the size — and when you want to take the file away, or need a bigger file or face enhancement, the paid Pro plan saves it and handles that in the cloud.",
+  "title": "Increase Image Size Image Upscaler — Free, No Sign-Up",
+  "description": "Free image upscaler that runs in your browser: increase image size 2x or 4x with no sign-up and no upload. Paid plans add batch runs, 8x and larger files.",
+  "h1": "Increase Image Size Image Upscaler — Free, Right in Your Browser",
+  "heroText": "Drop in a photo and this image upscaler increases its size 2x or 4x right in your browser. Nothing is uploaded, there is no sign-up and no monthly count, and the result downloads watermark-free as PNG or JPG. Paid plans add batch runs, 8x and larger files — [see the plans](/pricing/). For the method behind the result, start with [how it works](/how-it-works/).",
   "ctas": [
     {
-      "label": "Upscale an image now",
-      "href": "/",
+      "label": "Enlarge an image free",
+      "href": "/free-image-upscaler/",
       "primary": true
     },
     {
-      "label": "Refund and cancel policy",
-      "href": "/refund-policy/",
-      "primary": false
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/",
-      "primary": false
-    },
-    {
-      "label": "Privacy Policy",
-      "href": "/privacy/",
-      "primary": false
-    },
-    {
-      "label": "Terms of Service",
-      "href": "/terms/",
+      "label": "Compare plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-to-use",
-      "title": "How to enlarge an image",
-      "body": "Three decisions stand between you and a bigger picture: the file, the multiplier, and taking the result away. Everything else the tool decides for you.",
+      "id": "tool",
+      "title": "Enlarge one image now",
+      "body": "The tool sits above. Pick an image up to 5 MB, choose 2x or 4x, and download the finished file as PNG or JPG. Processing happens on your device, so the picture never leaves it.",
+      "items": [
+        {
+          "title": "2x for screens, 4x for print",
+          "body": "Double the pixels for web use and store listings; 4x when a small photo has to hold up printed or heavily cropped."
+        },
+        {
+          "title": "A before/after view",
+          "body": "Slide between the original and the enlarged result to check faces, text and edges before you save anything."
+        },
+        {
+          "title": "Free means free",
+          "body": "No sign-up, no watermark, no monthly count. The enlarged image is yours to use, commercially included."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to increase image size",
+      "body": "Three steps, the same for a product shot, a scan or a screenshot.",
       "steps": [
         {
-          "title": "Choose your image",
-          "body": "Pick a photo from your device — a product shot, a profile picture or an old scan. Up to 20MB, in JPG, PNG or WebP."
+          "title": "Pick your image",
+          "body": "Drag the photo in or choose a file. The free tier takes anything up to 5 MB: phone screenshots, product shots, scans of old prints."
         },
         {
-          "title": "Pick the size",
-          "body": "Choose 2x, 4x or 8x. The original pixel count times the multiplier is the size you end up with."
+          "title": "Choose 2x or 4x",
+          "body": "2x suits web pages and e-commerce listings. 4x suits printing or cropping. The model fills in edges and texture; it does not add content that was never in the photo."
         },
         {
-          "title": "Compare before and after",
-          "body": "The original and the enlarged version sit side by side, so you can check faces, text and edges before you commit."
-        },
-        {
-          "title": "Save it with Pro",
-          "body": "The before-and-after comparison stays free on the page. Saving the enlarged image to your device is part of Pro: no watermark, no account — $7 for your first month, then $15/month."
+          "title": "Compare, then download",
+          "body": "Use the before/after view to check the result, then save the file. If it is still too soft for your use, the guide on [how to increase image resolution](/increase-image-resolution/) covers what else to try."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What free and Pro each do",
-      "body": "The free path runs entirely in your browser, which keeps it private but bounds it by your device. The Pro plan runs those jobs on a cloud server instead, for the ones a phone or laptop cannot finish.",
+      "title": "Where the free tier ends",
+      "body": "Free stays single-image and 4x — already wider than most: [Bigjpg](https://bigjpg.com/) caps its free plan at 20 images a month (read 2026-12-28), and [ImgUpscaler](https://www.imgupscaler.com/pricing/) runs ads on its free tier (read 2026-12-28). Paid plans here remove those ceilings.",
       "items": [
         {
-          "title": "Free, on your device",
-          "body": "",
-          "points": [
-            "2x, 4x and 8x, files up to 20MB",
-            "No watermark, before-and-after comparison on the page",
-            "No sign-in, no monthly count"
-          ]
+          "title": "Pro, $9 a month",
+          "body": "Batches of up to 10 images per run, upscale to 8x, files up to 25 MB, priority in the processing queue, and one ZIP download."
         },
         {
-          "title": "Pro, in the cloud",
-          "body": "",
-          "points": [
-            "Saving your results, batch upscaling, face enhancement in the cloud",
-            "Uploads up to 100MB, inputs up to 4000x4000 pixels",
-            "120 generations a month, priority queue",
-            "[See the plans](/pricing/)"
-          ]
-        },
-        {
-          "title": "The honest boundary",
-          "body": "",
-          "points": [
-            "Very large free jobs are bounded by your device memory",
-            "8x on a big original can take a while on an older phone"
-          ]
+          "title": "Studio, $19.90 a month",
+          "body": "Batches of up to 40 images per run, files to 100 MB — scans and camera originals — the highest processing priority, and email support."
         }
       ]
-    },
-    {
-      "id": "why-here",
-      "title": "Why this one finishes the job",
-      "body": "Most free online upscalers cap the free tier hard, and those caps are exactly where a one-off job stalls. Increase Image Size / Image Upscaler runs its browser path free of those caps: no monthly count, no queue before you see anything, and real enhancement rather than a plain stretch.",
-      "image": {
-        "src": "/images/hero-lighttable.png",
-        "alt": "Photographic slide mounts lie on a dark wooden surface with a vintage film camera out of focus in the background.",
-        "caption": "Enlarging is a craft: the browser path rebuilds detail with Real-ESRGAN instead of stretching pixels."
-      },
-      "items": [
-        {
-          "title": "No monthly image count",
-          "body": "Some free tiers allow only around 20 images a month before asking for payment; Bigjpg's free tier caps uploads at 10MB and 3000×3000px and offers 2x, 4x and 8x with queued processing ([bigjpg.com](https://bigjpg.com), read 2026-12-05). Here the browser path has no monthly count."
-        },
-        {
-          "title": "No queue before you see anything",
-          "body": "Free tiers of cloud upscalers put you in a slow queue because every job costs the site money. This site's free path uses your own hardware instead, so it starts when you click."
-        },
-        {
-          "title": "Real enhancement, not just stretching",
-          "body": "A pure resizer such as EZGIF's enlarge tool stretches pixels without adding detail ([ezgif.com](https://ezgif.com/enlarge-image), read 2026-12-05). The enhancer here runs the open-source Real-ESRGAN neural model in your own browser — on your GPU where WebGPU is available, with an automatic CPU fallback — so edges and detail are rebuilt rather than stretched, and Pro adds face enhancement in the cloud."
-        },
-        {
-          "title": "No watermark, on the page or in the file",
-          "body": "Nothing this tool produces carries a watermark or a logo burned into the corner — the free on-page result and Pro's saved files alike, full-size in PNG, JPG or WebP: the tool's real output, not a preview."
-        },
-        {
-          "title": "Your photo never leaves your device",
-          "body": "Free-path images are never uploaded: the enlargement runs on your own hardware, so the picture stays on your machine from start to finish. Only the Pro cloud lane receives a file, and only when you send one there."
-        },
-        {
-          "title": "No account needed to try it",
-          "body": "There is no sign-up between you and the result: open the page, choose a photo, pick a scale and compare it here. Saving the file takes Pro, whose plans wait on the pricing page for when a job truly needs more."
-        }
-      ]
-    },
-    {
-      "id": "scale-guide",
-      "title": "What 2x, 4x and 8x each fit",
-      "body": "Whatever route you take, the choice ends the same way: how far to push the pixels. Match the multiplier to where the image will be shown, not to the biggest number on the button — the higher the multiple, the more the result interprets rather than preserves.",
-      "table": {
-        "caption": "Which multiple suits which job",
-        "columns": [
-          "Scale",
-          "Fits",
-          "Why"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "2x",
-              "Web use, social posts, older photos",
-              "Doubles each side and restores what compression softened, without inventing much detail."
-            ]
-          },
-          {
-            "cells": [
-              "4x",
-              "Wallpapers, presentations, small prints",
-              "Enough pixels for a full-screen background or an A4 print at normal viewing distance."
-            ]
-          },
-          {
-            "cells": [
-              "8x",
-              "Small sources only: avatars, icons, crops",
-              "The fewer original pixels there are, the more the enlargement interprets — judge it in the comparison before you commit."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "privacy-note",
-      "title": "Your photos stay yours",
-      "body": "On the free path the enlargement runs inside your browser and no copy of your image reaches any server. Only the Pro cloud lane uploads a file, and the [privacy policy](/privacy/) explains exactly what happens to it."
-    },
-    {
-      "id": "closing",
-      "title": "Ready when you are",
-      "body": "One sentence more would be one too many."
     }
   ],
   "faq": [
     {
-      "question": "Is this image upscaler really free?",
-      "answer": "Yes — Increase Image Size / Image Upscaler charges nothing for enlarging 2x to 8x and the before-and-after comparison, and it needs no account, because the work runs on your own device. The paid part is Pro: saving the result to your device, batch upscaling, files up to 100MB, face enhancement and 120 generations a month."
+      "question": "Is it really free, with no account?",
+      "answer": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the enlargement runs in your browser. Paid plans exist for batch work, 8x and bigger files, not for the basics. The [free upscaler page](/free-image-upscaler/) lists exactly what that includes."
     },
     {
-      "question": "Do my photos get uploaded anywhere?",
-      "answer": "Not on the free path. The enlargement runs inside your browser, so the image stays on your device and no server receives a copy. Only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing. The [privacy policy](/privacy/) covers how the Pro cloud lane handles uploaded files."
+      "question": "Does quality actually improve, or is it just stretched?",
+      "answer": "It improves, within limits. The model is trained to reconstruct the edges and textures a plain stretch loses, so small photos gain usable detail. It cannot invent sharpness a tiny source never had — a 200-pixel thumbnail stays soft. Judge your own image with the before/after view."
     },
     {
-      "question": "How large can my image be?",
-      "answer": "The free browser path takes files up to 20MB in JPG, PNG or WebP. Pro raises this to uploads of 100MB and input images of up to 4000x4000 pixels."
+      "question": "Can I upscale in Photoshop instead?",
+      "answer": "You can: Photoshop's Preserve Details 2.0 enlarges with its own interpolation, and results on very small images stay soft. It needs a subscription and a manual workflow. This tool runs the same kind of enlargement through a super-resolution model, free, in one step."
     },
     {
-      "question": "What does 2x, 4x and 8x mean?",
-      "answer": "It is how many times wider and taller the result becomes. A 500x400 picture at 4x comes out 2000x1600. Larger multipliers give more pixels to work with but cannot invent detail that a very small original never contained."
-    },
-    {
-      "question": "The enlarged image comes out blurry — what now?",
-      "answer": "Blur almost always traces to the source file, not the scale you picked. The quick checks, and what to try at each multiple, are in the guide's section on [blurry results](/how-it-works/#common-problems)."
+      "question": "What does it not do?",
+      "answer": "It enlarges still images only — no video, no shrinking or format conversion, and it does not generate new content. Output is for your own material; you are responsible for having the rights to the file you enlarge."
     }
   ],
   "schema": {
@@ -200,8 +94,10 @@
       {
         "@type": "SoftwareApplication",
         "name": "Increase Image Size Image Upscaler",
+        "url": "https://imageupscaler.dev/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
+        "operatingSystem": "Web browser",
+        "description": "Browser-based image upscaler that increases image size 2x or 4x without uploading the file. Paid plans add batch processing, 8x and larger files.",
         "offers": [
           {
             "@type": "Offer",
@@ -212,14 +108,30 @@
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "15.00",
-            "priceCurrency": "USD"
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
           },
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "159.00",
-            "priceCurrency": "USD"
+            "name": "Studio",
+            "price": "19.90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "19.90",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
           }
         ]
       },
@@ -228,18 +140,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this image upscaler really free?",
+            "name": "Is it really free, with no account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enlarging 2x to 8x and the before-and-after comparison cost nothing and need no account, because the work runs on your own device. Saving the result to your device and the bigger jobs are Pro."
+              "text": "Yes. The single-image 2x and 4x enlargement needs no sign-up and has no monthly count, because the enlargement runs in your browser. Paid plans exist for batch work, 8x and bigger files, not for the basics."
             }
           },
           {
             "@type": "Question",
-            "name": "Do my photos get uploaded anywhere?",
+            "name": "Does quality actually improve, or is it just stretched?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on the free path. Only a Pro cloud generation uploads a file, and that file is deleted within 24 hours of processing."
+              "text": "It improves, within limits. The model is trained to reconstruct the edges and textures a plain stretch loses, so small photos gain usable detail. It cannot invent sharpness a tiny source never had."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upscale in Photoshop instead?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can: Photoshop's Preserve Details 2.0 enlarges with its own interpolation, and results on very small images stay soft. This tool runs the same kind of enlargement through a super-resolution model, free, in one step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does it not do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It enlarges still images only — no video, no shrinking or format conversion, and it does not generate new content. You are responsible for having the rights to the file you enlarge."
             }
           }
         ]
