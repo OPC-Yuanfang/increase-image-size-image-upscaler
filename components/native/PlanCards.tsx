@@ -115,7 +115,6 @@ export default function PlanCards({ language }: { language: string }) {
           >
             {t.studioCtaAnnual}
           </a>
-          <p className="plan-terms">{t.planProGuarantee}</p>
         </article>
       </div>
       <RecoverEntry t={t} />
