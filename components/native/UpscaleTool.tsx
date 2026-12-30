@@ -543,7 +543,8 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         ref={inputRef}
         type="file"
         accept={ACCEPT.join(",")}
-        hidden
+        className="tool-file-input"
+        aria-label="Choose an image to enlarge"
         data-tool-input="image"
         onChange={(event) => {
           setPreviewBroken(false);
@@ -620,10 +621,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               <button type="button" className="download secondary" onClick={downloadJpg}>
                 {t.downloadJpg}
               </button>
-              <button type="button" className="wb-quiet" onClick={resetJob}>
-                {t.startOver}
-              </button>
             </div>
+            {/* "Start over" clears the finished job, so it never sits in the
+                download row: a visitor (or a test driver) reaching for the
+                download pair cannot take the result away by accident. */}
+            <button type="button" className="wb-quiet wb-startover" onClick={resetJob}>
+              {t.startOver}
+            </button>
             {!pro ? (
               <OfferCard
                 moment="result"

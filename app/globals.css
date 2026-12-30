@@ -1013,6 +1013,9 @@ button.run:disabled { opacity: 0.55; cursor: default; }
   color: var(--text); font-size: 13px; font-weight: 600; padding: 8px 14px;
 }
 .wb-quiet:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+/* The success card's start-over lives on its own centred line under the
+   download pair — visibly a reset, never a mis-clickable download sibling. */
+.wb-startover { display: block; margin: 14px auto 0; }
 .wb-label {
   font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--muted); margin: 4px 0 0;
@@ -1308,6 +1311,30 @@ article.doc p {
   .size-table td {
     white-space: normal;
   }
+}
+
+/* The upscale tool's own file input. The platform's visually-hidden rule for
+   labelled drops (app/frame.css) zeroes this control out entirely
+   (clip-path: inset(50%), opacity: 0, position: absolute), which left the
+   browser upscale flow with no file control a visitor or assistive tech
+   could reach. This instance stays a real, in-layout native input — 1px and
+   barely visible, but discoverable and interactable — with the drop-zone
+   buttons as its front door (they call inputRef.current?.click()). */
+.tool-file-input {
+  display: block;
+  position: static;
+  clip-path: none;
+  opacity: 0.01;
+  inline-size: 1px;
+  block-size: 1px;
+  width: 1px;
+  height: 1px;
+  min-width: 1px;
+  min-height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
 }
 
 /* Header actions: the sign-in control, the theme toggle and the header CTA
