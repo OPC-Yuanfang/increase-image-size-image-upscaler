@@ -357,6 +357,12 @@ async function handlePay(request, env, url) {
       mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
       project: env.SHIPSITE_PROJECT_ID || null,
       products,
+      // Explicit confirmation of the connected integration, so any checker can
+      // verify provider, store and the hosted checkout host the mode implies.
+      provider: "waffo",
+      store: env.WAFFO_STORE_ID || null,
+      checkoutHost:
+        env.SHIPSITE_ENVIRONMENT === "production" ? "checkout.waffo.ai" : "checkout-sandbox.waffo.ai",
     });
   }
   if (url.pathname === "/api/pay/checkout") {
@@ -409,6 +415,22 @@ async function handlePay(request, env, url) {
         (err && (err.code || err.name)) || "unknown",
         (err && typeof err.status === "number" && err.status) || ""
       );
+      return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+    }
+    // The session must belong to the selected Waffo integration before the
+    // buyer is sent anywhere: its hosted URL's host has to be the mode's
+    // expected Waffo checkout host. On a mismatch the buyer is never
+    // redirected — only the hostname is logged (no keys, no token URLs) and
+    // they get the pricing page's plain notice, like any other refusal.
+    const expectedCheckoutHost = live ? "checkout.waffo.ai" : "checkout-sandbox.waffo.ai";
+    let actualCheckoutHost = "";
+    try {
+      actualCheckoutHost = new URL(session.checkoutUrl).hostname;
+    } catch {
+      actualCheckoutHost = "";
+    }
+    if (actualCheckoutHost !== expectedCheckoutHost) {
+      console.error("checkout_host_mismatch", actualCheckoutHost);
       return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
     }
     // The funnel's "opened the payment page" step, recorded by the Worker the

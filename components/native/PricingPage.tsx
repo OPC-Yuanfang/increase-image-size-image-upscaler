@@ -17,6 +17,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const plans = content.sections.find((s) => s.id === "plans");
   const comparison = content.sections.find((s) => s.id === "comparison");
   const trust = content.sections.find((s) => s.id === "trust");
+  const ctaSection = content.sections.find((s) => s.id === "cta");
 
   return (
     <>
@@ -85,7 +86,20 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <div className="section-body split">
               <div className="section-main">
                 <p className="lede">{trust.body}</p>
-                <figure className="pay-flow">
+              </div>
+              <aside className="section-aside">
+                <h3>Already subscribed?</h3>
+                <ul className="point-list">
+                  <li>
+                    <a href="/api/pay/portal" data-shipsite-billing-portal>
+                      Manage or cancel your subscription
+                    </a>{" "}
+                    in the billing portal — sign in with the email you paid with.
+                  </li>
+                </ul>
+              </aside>
+            </div>
+              <figure className="pay-flow">
               <svg
                 viewBox="0 0 720 130"
                 role="img"
@@ -106,19 +120,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </svg>
               <figcaption>Card details go from your browser straight to Waffo's hosted checkout — this site's servers only receive the payment result.</figcaption>
             </figure>
-              </div>
-              <aside className="section-aside">
-                <h3>Already subscribed?</h3>
-                <ul className="point-list">
-                  <li>
-                    <a href="/api/pay/portal" data-shipsite-billing-portal>
-                      Manage or cancel your subscription
-                    </a>{" "}
-                    in the billing portal — sign in with the email you paid with.
-                  </li>
-                </ul>
-              </aside>
-            </div>
           </section>
         ) : null}
 
@@ -135,7 +136,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ) : null}
 
         {content.faq?.length ? (
-          <section className="section" aria-labelledby="h-faq">
+          <section className="section" id="faq" aria-labelledby="h-faq">
             <h2 id="h-faq">Questions about the plans</h2>
             <div className="faq-list">
               {content.faq.map((item) => (
@@ -145,6 +146,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </details>
               ))}
             </div>
+          </section>
+        ) : null}
+        {ctaSection ? (
+          <section className="section" id={ctaSection.id} aria-labelledby={`h-${ctaSection.id}`}>
+            <h2 id={`h-${ctaSection.id}`}>{ctaSection.title}</h2>
+            <Prose text={ctaSection.body ?? ""} className="lede" />
           </section>
         ) : null}
       </main>

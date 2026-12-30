@@ -1,8 +1,8 @@
 {
   "title": "Increase Image Size Image Upscaler Pricing & Plans",
-  "description": "Free 2x/4x upscaling with no sign-up and no watermark. Pro at $9 a month adds 8x, batches of 10 and ZIP; Studio at $19.90 adds 40-image batches, top priority and email support. Yearly saves 17%.",
+  "description": "Free 2x/4x upscaling with no sign-up and no watermark. Pro at $9 a month adds 8x, batches of 10 and ZIP; Studio at $19.90 adds 40-image batches, top priority and email support. Yearly saves 17% vs monthly billing.",
   "h1": "Pricing for the image enlarger",
-  "heroText": "Plans for whoever enlarges images often — creators, small sellers and stores. The free tier keeps the single-image basics free for good; Pro adds 8x, batch and ZIP; Studio adds 40-image batches and priority. Prices below show monthly billing; yearly costs less.",
+  "heroText": "Plans for whoever enlarges images often — creators, small sellers and stores. The free tier keeps the single-image basics free for good; Pro adds 8x, batch and ZIP; Studio adds the biggest batches and priority. Prices below show monthly billing; yearly costs less.",
   "ctas": [
     {
       "label": "Start with the free upscaler",
@@ -30,11 +30,11 @@
         },
         {
           "title": "Studio — $19.90 a month",
-          "body": "For store owners and heavy batches: up to 40 images per run, files up to 100 MB — scans and camera originals — 8x, the highest processing priority, and email support."
+          "body": "For store owners and heavy batches: the largest batch allowance, files up to 100 MB — scans and camera originals — 8x, the highest processing priority, and email support."
         },
         {
           "title": "Studio yearly — $16.58 a month",
-          "body": "Same Studio entitlements, billed $199 once a year. Save 17% against monthly billing."
+          "body": "Same Studio entitlements, billed once a year. Save 17% against monthly billing."
         }
       ]
     },
@@ -127,7 +127,7 @@
     {
       "id": "trust",
       "title": "Paying, and cancelling",
-      "body": "Checkout runs on Waffo's hosted page, and your subscription renews automatically on the schedule the checkout shows before you pay. To manage or cancel, use the billing portal: open the Manage or cancel your subscription link in the panel beside this text, sign in with the email you paid with, and cancel there. Your plan stays active until the end of the period you already paid for, then returns to the free tier."
+      "body": "Checkout runs on Waffo's hosted page, and your subscription renews automatically on the schedule the checkout shows before you pay. To manage or cancel, use the billing portal: open the Manage or cancel your subscription link in the panel beside this text, sign in with the email you paid with, and cancel there."
     },
     {
       "id": "faq",

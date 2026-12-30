@@ -69,7 +69,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <input id="contact-subject" name="subject" type="text" />
             <label htmlFor="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows={6} required />
-            <button type="submit" className="cta" disabled={state === "sending"} aria-busy={state === "sending"}>
+            <button type="submit" className="form-submit" disabled={state === "sending"} aria-busy={state === "sending"}>
               {state === "sending" ? "Sending…" : "Send message"}
             </button>
             <p data-shipsite-status role="status" aria-live="polite" className={state === "failed" ? "contact-status is-error" : "contact-status"}>
