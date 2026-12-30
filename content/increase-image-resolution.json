@@ -25,6 +25,14 @@
       "id": "methods",
       "title": "Three ways to raise resolution",
       "body": "Each method fits a different situation. Pick by where the picture comes from and how sharp it needs to be.",
+      "aside": {
+        "heading": "At a glance",
+        "points": [
+          "Free: 2x and 4x on one image at a time, no sign-up, nothing uploaded",
+          "Paid plans raise the ceiling to 8x and process batches — 10 per job on Pro, 40 on Studio",
+          "The model runs on your device, so the enlarged file downloads straight from the browser"
+        ]
+      },
       "items": [
         {
           "title": "Use a browser upscaler",
@@ -101,6 +109,14 @@
       "id": "limits",
       "title": "What enlargement cannot fix",
       "body": "An upscaler adds pixels; it cannot undo every flaw. These are the real image upscaling limits to know before you spend time on a file.",
+      "aside": {
+        "heading": "Worked example",
+        "points": [
+          "A 100-pixel-wide thumbnail ×4 fills 400 pixels — detail that small is guesswork",
+          "A 1200×1800 scan enlarged ×4 becomes 4800×7200 pixels, a crisp 16×20 inch print at 300 dpi",
+          "Files under about 300 px wide improve least; camera and phone files enlarge far better"
+        ]
+      },
       "items": [
         {
           "title": "Motion blur stays blurred",
