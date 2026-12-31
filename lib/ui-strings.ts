@@ -56,7 +56,7 @@ const primary = {
   labOriginal: "Original · {w} × {h}",
   labEnlarged: "Enlarged · {w} × {h}",
   compareHandle: "Compare",
-  resultMeta: "Output {w} × {h} px · {size} · no watermark",
+  resultMeta: "Output {w} × {h} px · {size}",
   // Both download formats are free on every tier (pricing contract 1.3:
   // watermark-free PNG and JPG download included in Free $0). Batch
   // upscaling and 8x stay paid.
