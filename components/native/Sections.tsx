@@ -138,15 +138,28 @@ export function SectionBody({ sections, single, midFigure, iconCards }: Sections
                 {s.table.rows.map((row) => (
                   <tr key={row.cells.join("|")}>
                     {row.cells.map((cell, i) =>
-                      i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>,
+                      i === 0 ? (
+                        <th key={i} scope="row">
+                          {row.sourceUrl ? (
+                            <a href={row.sourceUrl} rel="noopener noreferrer">{cell}</a>
+                          ) : (
+                            cell
+                          )}
+                        </th>
+                      ) : (
+                        <td key={i}>{cell}</td>
+                      ),
                     )}
                   </tr>
                 ))}
               </tbody>
             </table>
-            {s.table.lastCheckedAt ? (
+            {/* A checked date is only honest on outside data the table cites;
+                rows without a sourceUrl are the site's own figures. */}
+            {s.table.lastCheckedAt && s.table.rows.some((row) => row.sourceUrl) ? (
               <p className="table-note">
-                Checked <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.
+                Checked <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>.{" "}
+                Each competitor links the page its figures were read from.
               </p>
             ) : null}
           </div>
