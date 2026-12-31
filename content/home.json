@@ -18,7 +18,7 @@
   ],
   "sections": [
     {
-      "body": "The tool sits above. Pick an image up to 5 MB, choose 2x or 4x, and download the finished file as PNG or JPG. Processing happens on your device, so the picture never leaves it.",
+      "body": "The tool sits above. Choose a file or drop one in, pick 2x or 4x, and download the finished file as PNG or JPG. Processing happens on your device, so the picture never leaves it. If you want the details before you start, the [free image upscaler](/free-image-upscaler/) page spells out what free image upscaling in the browser covers and what stays free.",
       "id": "tool",
       "items": [
         {
@@ -41,7 +41,7 @@
       "id": "how-to",
       "steps": [
         {
-          "body": "Drag the photo in or choose a file. The free tier takes anything up to 5 MB: phone screenshots, product shots, scans of old prints.",
+          "body": "Drag the photo in or choose a file. Phone screenshots, product shots and scans of old prints all work on the free tier.",
           "title": "Pick your image"
         },
         {

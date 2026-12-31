@@ -101,6 +101,10 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+p, li {
+  text-wrap: pretty;
+}
+
 /* Links read as ink with an underline — the print-red is the primary
    action's and the split handle's alone (design-direction.md), and ink
    links hold AA contrast on both grounds. */
