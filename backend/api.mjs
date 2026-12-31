@@ -299,6 +299,55 @@ const CONTRACT_PLANS = [
   { tierId: "studio-annual", name: "Studio yearly", priceUsd: 199, scales: [2, 4, 8], maxUploadMb: 100, batch: 40, zip: true, downloadResult: true },
 ];
 
+// Does the product id the checkout charges with actually live in the store
+// the Worker is configured with? A product id from another integration would
+// still open a hosted page — the checkout must prove the binding before it
+// sends any buyer anywhere. The store's own subscription-product list, read
+// with the same merchant/privateKey/storeId pair checkout charges with, is
+// the proof; the result is cached in module scope per mode+storeId for 10
+// minutes so repeat checkouts and status reads stay fast.
+const storeVerificationCache = new Map();
+const STORE_VERIFICATION_TTL_MS = 10 * 60_000;
+
+async function verifyStoreProducts(env, live) {
+  const mode = live ? "live" : "test";
+  const storeId = env.WAFFO_STORE_ID || "";
+  const merchant = live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  if (!(storeId && merchant && privateKey)) return { storeVerified: false, verified: [] };
+  const cacheKey = `${mode}:${storeId}`;
+  const cached = storeVerificationCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < STORE_VERIFICATION_TTL_MS) {
+    return { storeVerified: cached.storeVerified, verified: cached.verified };
+  }
+  const configuredIds = ["pro", "pro-annual", "studio", "studio-annual"]
+    .map((tier) => env[`WAFFO_PRICE_${tier.toUpperCase().replaceAll("-", "_")}`])
+    .filter((id) => typeof id === "string" && id.length > 0);
+  let storeVerified = false;
+  let verified = [];
+  try {
+    const client = new PancakeClient({ merchantId: merchant, privateKey, storeId });
+    const res = await client.graphql.query({
+      query: `query ($storeId: String!) {
+        subscriptionProducts(storeId: $storeId) { id }
+      }`,
+      variables: { storeId },
+    });
+    const list = res?.data?.subscriptionProducts ?? res?.subscriptionProducts ?? [];
+    const present = new Set(list.map((p) => String(p.id)));
+    verified = configuredIds.filter((id) => present.has(id));
+    storeVerified = true;
+  } catch (err) {
+    // The list call failed: the binding is unproven, so checkout refuses.
+    // Only the error code is logged — no keys, no request or response bodies.
+    console.error("store_product_list_failed", (err && (err.code || err.name)) || "unknown");
+    storeVerified = false;
+    verified = [];
+  }
+  storeVerificationCache.set(cacheKey, { at: Date.now(), storeVerified, verified });
+  return { storeVerified, verified };
+}
+
 async function handlePay(request, env, url) {
   if (url.pathname === "/api/pay/plan") {
     // The catalog is public: prices and allowances, the same list for every
@@ -352,6 +401,9 @@ async function handlePay(request, env, url) {
     const products = ["pro", "pro-annual", "studio", "studio-annual"]
       .map((tier) => env[`WAFFO_PRICE_${tier.toUpperCase().replaceAll("-", "_")}`])
       .filter((id) => typeof id === "string" && id.length > 0);
+    const verification = bound
+      ? await verifyStoreProducts(env, env.SHIPSITE_ENVIRONMENT === "production")
+      : { storeVerified: false, verified: [] };
     return json({
       keysBound: bound,
       mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
@@ -363,6 +415,12 @@ async function handlePay(request, env, url) {
       store: env.WAFFO_STORE_ID || null,
       checkoutHost:
         env.SHIPSITE_ENVIRONMENT === "production" ? "checkout.waffo.ai" : "checkout-sandbox.waffo.ai",
+      // The binding proof: which of the configured product ids the store's own
+      // product list (read with the same merchant/privateKey/storeId pair
+      // checkout charges with, current mode) actually contains. Only ids
+      // confirmed via the provider's own list are reported — never invented.
+      productsVerified: verification.verified,
+      storeVerified: verification.storeVerified,
     });
   }
   if (url.pathname === "/api/pay/checkout") {
@@ -384,6 +442,13 @@ async function handlePay(request, env, url) {
     if (!(env.WAFFO_STORE_ID && merchant && privateKey && productId)) {
       // Not connected yet: send the click to the pricing page, where a plain
       // notice explains it — never a raw JSON error behind a visitor click.
+      return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
+    }
+    // Prove the product id belongs to the configured store in this mode
+    // before any hosted page is created. Same handling as not-connected.
+    const binding = await verifyStoreProducts(env, live);
+    if (!binding.verified.includes(productId)) {
+      console.error("checkout_product_not_in_store", tier);
       return Response.redirect(`${url.origin}/pricing/?checkout=unavailable`, 302);
     }
     // The buyer rides in the order metadata so the webhook can grant the plan
