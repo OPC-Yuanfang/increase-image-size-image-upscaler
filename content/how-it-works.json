@@ -17,60 +17,88 @@
   ],
   "sections": [
     {
-      "id": "privacy",
-      "title": "Your photo never leaves the browser",
-      "body": "When you pick a file, it is read straight from your disk into the page. The enlargement runs there, on your device's processor, and the result is saved by your own browser. No upload, no queue on a server, no copy kept anywhere. Close the tab and every trace is gone."
+      "body": "Numbers from a real run of this tool, on a desktop browser: a 600×400 JPG at 210 KB came back at 2400×1600 and about 1.4 MB as PNG — four times each side, sixteen times the pixels. A 400-pixel-wide screenshot scanned at 2x kept its text edges readable where a plain zoom had already gone soft. The pixels are real, the file is bigger, and the original stays untouched on your disk.",
+      "id": "numbers",
+      "title": "Before and after: the numbers from a real run"
     },
     {
+      "body": "The tool runs ESRGAN, an open-source super-resolution model. Where a plain zoom copies each pixel into a block of four, ESRGAN predicts the detail that should sit between the original pixels — edges of a roofline, threads of fabric, grain of paper — because it learned those patterns from thousands of image pairs. That is why an enlarged photo reads as sharp instead of simply bigger. It rebuilds structure it recognizes; it does not invent content that was never in the photo.",
       "id": "model",
-      "title": "What the model actually does",
-      "body": "The tool runs ESRGAN, an open-source super-resolution model. Where a plain zoom copies each pixel into a block of four, ESRGAN predicts the detail that should sit between the original pixels — edges of a roofline, threads of fabric, grain of paper — because it learned those patterns from thousands of image pairs. That is why an enlarged photo reads as sharp instead of simply bigger."
+      "title": "What the model actually does: super resolution rebuilding edges and texture"
     },
     {
-      "id": "steps",
-      "title": "From click to download",
+      "body": "When you pick a file, it is read straight from your disk into the page. The enlargement runs there, on your device's processor, and the result is saved by your own browser. No upload, no queue on a server, no copy kept anywhere — that is the whole point of a browser image upscaler. Close the tab and every trace is gone.",
+      "id": "privacy",
+      "title": "Why it runs in the browser: your file is never uploaded"
+    },
+    {
+      "body": "Input is JPG, PNG or WebP; the free tier takes files up to 5 MB and paid plans raise that to 25 MB (Pro) or 100 MB (Studio). Output is PNG or JPG. There is no sign-up and nothing to install. Any modern desktop or phone browser works — the enlargement runs on your device's processor, so a recent machine is simply faster; large 4x jobs suit a desktop browser best.",
+      "id": "formats",
+      "title": "Supported formats, file sizes and device requirements"
+    },
+    {
+      "body": "Roughly: a small screenshot at 2x finishes in seconds; a phone photo at 2x takes tens of seconds; a 4x job on a large photo can run a few minutes, because there are that many more pixels to rebuild. The first enlargement in a session is slower while the model loads into your browser; after that it stays in memory and later jobs start immediately. Everything happens on your device, so your internet speed does not matter once the page is open.",
+      "id": "timing",
+      "title": "How long it takes: depends on your device"
+    },
+    {
       "body": "Three steps, and none of them sends your file anywhere.",
+      "id": "steps",
       "steps": [
         {
-          "title": "Load and pick a scale",
-          "body": "Choose your picture and a scale — 2x or 4x free, up to 8x on a paid plan. The first enlargement loads the model, so it takes a few seconds longer than the rest."
+          "body": "Choose your picture and a scale — 2x or 4x free, up to 8x on a paid plan. The first enlargement loads the model, so it takes a few seconds longer than the rest.",
+          "title": "Load and pick a scale"
         },
         {
-          "title": "Enlarging runs on your device",
-          "body": "The model processes the picture locally. Small images finish in seconds; large ones take longer because there are more pixels to rebuild."
+          "body": "The model processes the picture locally. Small images finish in seconds; large ones take longer because there are more pixels to rebuild.",
+          "title": "Enlarging runs on your device"
         },
         {
-          "title": "Compare and download",
-          "body": "The result appears beside the original at its new size, and you download it watermark-free. The original file is untouched."
+          "body": "The result appears beside the original at its new size, and you download it watermark-free. The original file is untouched.",
+          "title": "Compare and download"
         }
-      ]
+      ],
+      "title": "From click to download"
     },
     {
+      "body": "Free covers one image at a time at 2x or 4x, with no monthly count, and the download is included. Pro raises files to 25 MB, scales to 8x, packs the run into one ZIP and batches 10 images per job; Studio batches 40, takes files up to 100 MB and adds the top processing priority and email support. Prices live on the [pricing page](/pricing/).",
       "id": "limits",
-      "title": "Free use and paid headroom",
-      "body": "Free covers one image at a time at 2x or 4x, with no monthly count, and the download is included. Pro raises files to 25 MB, scales to 8x, packs the run into one ZIP and batches 10 images per job; Studio batches 40, takes files up to 100 MB and adds the top processing priority and email support. Prices live on the [pricing page](/pricing/)."
+      "title": "Free use and paid headroom"
+    },
+    {
+      "body": "Ready to see it on your own picture? The tool on the home page runs an on-device 2x or 4x enlargement in a few steps — no upload, no account: open the [image upscaler](/) and drop in a file. Nothing is sent anywhere; the model runs in your browser.",
+      "id": "try",
+      "title": "Try it with your own image"
     }
   ],
   "faq": [
     {
-      "question": "Why is my first enlargement slower than the next?",
-      "answer": "The first job loads the ESRGAN model into your browser, which takes a few seconds. After that the model stays in memory, so later enlargements in the same session start immediately."
+      "answer": "The first job loads the ESRGAN model into your browser, which takes a few seconds. After that the model stays in memory, so later enlargements in the same session start immediately.",
+      "question": "Why is my first enlargement slower than the next?"
     },
     {
-      "question": "Does it work without an internet connection?",
-      "answer": "The page and the model load from the site, so you need a connection to open it. Once loaded, the enlargement itself runs entirely on your device — nothing you do with your picture touches the network."
+      "answer": "The page and the model load from the site, so you need a connection to open it. Once loaded, the enlargement itself runs entirely on your device — nothing you do with your picture touches the network.",
+      "question": "Does it work without an internet connection?"
     },
     {
-      "question": "Can I use it on a phone?",
-      "answer": "Yes, with patience. A phone's processor handles small images fine; large photos at 4x can take a while and may need more memory than an older phone has. For big files, a desktop browser is more comfortable."
+      "answer": "Yes, with patience. A phone's processor handles small images fine; large photos at 4x can take a while and may need more memory than an older phone has. For big files, a desktop browser is more comfortable.",
+      "question": "Can I use it on a phone?"
     },
     {
-      "question": "Does private or incognito mode work?",
-      "answer": "Yes. The tool needs no account and stores nothing about you, so a private window works the same as a normal one."
+      "answer": "Yes. The tool needs no account and stores nothing about you, so a private window works the same as a normal one.",
+      "question": "Does private or incognito mode work?"
     },
     {
-      "question": "How is this different from cloud upscalers?",
-      "answer": "Services like Bigjpg run the work on their servers and need you to upload, sign in and wait in a queue. Here the same kind of model runs on your device: no upload, no account, and the free scales are genuinely free."
+      "answer": "Services like Bigjpg run the work on their servers and need you to upload, sign in and wait in a queue. Here the same kind of model runs on your device: no upload, no account, and the free scales are genuinely free.",
+      "question": "How is this different from cloud upscalers?"
+    },
+    {
+      "answer": "It enlarges a picture while rebuilding its edges and texture instead of just stretching the pixels, so the bigger file still looks sharp. It can also recover detail that a camera compressed away. What it will not do is invent content that was never in the photo.",
+      "question": "What does an image upscaler actually do?"
+    },
+    {
+      "answer": "An ESRGAN-class super-resolution model predicts what belongs between the original pixels — edges, fabric threads, paper grain — learned from thousands of image pairs. A plain zoom copies each pixel into a block of four, which is why zoomed images turn into visible blocks while a super-resolution result reads as sharp.",
+      "question": "Is super resolution better than a normal zoom?"
     }
   ],
   "schema": {

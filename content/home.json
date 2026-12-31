@@ -18,57 +18,57 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Enlarge one image now",
       "body": "The tool sits above. Pick an image up to 5 MB, choose 2x or 4x, and download the finished file as PNG or JPG. Processing happens on your device, so the picture never leaves it.",
+      "id": "tool",
       "items": [
         {
-          "title": "2x for screens, 4x for print",
-          "body": "Double the pixels for web use and store listings; 4x when a small photo has to hold up printed or heavily cropped."
+          "body": "Double the pixels for web use and store listings; 4x when a small photo has to hold up printed or heavily cropped.",
+          "title": "2x for screens, 4x for print"
         },
         {
-          "title": "A before/after view",
-          "body": "Slide between the original and the enlarged result to check faces, text and edges before you save anything."
+          "body": "Slide between the original and the enlarged result to check faces, text and edges before you save anything.",
+          "title": "A before/after view"
         },
         {
-          "title": "Free means free",
-          "body": "No sign-up, no watermark, no monthly count. The enlarged image is yours to use, commercially included."
+          "body": "No sign-up, no watermark, no monthly count. The enlarged image is yours to use, commercially included — the full list of what the [free image upscaler](/free-image-upscaler/) does is on its own page.",
+          "title": "Free means free"
         }
-      ]
+      ],
+      "title": "Enlarge one image now"
     },
     {
-      "id": "how-to",
-      "title": "How to increase image size",
       "body": "Three steps, the same for a product shot, a scan or a screenshot.",
+      "id": "how-to",
       "steps": [
         {
-          "title": "Pick your image",
-          "body": "Drag the photo in or choose a file. The free tier takes anything up to 5 MB: phone screenshots, product shots, scans of old prints."
+          "body": "Drag the photo in or choose a file. The free tier takes anything up to 5 MB: phone screenshots, product shots, scans of old prints.",
+          "title": "Pick your image"
         },
         {
-          "title": "Choose 2x or 4x",
-          "body": "2x suits web pages and e-commerce listings. 4x suits printing or cropping. The model fills in edges and texture; it does not add content that was never in the photo."
+          "body": "2x suits web pages and e-commerce listings. 4x suits printing or cropping. The model fills in edges and texture; it does not add content that was never in the photo.",
+          "title": "Choose 2x or 4x"
         },
         {
-          "title": "Compare, then download",
-          "body": "Use the before/after view to check the result, then save the file. If it is still too soft for your use, the guide on [how to increase image resolution](/increase-image-resolution/) covers what else to try."
+          "body": "Use the before/after view to check the result, then save the file. If it is still too soft for your use, the guide on [how to increase image resolution](/increase-image-resolution/) covers what else to try.",
+          "title": "Compare, then download"
         }
-      ]
+      ],
+      "title": "How to increase image size"
     },
     {
-      "id": "limits",
-      "title": "Where the free tier ends",
       "body": "Free stays single-image and 4x — already wider than most: [Bigjpg](https://bigjpg.com/) caps its free plan at 20 images a month (read 2026-12-28), and [ImgUpscaler](https://www.imgupscaler.com/pricing/) runs ads on its free tier (read 2026-12-28). Paid plans here remove those ceilings.",
+      "id": "limits",
       "items": [
         {
-          "title": "Pro, $9 a month",
-          "body": "Batches of up to 10 images per run, upscale to 8x, files up to 25 MB, priority in the processing queue, and one ZIP download."
+          "body": "Batches of up to 10 images per run, upscale to 8x, files up to 25 MB, priority in the processing queue, and one ZIP download.",
+          "title": "Pro, $9 a month"
         },
         {
-          "title": "Studio, $19.90 a month",
-          "body": "Batches of up to 40 images per run, files to 100 MB — scans and camera originals — the highest processing priority, and email support."
+          "body": "Batches of up to 40 images per run, files to 100 MB — scans and camera originals — the highest processing priority, and email support.",
+          "title": "Studio, $19.90 a month"
         }
-      ]
+      ],
+      "title": "Where the free tier ends"
     }
   ],
   "faq": [

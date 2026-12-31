@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:d296050af5f5d8148c29613d71ce57d9b2b01e6705266b1ed0f55032d5fe2599",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -239,7 +239,7 @@
       ],
       "copyContractRef": "copy:b90afbabea967702726a3a9d77fa8d8af3f73a43573a2ff8b6b95186e4171d93",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-28"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/cookies/",
@@ -1827,6 +1827,7 @@
     }
   ],
   "footerNote": "Increase Image Size Image Upscaler is an independent site and is not affiliated with Bigjpg, ImgUpscaler or Upscale.media. Free enlargement runs entirely in your browser; results depend on your source image.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-RCLMFFSV2R",
     "clarity": "zr3z2ojmiq",
