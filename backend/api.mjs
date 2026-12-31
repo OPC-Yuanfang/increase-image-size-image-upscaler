@@ -23,6 +23,15 @@ function hexId(bytes = 8) {
     .join("");
 }
 
+// The funnel's order_id prop: a one-way SHA-256 digest (first 16 hex chars) of
+// the site's own order reference, so events can be joined to an order without
+// ever storing the provider's checkout or order reference itself.
+async function orderDigest(id) {
+  if (!id) return undefined;
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(id))));
+  return Array.from(bytes.slice(0, 8)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 // A Worker-recorded funnel event (checkout_started, checkout_completed,
 // purchase, refund, sign_in): the money and account steps the browser never
 // reports itself, so the conversion funnel cannot be faked from the page.
@@ -390,6 +399,10 @@ async function handlePay(request, env, url) {
     // to their account (a guest purchase is recovered by its email).
     const user = await userFromRequest(request, env);
     const client = new PancakeClient({ merchantId: merchant, privateKey, storeId: env.WAFFO_STORE_ID });
+    // A unique merchant reference created before checkout and carried in the
+    // order metadata, so the webhook can join this exact session to this exact
+    // order; only its digest ever reaches the funnel events.
+    const orderRef = hexId();
     let session;
     try {
       session = await client.checkout.anonymous.create({
@@ -400,6 +413,7 @@ async function handlePay(request, env, url) {
           shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
           shipsite_tier_id: tier,
           shipsite_plan: tier,
+          shipsuite_order_id: orderRef,
           ...(user ? { userId: user.id, userEmail: user.email } : {}),
         },
         // No intro offer: the pricing contract sells Pro and Studio at their
@@ -435,7 +449,23 @@ async function handlePay(request, env, url) {
     }
     // The funnel's "opened the payment page" step, recorded by the Worker the
     // moment the hosted checkout session exists.
-    await recordEvent(env, "checkout_started", { tier, plan: tier }, url.pathname);
+    // Server-only funnel row, straight into shipsite_events with an evs_ id:
+    // written only after the provider's checkout exists, with the order's
+    // digest (never the reference itself) and the site version of the build
+    // that created it — never a browser claim of the version.
+    await recordEvent(
+      env,
+      "checkout_started",
+      {
+        plan_id: tier,
+        offer_id: null,
+        order_id: await orderDigest(orderRef),
+        provider: "waffo",
+        ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+        ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}),
+      },
+      url.pathname,
+    );
     return Response.redirect(session.checkoutUrl, 303);
   }
   if (url.pathname === "/api/stats/week") {
@@ -583,6 +613,8 @@ async function handlePay(request, env, url) {
               tier: tierId,
               plan: tierId,
               amount_usd: Number(data.amount || 0) || null,
+              provider: "waffo",
+              order_id: await orderDigest(meta.shipsuite_order_id || data.orderId),
             },
             url.pathname
           );
@@ -607,7 +639,17 @@ async function handlePay(request, env, url) {
           return json({ error: "grant_failed", status: 500 }, 500);
         }
         if (type !== "subscription.canceled") {
-          await recordEvent(env, "refund", { amount_usd: Number(data.amount || 0) || null }, url.pathname);
+          await recordEvent(
+            env,
+            "refund",
+            {
+              tier: tierId || undefined,
+              amount_usd: Number(data.amount || 0) || null,
+              provider: "waffo",
+              order_id: await orderDigest(meta.shipsuite_order_id || data.orderId),
+            },
+            url.pathname
+          );
         }
       }
       return json({ received: true, event: type });

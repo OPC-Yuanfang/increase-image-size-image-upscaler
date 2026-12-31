@@ -19,6 +19,17 @@ const SCALES = [2, 4, 8];
 // Pro 25 MB, Studio 100 MB. /api/auth/me states the signed-in visitor's own
 // limit; visitors without a plan get the free tier's.
 const FREE_MAX_BYTES = 5 * 1024 * 1024;
+
+// Growth funnel (prd.md 162–165): the device class a job ran on and its
+// wall-clock duration, reported with task_complete and task_fail.
+function deviceTier(): string {
+  if (typeof navigator === "undefined") return "";
+  const cores = navigator.hardwareConcurrency || 4;
+  return cores >= 8 ? "high" : cores >= 4 ? "mid" : "low";
+}
+function jobMs(startedAt: number): number {
+  return startedAt ? Math.max(0, Math.round(performance.now() - startedAt)) : 0;
+}
 const ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 
 type Phase = "idle" | "working" | "success" | "error";
@@ -91,6 +102,11 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // The funnel's last step, "used it after paying": fired once, on the first
   // result a signed-in Pro visitor completes.
   const paidUseFired = useRef(false);
+  const jobStart = useRef(0);
+  // The skippable use-case question (prd.md 77): asked once while the first
+  // job runs; a chip answers once as use_selected { use_case }, Skip answers
+  // nothing.
+  const [useCaseAnswered, setUseCaseAnswered] = useState(false);
   // Pro batch queue (orq_r1n47kczk7): files picked beyond the first wait in
   // `queue` and run one after another; each finished output joins `batch`,
   // the strip every result of the session is taken away from.
@@ -107,14 +123,9 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // rewrite their choice.
   const pickToken = useRef(0);
   const scaleRef = useRef(2);
-  // Growth funnel (strat-2026-12-11-fbf21bec): visit on mount, use on every
-  // press of the main action (retries counted, hence the press number in the
-  // event's dedupe props), result on success and failure on each error path.
-  const pressCount = useRef(0);
-  useEffect(() => {
-    track("visit", { path: "/" });
-  }, []);
-
+  // Growth funnel (prd.md §5): arrival is page_view (SiteEvents), a job's
+  // start and outcome are the kit's own task_start/task_complete/task_error
+  // from this root's data-state (data-capability above) — no manual doubles.
   // Paid entitlement (owner request orq_r1n47kczk7): batch upscaling and
   // taking the result away (download) are Pro benefits. The tool reads the
   // signed-in plan once from the Worker — /api/auth/me answers the same
@@ -272,7 +283,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         setSrcH(0);
         setError(t.errFormat);
         setPhase("error");
-        track("failure", { reason: "decode" });
+        track("task_fail", { reason: "decode", device_tier: deviceTier() });
       }
     },
     [chooseScale, scale],
@@ -352,6 +363,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   );
 
   async function runJob(jobFile: File, jobScale: number) {
+    jobStart.current = performance.now();
     setPhase("working");
     setError("");
     setErrorDetail("");
@@ -399,7 +411,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
           paidUseFired.current = true;
           track("first_paid_use", { scale: jobScale });
         }
-        track("result", { scale: jobScale, reduced: Boolean(result.note) });
+        track("task_complete", { scale: jobScale, reduced: Boolean(result.note), duration_ms: jobMs(jobStart.current), device_tier: deviceTier() });
       } else {
         const detail = result.status === "error" ? result.detail ?? "" : "";
         if (detail === "memory") setError(formatMessage(t.errMemory, { scale: jobScale }));
@@ -407,13 +419,13 @@ export default function UpscaleTool({ language, offer }: { language: string; off
         else setError(detail === "oversize" ? t.errTooLarge : detail === "format" || detail === "decode" ? t.errFormat : t.errGeneric);
         setEtaSeconds(null);
         setPhase("error");
-        track("failure", { reason: detail || "error", scale: jobScale });
+        track("task_fail", { reason: detail || "error", scale: jobScale, device_tier: deviceTier() });
       }
     } catch {
       setError(t.errGeneric);
       setEtaSeconds(null);
       setPhase("error");
-      track("failure", { reason: "exception", scale: jobScale });
+      track("task_fail", { reason: "exception", scale: jobScale, device_tier: deviceTier() });
     }
   }
 
@@ -449,7 +461,7 @@ export default function UpscaleTool({ language, offer }: { language: string; off
       setError(t.errSampleFetch);
       setEtaSeconds(null);
       setPhase("error");
-      track("failure", { reason: "sample_fetch" });
+      track("task_fail", { reason: "sample_fetch", device_tier: deviceTier() });
     }
   }
 
@@ -458,8 +470,6 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // or sitting grey — the click always reaches a result.
   async function run() {
     if (phase === "working") return;
-    pressCount.current += 1;
-    track("use", { press: pressCount.current, scale });
     if (!file) {
       void runSample();
       return;
@@ -483,8 +493,6 @@ export default function UpscaleTool({ language, offer }: { language: string; off
   // retry press so the funnel can see errors coming back to results.
   function retryJob() {
     if (phase === "working") return;
-    pressCount.current += 1;
-    track("use", { press: pressCount.current, scale, retry: true });
     if (!file) {
       void runSample();
       return;
@@ -818,6 +826,39 @@ export default function UpscaleTool({ language, offer }: { language: string; off
               <p className="stage">{stage}</p>
               {etaSeconds !== null ? <span className="eta">{formatMessage(t.etaRemaining, { seconds: etaSeconds })}</span> : null}
             </div>
+            {!useCaseAnswered ? (
+              <div className="wb-usecase">
+                <p className="wb-usecase-label">{t.useCaseLabel}</p>
+                <div className="wb-usecase-chips">
+                  {(
+                    [
+                      ["old_photo", t.useCaseOldPhoto],
+                      ["product_photo", t.useCaseProduct],
+                      ["social_post", t.useCaseSocial],
+                      ["print", t.useCasePrint],
+                      ["artwork", t.useCaseArtwork],
+                      ["text_scan", t.useCaseText],
+                      ["other", t.useCaseOther],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className="wb-usecase-chip"
+                      onClick={() => {
+                        track("use_selected", { use_case: key });
+                        setUseCaseAnswered(true);
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="wb-usecase-skip" onClick={() => setUseCaseAnswered(true)}>
+                  {t.useCaseSkip}
+                </button>
+              </div>
+            ) : null}
           </div>
         ) : (
           <p className="wb-trust">{t.privacyInline}</p>

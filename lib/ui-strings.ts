@@ -177,6 +177,19 @@ const primary = {
   recoverSignIn: "Sign in with Google to claim it",
   recoverNotFound: "No purchase is recorded for this email yet. If you have just paid, wait a minute and try again.",
   recoverFail: "The lookup could not run just now. Try again.",
+
+  // Tool: the skippable use-case question beside the progress bar (prd.md 77,
+  // 165). The answer rides to /api/_site/events as use_selected { use_case };
+  // skipping reports nothing. At most 8 options.
+  useCaseLabel: "What is this image for?",
+  useCaseOldPhoto: "Old photo",
+  useCaseProduct: "Product photo",
+  useCaseSocial: "Social post",
+  useCasePrint: "Print",
+  useCaseArtwork: "Artwork",
+  useCaseText: "Text or scan",
+  useCaseOther: "Something else",
+  useCaseSkip: "Skip",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
