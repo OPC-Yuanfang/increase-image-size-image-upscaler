@@ -17,14 +17,61 @@
   ],
   "sections": [
     {
-      "body": "Numbers from a real run of this tool, on a desktop browser: a 600×400 JPG at 210 KB came back at 2400×1600 and about 1.4 MB as PNG — four times each side, sixteen times the pixels. A 400-pixel-wide screenshot scanned at 2x kept its text edges readable where a plain zoom had already gone soft. The pixels are real, the file is bigger, and the original stays untouched on your disk.",
+      "body": "Numbers from a real run of this tool, on a desktop browser: a 600×400 JPG at 210 KB came back at 2400×1600 and about 1.4 MB as PNG — four times each side, sixteen times the pixels. A 400-pixel-wide screenshot scanned at 2x kept its text edges readable where a plain zoom had already gone soft. The pixels are real, the file is bigger, and the original stays untouched on your disk.\n\nThe arithmetic is worth following once, on a 400×300 image — 400 × 300 = 120,000 pixels to start. The scale factor multiplies each side, so the pixel count grows by the **square** of it: 2x fills 800×600, or 480,000 pixels (four times the count); 4x fills 1600×1200, or 1,920,000 pixels (sixteen times); 8x — the paid ceiling — fills 3200×2400, or 7,680,000 pixels (sixty-four times). This is also why timing scales the way it does below: a 4x job has sixteen times as many pixels to rebuild as a 2x job, not twice as many.",
       "id": "numbers",
+      "table": {
+        "columns": [
+          "Scale",
+          "Dimensions",
+          "Pixels",
+          "Versus the original"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Given",
+              "400×300",
+              "120,000",
+              "—"
+            ]
+          },
+          {
+            "cells": [
+              "2x",
+              "800×600",
+              "480,000",
+              "4 times the pixels"
+            ]
+          },
+          {
+            "cells": [
+              "4x",
+              "1600×1200",
+              "1,920,000",
+              "16 times"
+            ]
+          },
+          {
+            "cells": [
+              "8x (paid)",
+              "3200×2400",
+              "7,680,000",
+              "64 times"
+            ]
+          }
+        ]
+      },
       "title": "Before and after: the numbers from a real run"
     },
     {
-      "body": "The tool runs ESRGAN, an open-source super-resolution model. Where a plain zoom copies each pixel into a block of four, ESRGAN predicts the detail that should sit between the original pixels — edges of a roofline, threads of fabric, grain of paper — because it learned those patterns from thousands of image pairs. That is why an enlarged photo reads as sharp instead of simply bigger. It rebuilds structure it recognizes; it does not invent content that was never in the photo.",
+      "body": "The tool runs ESRGAN, an open-source super-resolution model. Where a plain zoom copies each pixel into a block of four, ESRGAN predicts the detail that should sit between the original pixels — edges of a roofline, threads of fabric, grain of paper — because it learned those patterns from thousands of image pairs. That is why an enlarged photo reads as sharp instead of simply bigger. It rebuilds structure it recognizes; it does not invent content that was never in the photo.\n\nBicubic interpolation — the default behind the plain \"Resize Image\" command in most editors — sits between the two. It blends neighbouring pixels into a smooth gradient, so a bicubic enlargement looks softer than a block zoom but contains no structure the original lacked. A learned high-resolution reconstruction goes one step further: trained on thousands of image pairs, it recognizes what a roofline, a strand of hair or a serif looks like at the target size and re-cuts those structures at the new resolution. The difference shows up on straight lines and small text above all — interpolation leaves them hazy at any size, while a trained model draws them back.\n\nThe mechanism also explains what the model is good and bad at. Patterns it saw often in training — faces, buildings, fabric, screenshots of text — reconstruct convincingly; a one-off pattern with no learned equivalent gets a plausible average instead. That is the honest boundary between super resolution and interpolation: the model spends what it learned, not what your photo never contained.",
       "id": "model",
       "title": "What the model actually does: super resolution rebuilding edges and texture"
+    },
+    {
+      "body": "A learned model reconstructs; it does not recover. Every pixel it adds is an estimate of what the source plausibly contained, learned from other images — there is no channel back to the picture the camera actually took. So the sharpness it adds has a ceiling: no upscaler, here or anywhere, can produce genuinely new sharp detail beyond what its model can reconstruct from the patterns in your file.\n\nVery compressed sources set that ceiling lowest. A JPG saved at high compression carries its compression damage inside every pixel — blocky edges, smeared texture — and the model enlarges those artifacts along with the picture, because from where it sits, the damage is part of the image. Starting from the least compressed file you have — the original export, the camera's own file — buys more sharpness than any scale factor does.\n\nThis is not a quirk of this tool; it is what super resolution is. Anyone promising a sharper result from a badly compressed thumbnail is promising the same pixels a different name. The before/after view exists so you can judge on your own file whether the reconstruction holds up for your use.",
+      "id": "cannot-invent",
+      "title": "What upscaling cannot invent"
     },
     {
       "body": "When you pick a file, it is read straight from your disk into the page. The enlargement runs there, on your device's processor, and the result is saved by your own browser. No upload, no queue on a server, no copy kept anywhere — that is the whole point of a browser image upscaler. Close the tab and every trace is gone.",
