@@ -1,0 +1,99 @@
+{
+  "title": "3D Figurine Gemini AI Image Generator: Free Guide & Upscaler",
+  "description": "How to generate a 3D figurine with Gemini AI, then enlarge the result free in your browser — 2x or 4x, no sign-up, nothing uploaded, no watermark.",
+  "h1": "3D Figurine Gemini AI Image Generator: Make One Free — and Enlarge It",
+  "heroText": "Ask Gemini to turn a photo into a 3D collectible figurine and what it hands back is usually smaller than you need — fine at chat size, soft at post or print size. This page covers both halves honestly: how to prompt Gemini for the figurine, and then how to enlarge the result free in your browser — 2x or 4x, no sign-up, nothing uploaded, no watermark. No image is generated on this site; the drawing happens in Gemini, the enlargement happens in the tool on our home page.",
+  "dateModified": "2027-01-02",
+  "ctas": [
+    {
+      "label": "Open the free upscaler",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what free covers",
+      "href": "/free-image-upscaler/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What a 3D figurine Gemini AI image generator is — and what it isn't",
+      "body": "The phrase describes a trend, not a single product: people ask Gemini to re-render a photo as a 3D collectible figurine — the kind you would see in a blister pack on a shelf, standing on a display base with a small acrylic block beside it. The generation itself happens inside Gemini. This page has no generator of its own: nothing is drawn here, and there is no upload that produces an image. What the page does honestly is the two halves of the job. First it walks you through prompting Gemini for the figurine, and second it hands you the step Gemini's output usually still needs — enlarging the result so it posts or prints without going soft, done free in the browser tool on our [home page](/)."
+    },
+    {
+      "id": "how-to-generate",
+      "title": "Generating the figurine in Gemini, step by step",
+      "body": "The workflow below uses Gemini's own image output. The exact buttons move as Google updates the product, but the shape of the job has stayed the same.",
+      "steps": [
+        {
+          "title": "Open Gemini",
+          "body": "Start a chat at gemini.google.com or in the Gemini app, signed in to your Google account. Image generation happens inside the same conversation where you already talk to it."
+        },
+        {
+          "title": "Attach the photo you want as a figurine",
+          "body": "Use the attachment control to add the picture. A portrait works best: one subject, facing the camera, plain background. The clearer the source, the closer the figurine lands to the person or pet in it."
+        },
+        {
+          "title": "Describe the figurine, not just the style",
+          "body": "A prompt that works names the physical object: \"Turn this photo into a 3D collectible figurine on a round display base, next to a clear acrylic block showing the character art, toy-like PVC finish, studio product photo.\" Naming the base, the acrylic plate and the product-photo framing is what separates the shelf-ready look from a generic cartoon render."
+        },
+        {
+          "title": "Download the result",
+          "body": "Save the image Gemini returns. Note its pixel dimensions before you close the tab — that number decides which scale you pick in the enlargement steps below."
+        }
+      ]
+    },
+    {
+      "id": "why-enlarge",
+      "title": "Why the figurine comes out small — and why that matters",
+      "body": "Generators render at their own working resolution, and Gemini's output is no exception: what lands in the chat is fine for sharing at chat size but often falls short of a full-width post or a print. Stretch it in an editor and the blur arrives immediately, because stretching adds pixels without adding detail. The fix that actually works is enlargement with a super-resolution model, which rebuilds edge detail as it adds pixels — that is exactly what the upscaler on this site does, with an ESRGAN model running in your browser. The figurine file never leaves your device to make it bigger."
+    },
+    {
+      "id": "how-to-upscale",
+      "title": "Enlarging the figurine here: free, no sign-up",
+      "body": "Everything below is the free tier of the tool on our [home page](/). There is no account anywhere in it — you open the page, drop the file in, and download the result.",
+      "steps": [
+        {
+          "title": "Open the upscaler",
+          "body": "It sits at the top of the [home page](/), first screen. Nothing to install and nothing to sign."
+        },
+        {
+          "title": "Drop in the figurine image",
+          "body": "Upload the file you saved from Gemini — up to 5 MB. The preview appears immediately with its dimensions, so you can confirm what the generator actually gave you."
+        },
+        {
+          "title": "Pick 2x or 4x",
+          "body": "2x suits an image already close to the size you need; 4x is the choice when the figurine has to reach full-width or print dimensions. 4x is the maximum on the free tier — 8x belongs to the paid plans."
+        },
+        {
+          "title": "Compare, then download",
+          "body": "A before-and-after slider renders from your own file. Slide it across the figurine's face, edges and the lettering on the base — those are where an enlargement shows its quality first. Happy with it, download the result as PNG or JPG, watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where free stops, plainly",
+      "body": "The free run does one image at a time, up to 5 MB per file, at 2x or 4x, with the download included and no watermark. Past that — many figurines in one batch, an 8x enlargement, files over 5 MB — the [paid plans](/pricing/) lift the ceiling, and the [free upscaler page](/free-image-upscaler/) spells out exactly what free covers. If your goal is a set of generated images for a blog, the [blog images guide](/ai-blog-post-image-generator/) applies the same workflow to that job."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I make a 3D figurine with Gemini AI for free?",
+      "answer": "You prompt Gemini directly: attach a photo and describe the figurine — collectible on a display base, acrylic block, product-photo framing. The generation happens in Gemini, not on this page. What this page adds is the free follow-up step: enlarging the result 2x or 4x in the browser tool on our home page, no sign-up, no watermark."
+    },
+    {
+      "question": "Why is my Gemini 3D figurine blurry when I make it bigger?",
+      "answer": "Because simple stretching adds pixels without adding detail. Gemini's output is sized for the chat, so at hero or print size it goes soft. A super-resolution upscaler rebuilds edge detail as it enlarges — drop the figurine into the upscaler on our home page, pick 2x or 4x, and judge the result on the before-and-after slider."
+    },
+    {
+      "question": "Do I need an account to upscale the figurine on this site?",
+      "answer": "No. The free enlargement has no sign-up anywhere in it: open the page, upload the file (up to 5 MB), pick a scale, download. An account only exists for the paid plans, where receipts need one."
+    },
+    {
+      "question": "What is the maximum upscale factor I can use for free?",
+      "answer": "4x on the free tier — 2x and 4x are both free, with no limit on how often you use them, on files up to 5 MB. 8x and batch runs are part of the paid plans."
+    }
+  ]
+}

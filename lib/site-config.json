@@ -354,6 +354,34 @@
       "lastModified": "2026-12-28"
     },
     {
+      "path": "/3d-figurine-gemini-ai-image-generator-free/",
+      "contentKey": "3d-figurine-gemini-ai-image-generator",
+      "title": "3D Figurine Gemini AI Image Generator: Free Guide & Upscaler",
+      "description": "How to generate a 3D figurine with Gemini AI, then enlarge the result free in your browser — 2x or 4x, no sign-up, nothing uploaded, no watermark.",
+      "index": true,
+      "canonical": "/3d-figurine-gemini-ai-image-generator-free/",
+      "navLabel": "3D Figurines",
+      "role": "landing_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/3d-figurine-gemini-ai-image-generator-free/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-02"
+    },
+    {
       "path": "/refund/",
       "contentKey": "refund",
       "title": "Request a Refund",
@@ -967,6 +995,52 @@
           {
             "type": "actions",
             "variant": "one action in the tool's own verb linking to #tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/3d-figurine-gemini-ai-image-generator-free/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "the direct answer first, comfortable measure",
+            "source": "what-it-is",
+            "span": 12
+          },
+          {
+            "type": "steps",
+            "variant": "the generate-in-Gemini steps, plainly numbered",
+            "source": "how-to-generate",
+            "span": 12
+          },
+          {
+            "type": "steps",
+            "variant": "the steps inside this site's tool, plainly numbered",
+            "source": "how-to-upscale",
+            "span": 12
+          },
+          {
+            "type": "cards",
+            "variant": "flat tone-step blocks",
+            "source": "limits",
+            "span": 12
+          },
+          {
+            "type": "actions",
+            "variant": "one action in the tool's own verb linking to #tool",
+            "source": "limits"
           },
           {
             "type": "footer"
