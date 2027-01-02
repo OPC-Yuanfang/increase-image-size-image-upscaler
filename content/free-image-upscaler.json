@@ -38,7 +38,7 @@
     {
       "id": "try-it",
       "title": "Enlarge your first photo",
-      "body": "One line and one action: pick an image above and download the result."
+      "body": "One line and one action: pick an image above and download the result. If the image starts as a prompt rather than a photo, the [3D figurine Gemini AI image generator guide](/3d-figurine-gemini-ai-image-generator-free/) explains that step, and this tool handles the enlargement."
     }
   ],
   "faq": [
